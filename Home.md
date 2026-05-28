@@ -18,8 +18,7 @@ El objetivo principal es aplicar conceptos avanzados de pruebas de software en u
 |---|---|---|
 | **Código Fuente** | [Ver Repositorio en GitHub](https://github.com/thiagopena/djangoSIGE) | Repositorio original del sistema ERP bajo análisis. |
 | **Documentación Base** | [README del Proyecto](https://github.com/thiagopena/djangoSIGE/blob/master/README.md) | Manual oficial de instalación, dependencias y configuración del sistema. |
-| **Pruebas Unitarias** | [Directorio de Tests en GitHub](https://github.com/thiagopena/djangoSIGE/tree/master/djangosige/tests) | Suite de pruebas unitarias y de integración nativas del proyecto (`tests/`). |
-| **Gestión del Proyecto** | [Scrum Board del Equipo](URL_DE_TU_SCRUM_BOARD_AQUI) | Tablero de control (GitHub Projects / Jira / Trello) para la asignación de tareas de testing. |
+| **Gestión del Proyecto** | [Scrum Board del Equipo](https://github.com/orgs/ScorpionsDev/projects/7) | Tablero de control (GitHub Projects / Jira / Trello) para la asignación de tareas de testing. |
 
 ---
 
