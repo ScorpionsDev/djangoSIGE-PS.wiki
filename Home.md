@@ -12,7 +12,7 @@ El proyecto consiste en realizar pruebas funcionales, técnicas y de calidad sob
 El objetivo principal es aplicar conceptos avanzados de pruebas de software en un entorno empresarial práctico, utilizando herramientas y metodologías reales de análisis, validación de workflows tributarios, automatización y generación de reportes.
 
 ---
-# 🔗 Enlaces del Proyecto
+# Enlaces del Proyecto
 
 | Recurso | Enlace Directo | Descripción |
 |---|---|---|
@@ -50,7 +50,7 @@ El proceso de testing se estructurará evaluando las siguientes implementaciones
 
 ---
 
-# 👥 Integrantes del Equipo
+# Integrantes del Equipo
 
 | Integrante | Rol |
 |---|---|
@@ -61,8 +61,3 @@ El proceso de testing se estructurará evaluando las siguientes implementaciones
 | Rodrigo Ferdinand Quispe Huaman | Documentación |
 | Victor Narciso Mamani Anahua | Análisis y Reportes |
 
----
-
-# 🎯 Objetivo General
-
-Aplicar metodologías estructuradas de aseguramiento de la calidad y técnicas avanzadas de pruebas de software sobre el proyecto real **DjangoSIGE** obtenido desde GitHub, con el fin de evaluar críticamente su mantenibilidad, identificar vulnerabilidades o defectos de lógica comercial, y validar el correcto funcionamiento integral de su flujo ERP.
