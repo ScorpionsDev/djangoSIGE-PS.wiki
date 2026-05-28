@@ -12,8 +12,18 @@ El proyecto consiste en realizar pruebas funcionales, técnicas y de calidad sob
 El objetivo principal es aplicar conceptos avanzados de pruebas de software en un entorno empresarial práctico, utilizando herramientas y metodologías reales de análisis, validación de workflows tributarios, automatización y generación de reportes.
 
 ---
+# 🔗 Enlaces del Proyecto
 
-# 🛠️ Herramientas y Tecnologías Bajo Análisis
+| Recurso | Enlace Directo | Descripción |
+|---|---|---|
+| **Código Fuente** | [Ver Repositorio en GitHub](https://github.com/thiagopena/djangoSIGE) | Repositorio original del sistema ERP bajo análisis. |
+| **Documentación Base** | [README del Proyecto](https://github.com/thiagopena/djangoSIGE/blob/master/README.md) | Manual oficial de instalación, dependencias y configuración del sistema. |
+| **Pruebas Unitarias** | [Directorio de Tests en GitHub](https://github.com/thiagopena/djangoSIGE/tree/master/djangosige/tests) | Suite de pruebas unitarias y de integración nativas del proyecto (`tests/`). |
+| **Gestión del Proyecto** | [Scrum Board del Equipo](URL_DE_TU_SCRUM_BOARD_AQUI) | Tablero de control (GitHub Projects / Jira / Trello) para la asignación de tareas de testing. |
+
+---
+
+# Herramientas y Tecnologías Bajo Análisis
 
 | Área | Herramientas / Tecnologías del Proyecto |
 |---|---|
@@ -29,7 +39,7 @@ El objetivo principal es aplicar conceptos avanzados de pruebas de software en u
 
 ---
 
-# 📦 Alcance de la Suite de Pruebas (Módulos del Sistema)
+# Alcance de la Suite de Pruebas (Módulos del Sistema)
 
 El proceso de testing se estructurará evaluando las siguientes implementaciones core del sistema DjangoSIGE:
 
@@ -51,17 +61,6 @@ El proceso de testing se estructurará evaluando las siguientes implementaciones
 | Jhoel Luis | Tester Automatizado |
 | Rodrigo Ferdinand Quispe Huaman | Documentación |
 | Victor Narciso Mamani Anahua | Análisis y Reportes |
-
----
-
-# 📌 Estado del Proyecto de Pruebas
-
-| Etapa | Estado | Observaciones |
-|---|---|---|
-| **Análisis del sistema** | ✅ Completado | Documentación técnica levantada y entornos Docker/uv configurados. |
-| **Diseño de pruebas** | 🚧 En progreso | Elaboración de casos de prueba unitarios, funcionales y estructurales. |
-| **Ejecución de pruebas** | 🚧 En progreso | Corridas locales y validación de cobertura de código. |
-| **Reportes** | ⏳ Pendiente | Generación de matrices de defectos e informe final de calidad. |
 
 ---
 
