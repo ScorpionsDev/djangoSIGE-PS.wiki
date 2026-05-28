@@ -36,17 +36,7 @@ El objetivo principal es aplicar conceptos avanzados de pruebas de software en u
 | **Infraestructura / DevOps** | Docker & Docker Compose (Gunicorn + Nginx) |
 | **Módulos Fiscales** | PySIGNFe (Generación de NF-e/NFC-e y comunicación SEFAZ) |
 
----
 
-# Alcance de la Suite de Pruebas (Módulos del Sistema)
-
-El proceso de testing se estructurará evaluando las siguientes implementaciones core del sistema DjangoSIGE:
-
-* **Módulo de Registros Base (`cadastro`)**: Validación de formularios independientes, restricciones de unicidad y generación automática de datos realistas (CPF/CNPJ utilizando librerías Faker) para Clientes, Proveedores, Empresas, Transportistas y Productos.
-* **Módulo de Autenticación y Seguridad (`login`)**: Gestión de perfiles 1:1 por usuario y matriz de control de accesos/permisos basados en roles dentro de la plataforma empresarial.
-* **Módulos Operacionales de Vendas y Compras**: Ciclos de vida completos de presupuestos y pedidos, flujos lógicos de conversión y verificación del renderizado dinámico de PDFs.
-* **Módulo Financiero y Control de Stock (`estoque`)**: Comportamiento de transacciones concurrentes en el Plan de Cuentas, Flujos de Caja, lanzamientos contables y consistencia del inventario ante movimientos físicos.
-* **Módulo Fiscal y de Integración**: Pruebas de integración simuladas para la validación de estructuras XML de facturación electrónica, descarga, consulta y flujos lógicos de comunicación externa con la pasarela SEFAZ.
 
 ---
 
