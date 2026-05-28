@@ -309,7 +309,7 @@ No se incluyen pruebas de integración, pruebas de interfaz gráfica ni pruebas 
 
 ---
 
-## 9. Pruebas de Módulo de Vendas
+## 9. Pruebas de Módulo de Ventas
 
 | ID | Estrategia | Método probado | Caso de prueba | Resultado esperado |
 |---|---|---|---|---|
