@@ -1,4 +1,3 @@
-# Sistema de Gestión Integrado - djangoSIGE
 
 ## 1. Introducción
 
