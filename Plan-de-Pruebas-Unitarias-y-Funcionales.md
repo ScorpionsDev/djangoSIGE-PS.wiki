@@ -42,7 +42,6 @@ Este plan define exclusivamente la estrategia, el diseño y la ejecución de las
 
 * **Compras:** Gestión de proveedores, órdenes de compra y recepción de insumos.
 * **Ventas:** Gestión de clientes, presupuestos, pedidos de venta y generación de comprobantes en PDF.
-* **Estoque (Inventario):** Control de existencias, movimientos de almacén, entradas/salidas y alertas de stock mínimo.
 
 ### 1.2 Referencias
 
