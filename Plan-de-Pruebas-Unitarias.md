@@ -30,8 +30,8 @@
 
 
 6. [Métricas de Calidad y Cobertura]
-7. [Gestión de Defectos y Criterios de Suspensión](https://www.google.com/search?q=%237-gesti%C3%B3n-de-defectos-y-criterios-de-suspensi%C3%B3n)
-8. [Personal y Matriz de Responsabilidades (RACI)](https://www.google.com/search?q=%238-personal-y-matriz-de-responsabilidades-raci)
+7. [Gestión de Defectos y Criterios de Suspensión]
+8. [Personal y Matriz de Responsabilidades (RACI)]
 
 ---
 
