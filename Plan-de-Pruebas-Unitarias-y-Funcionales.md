@@ -1,36 +1,33 @@
 
 ## Índice
 
-1. [Introducción]
-* 1.1 Alcance
-* 1.2 Referencias
-* 1.3 Glosario
+1. [Introducción](#1-introducción)  
+   1.1 [Alcance](#11-alcance)  
+   1.2 [Referencias](#12-referencias)  
+   1.3 [Glosario](#13-glosario)  
 
+2. [Contexto de las Pruebas](#2-contexto-de-las-pruebas)  
+   2.1 [Proyecto y Subprocesos de Prueba](#21-proyecto-y-subprocesos-de-prueba)  
+   2.2 [Elementos de Prueba](#22-elementos-de-prueba)  
+   2.3 [Alcance de la Prueba](#23-alcance-de-la-prueba)  
+   2.4 [Suposiciones y Restricciones](#24-suposiciones-y-restricciones)  
+   2.5 [Partes Interesadas](#25-partes-interesadas)  
 
-2. [Contexto y Arquitectura de Entornos]
-* 2.1 Entorno de Desarrollo (DEV)
-* 2.2 Entorno de Pruebas (QA Controlado)
+3. [Comunicación de las Pruebas](#3-comunicación-de-las-pruebas)  
 
+4. [Registro de Riesgos](#4-registro-de-riesgos)  
 
-3. [Requisitos del Entorno y Herramientas]
-* 3.1 Requisitos de Software (Stack Tecnológico)
-* 3.2 Requisitos de Hardware y Navegadores
-* 3.3 Herramientas de Testing
+5. [Estrategia de Prueba](#5-estrategia-de-prueba)  
+   5.1 [Subprocesos de prueba](#51-subprocesos-de-prueba)  
+   5.2 [Entregables de Prueba](#52-entregables-de-prueba)  
+   5.3 [Técnicas de diseño de Prueba](#53-técnicas-de-diseño-de-prueba)  
+   5.4 [Criterio de Finalización y Prueba](#54-criterio-de-finalización-y-prueba)  
+   5.5 [Métricas](#55-métricas)  
+   5.6 [Requisitos del entorno de Pruebas](#56-requisitos-del-entorno-de-pruebas)  
+   5.7 [Re-testing y regresión de las Pruebas](#57-re-testing-y-regresión-de-las-pruebas)  
+   5.8 [Criterios de Suspensión y Reanudación](#58-criterios-de-suspensión-y-reanudación)  
 
-
-4. [Estrategia de Pruebas Unitarias (Fase DEV)]
-* 4.1 Cobertura de Código Mínima
-* 4.2 Elementos a Evaluar a Nivel de Código
-
-
-5. [Estrategia de Pruebas Funcionales / Caja Negra (Fase QA)]
-* 5.1 Técnicas de Diseño de Caja Negra
-* 5.2 Escenarios Funcionales por Módulo Evaluado
-
-
-6. [Métricas de Calidad y Cobertura]
-7. [Gestión de Defectos y Criterios de Suspensión]
-8. [Personal y Matriz de Responsabilidades (RACI)]
+6. [Actividades y Estimados de Prueba](#6-actividades-y-estimados-de-prueba)  
 
 ---
 
@@ -38,148 +35,228 @@
 
 ### 1.1 Alcance
 
-Este plan define exclusivamente la estrategia, el diseño y la ejecución de las **Pruebas Unitarias** (Fase DEV) y las **Pruebas Funcionales de Caja Negra** (Fase QA) para el ERP DjangoSIGE. El esfuerzo de validación se concentrará estrictamente en tres módulos clave del negocio:
+Este plan define la estrategia, diseño y ejecución de las **pruebas unitarias (backend)** y las **pruebas funcionales de caja negra** para el sistema ERP **djangoSIGE**. El esfuerzo de validación se concentra estrictamente en tres módulos críticos del negocio:
 
-* **Compras:** Gestión de proveedores, órdenes de compra y recepción de insumos.
-* **Ventas:** Gestión de clientes, presupuestos, pedidos de venta y generación de comprobantes en PDF.
+| Módulo | Descripción |
+|--------|-------------|
+| **Compras** | Gestión de proveedores, presupuestos de compra, pedidos de compra y recepción de insumos. |
+| **Ventas** | Gestión de clientes, presupuestos de venta, pedidos de venta, condiciones de pago y generación de PDF. |
+| **Inventario (Estoque)** | Control de stock, entradas, salidas, transferencias entre locales y actualización automática de existencias. |
 
 ### 1.2 Referencias
 
-* Norma ISO/IEC/IEEE 29119 (Estándar Internacional para Pruebas de Software).
-* Documentación oficial de Django 5.2 (Django Test Framework).
-* Repositorio fuente del proyecto DjangoSIGE en GitHub.
+- ISO/IEC/IEEE 29119 – Estándar Internacional para Pruebas de Software.
+- Documentación oficial de Django 5.2 (Django Test Framework).
+- Documentación de `coverage.py` (herramienta de cobertura de código).
+- Repositorio fuente del proyecto: [djangoSIGE en GitHub](https://github.com/thiagopena/djangoSIGE).
 
 ### 1.3 Glosario
 
-* **PU (Prueba Unitaria):** Validación aislada de funciones, métodos o modelos a nivel de código fuente.
-* **Caja Negra:** Estrategia de testing basada en la especificación de requisitos, sin acceso ni conocimiento de la estructura interna del código.
-* **Estoque:** Término utilizado en el sistema original para referirse a la gestión de inventario y almacenamiento.
+| Término | Definición |
+|---------|-------------|
+| **Prueba Unitaria (PU)** | Validación aislada de funciones, métodos, modelos o formularios, sin dependencias externas (sin base de datos real, sin peticiones HTTP). |
+| **Prueba Funcional / Caja Negra** | Validación de requisitos desde la interfaz de usuario, sin acceso al código interno. |
+| **Cobertura de Código** | Porcentaje de líneas de código ejecutadas por las pruebas unitarias. |
+| **Mock / MagicMock** | Objeto simulado que reemplaza dependencias (ForeignKeys, servicios externos) para aislar la prueba. |
+| **Estoque** | Término original del sistema para referirse al módulo de inventario y almacenamiento. |
 
 ---
 
-## 2. Contexto y Arquitectura de Entornos
+## 2. Contexto de las Pruebas
 
-Para mitigar riesgos y asegurar la repetibilidad de las pruebas, el equipo operará bajo dos entornos con fronteras técnicas bien definidas:
+### 2.1 Proyecto y Subprocesos de Prueba
 
-### 2.1 Entorno de Desarrollo (DEV)
+El proyecto se divide en dos fases de prueba:
 
-* **Objetivo:** Creación, ejecución y depuración de las Pruebas Unitarias.
-* **Dinámica:** Cada desarrollador ejecuta de manera local las pruebas automatizadas sobre sus propios módulos utilizando bases de datos en memoria o instancias locales de desarrollo. El código no puede ser promovido a QA si no cumple con el umbral de cobertura automatizada.
+| Fase | Tipo de prueba | Responsable | Entorno |
+|------|----------------|-------------|---------|
+| **Fase de Desarrollo** | Pruebas Unitarias | Desarrolladores / Diseñadores de Pruebas | Local (máquina del desarrollador) |
+| **Fase de Aseguramiento** | Pruebas Funcionales (Caja Negra) | Analistas de Pruebas | Entorno controlado con Docker |
 
-### 2.2 Entorno de Pruebas (QA Controlado)
+**Subprocesos por módulo:**
 
-* **Objetivo:** Ejecución de pruebas funcionales de caja negra sobre el sistema integrado y desplegado.
-* **Estructura:** Entorno unificado y exclusivo para todo el equipo de testing, desplegado mediante **Docker Compose**. Los probadores interactúan con el sistema únicamente a través de la interfaz web corporativa, simulando el comportamiento real del usuario final.
+- **Compras:** Modelos, formularios, vistas de integración.
+- **Ventas:** Modelos, formularios, vistas de integración.
+- **Inventario:** Modelos (con señal `pre_delete`), formularios, vistas de integración.
 
----
+### 2.2 Elementos de Prueba
 
-## 3. Requisitos del Entorno y Herramientas
+| Tipo | Elementos evaluados |
+|------|----------------------|
+| **Pruebas Unitarias** | Modelos (`models.py`), formularios (`forms.py`), métodos de cálculo, propiedades, validaciones personalizadas. |
+| **Pruebas Funcionales** | Flujos completos: crear presupuesto, generar pedido, facturar, actualizar stock. |
 
-### 3.1 Requisitos de Software (Stack Tecnológico)
+### 2.3 Alcance de la Prueba
 
-Para que el sistema se ejecute bajo condiciones idénticas de QA, el entorno unificado debe contar con las siguientes versiones de software:
+**Incluido:**
 
-* **Motor de Base de Datos:** PostgreSQL 18.
-* **Lenguaje de Programación:** Python 3.12.
-* **Framework Web:** Django 5.2.
-* **Orquestador de Contenedores:** Docker 25.0+ y Docker Compose v2.0+.
+- Pruebas unitarias de modelos y formularios (aisladas, sin base de datos real).
+- Pruebas de integración limitadas (vistas con base de datos de prueba).
+- Medición de cobertura de código con `coverage.py` (mínimo 85% por módulo).
+- Validación de la señal `pre_delete` en inventario (reajuste de stock).
 
-### 3.2 Requisitos de Hardware y Navegadores
+**Excluido:**
 
-* **Navegadores Soportados:** Google Chrome (v120+), Mozilla Firefox (v122+) y Microsoft Edge (v120+).
-* **Resolución de Pantalla Óptima:** Mínimo 1366 × 768 píxeles para asegurar la correcta disposición de las tablas financieras y de inventario.
+- Pruebas de rendimiento o carga.
+- Pruebas de seguridad avanzadas (penetration testing).
+- Pruebas de infraestructura (Docker, PostgreSQL).
+- Pruebas de aceptación del usuario (UAT).
 
-### 3.3 Herramientas de Testing
+### 2.4 Suposiciones y Restricciones
 
-* **Para Pruebas Unitarias:** Django Test Framework (`django.test.TestCase`), `unittest` de Python y la biblioteca `coverage.py` para auditoría de líneas de código.
-* **Para Pruebas Funcionales:** Selenium WebDriver (para la automatización de flujos críticos de caja negra) y Postman/Insomnia (en caso de requerir validaciones directas sobre endpoints expuestos).
+**Suposiciones:**
 
----
+- El entorno de pruebas replicará fielmente el entorno de desarrollo (Python 3.12, Django 5.2, PostgreSQL 18 bajo Docker).
+- Los datos de prueba se generan con `Faker` y se aíslan en transacciones temporales.
 
-## 4. Estrategia de Pruebas Unitarias (Fase DEV)
+**Restricciones:**
 
-### 4.1 Cobertura de Código Mínima
+- Las pruebas unitarias no pueden depender de la base de datos real; se usan `MagicMock` para simular ForeignKeys.
+- La corrección de defectos depende de la disponibilidad del equipo de desarrollo.
+- La ejecución completa de las pruebas unitarias (245 pruebas) toma aproximadamente 0.25 segundos; las de integración (66 pruebas) toman aproximadamente 18 segundos.
 
-Se establece de manera obligatoria que los componentes backend de los módulos de Compras, Ventas y Estoque alcancen un **mínimo del 85% de cobertura** de líneas de código (*Code Coverage*).
+### 2.5 Partes Interesadas
 
-### 4.2 Elementos a Evaluar a Nivel de Código
-
-* **Modelos (Models):** Restricciones de unicidad, tipos de datos, llaves foráneas cruzadas e integridad referencial al eliminar registros (ej. qué sucede con el stock si se elimina un producto).
-* **Lógica de Negocio (Services/Forms):** Funciones de cálculo automático de impuestos por venta, balance de cuentas en compras y la subrutina matemática que deduce existencias del inventario.
-* **Simulaciones (Mocks):** Uso de dobles de prueba para aislar las llamadas externas a los servicios de facturación fiscal electrónica (homologaciones SEFAZ), garantizando que las pruebas no fallen por intermitencias de red ajenas al software.
-
----
-
-## 5. Estrategia de Pruebas Funcionales / Caja Negra (Fase QA)
-
-Las pruebas de caja negra validarán los requisitos operacionales de los tres módulos seleccionados sin inspeccionar el código.
-
-### 5.1 Técnicas de Diseño de Caja Negra
-
-* **Partición de Equivalencia (PE):** División de datos de entrada en rangos válidos e inválidos (ej. ingresar cantidades de stock negativas vs. cantidades permitidas).
-* **Análisis de Valores Límite (AVL):** Pruebas rigurosas en las fronteras de los datos (ej. procesar una venta con $0.00$ en el total, o despachar exactamente la última unidad disponible en el inventario).
-* **Tablas de Decisión:** Combinación de condiciones de negocio complejas (ej. si el cliente es del estado X, el producto tiene el impuesto Y y la venta es al por mayor $\rightarrow$ aplicar descuento Z).
-* **Transición de Estados:** Pruebas secuenciales del flujo lógico del ERP:
-
-```
-[ Presupuesto de Venta ] ──> [ Pedido Confirmado ] ──> [ Despacho de Estoque ]
-
-```
-
-### 5.2 Escenarios Funcionales por Módulo Evaluado
-
-#### Módulo de Compras
-
-* Registro y validación de nuevos proveedores con datos fiscales correctos e incorrectos (PE).
-* Flujo completo de emisión de una Orden de Compra y su posterior transición al estado "Recibido".
-* Verificación de que el costo unitario de los productos comprados actualice correctamente el costo promedio en el sistema.
-
-#### Módulo de Ventas
-
-* Creación de pedidos de venta evaluando el comportamiento del sistema cuando el cliente excede su límite de crédito configurado.
-* Validación de la correcta exportación y formato visual de los presupuestos y facturas en formato **PDF**.
-* Restricción de acceso a las pantallas de facturación para usuarios que solo poseen rol de visualizadores de catálogos.
-
-#### Módulo de Estoque (Inventario)
-
-* Verificación del decremento automático de existencias físicas tras la confirmación de una venta.
-* Prueba de ingreso manual de mercancía por concepto de ajuste de inventario o devoluciones.
-* Disparo automático de notificaciones o banderas visuales en la interfaz cuando el nivel de stock de un producto se sitúa por debajo del "Stock Mínimo" estipulado (AVL).
+| Rol | Responsabilidad |
+|-----|------------------|
+| **Docente** | Aprobación de criterios de aceptación y plan de pruebas. |
+| **Líder de Pruebas** | Coordinación, supervisión, gestión de riesgos. |
+| **Analista de Pruebas** | Diseño y ejecución de casos de prueba funcionales. |
+| **Arquitecto de Pruebas** | Definición de estrategia y herramientas (coverage.py, unittest.mock). |
+| **Diseñador de Pruebas** | Implementación de pruebas unitarias en código. |
 
 ---
 
-## 6. Métricas de Calidad y Cobertura
+## 3. Comunicación de las Pruebas
 
-Para dar por concluido el ciclo de pruebas y certificar la entrega, se recopilarán las siguientes métricas al cierre de las fases:
-
-* **Porcentaje de Cobertura de Código ($CC$):** Medido mediante `coverage.py` durante la fase DEV.
-
-$$CC = \left( \frac{\text{Líneas de código ejecutadas por las PU}}{\text{Total de líneas de código del módulo}} \right) \times 100\% \ge 85\%$$
-
-
-* **Tasa de Éxito de Pruebas Funcionales ($TEP$):** Cantidad de escenarios funcionales pasados sobre el total diseñado para QA.
-
-$$TEP = \left( \frac{\text{Casos de prueba exitosos}}{\text{Total de casos de prueba ejecutados}} \right) \times 100\%$$
-
-
-* **Densidad de Defectos ($DD$):** Relación de errores descubiertos en QA en comparación con el alcance de los requisitos.
-
-$$DD = \frac{\text{Cantidad de defectos detectados}}{\text{Total de requisitos funcionales probados}}$$
-
-
+| Punto de Comunicación | Propósito | Frecuencia | Medios | Responsable |
+|-----------------------|-----------|------------|--------|--------------|
+| Reunión de inicio | Establecer objetivos y plan | Una vez | Google Meet | Líder de Pruebas |
+| Reuniones de revisión | Verificar avances y defectos | 3 veces por semana | Google Meet + Drive | Líder de Pruebas |
+| Reportes de estado | Estado general de pruebas | Diario (reunión breve) | ClickUp, Drive | Analista de Pruebas |
+| Reporte de cobertura | Medición de cobertura de código | Por sprint | `coverage report` | Arquitecto de Pruebas |
 
 ---
 
-## 7. Gestión de Defectos y Criterios de Suspensión
+## 4. Registro de Riesgos
 
-### 7.1 Criterios de Suspensión de Pruebas en QA
+| Número | Riesgo | Probabilidad | Impacto | Severidad | Plan de Mitigación |
+|--------|--------|--------------|---------|-----------|---------------------|
+| 1 | Falsos positivos por mal uso de mocks | 3 | 4 | 12 | Revisión de código de pruebas por el Arquitecto de Pruebas. |
+| 2 | Baja cobertura en módulo Ventas (inicial 47%) | 2 | 5 | 10 | Priorizar creación de pruebas unitarias para `vendas/models.py`. |
+| 3 | Dependencias entre módulos (Compras e Inventario) | 3 | 3 | 9 | Usar `patch` para aislar dependencias. |
+| 4 | Error en señal `pre_delete` de inventario | 2 | 4 | 8 | Prueba específica con base de datos real (DjangoTestCase). |
+| 5 | Configuración incorrecta de cobertura | 2 | 3 | 6 | Validar `.coveragerc` antes de cada ejecución. |
 
-Las actividades del equipo de pruebas funcionales se detendrán inmediatamente si se presenta alguna de las siguientes condiciones bloqueantes:
+---
 
-* El contenedor de la base de datos PostgreSQL 18 no inicializa o rechaza las conexiones de la aplicación Django de forma sistemática.
-* La pantalla de inicio de sesión (*Login*) arroja un error general del servidor (*HTTP 500*) que impida el acceso a la plataforma.
-* Falta de datos base iniciales cargados en el sistema (ausencia de catálogo de productos e inventario inicial) que imposibilite ejecutar los flujos de compras o ventas.
+## 5. Estrategia de Prueba
 
-### 7.2 Criterios de Reanudación
+### 5.1 Subprocesos de prueba
 
-Las pruebas funcionales se reanudarán una vez que el equipo de desarrollo despliegue una corrección estable en el entorno único de QA, verifique la conectividad del stack Docker y el Líder de Pruebas valide la viabilidad de los flujos principales.
+| Subproceso | Descripción |
+|------------|-------------|
+| **Unitarias – Compras** | Validación de `ItensCompra`, `Compra`, `OrcamentoCompra`, `PedidoCompra` y sus formularios. |
+| **Unitarias – Ventas** | Validación de `ItensVenda`, `Venda`, `OrcamentoVenda`, `PedidoVenda`, `CondicaoPagamento`. |
+| **Unitarias – Inventario** | Validación de `LocalEstoque`, `ProdutoEstocado`, `MovimentoEstoque`, `EntradaEstoque`, `SaidaEstoque`, `TransferenciaEstoque` y sus formularios. |
+| **Funcionales (integración)** | Flujos completos: presupuesto de venta, pedido, facturación, actualización de stock. |
+
+### 5.2 Entregables de Prueba
+
+- Plan de pruebas (este documento).
+- Casos de prueba unitarios (archivos `test_models.py` y `test_forms.py` por módulo).
+- Configuración de cobertura (`.coveragerc`).
+- Reportes de cobertura (consola y HTML).
+- Registro de defectos (GitHub Issues).
+- Informe final de pruebas.
+
+### 5.3 Técnicas de diseño de Prueba
+
+| Técnica | Aplicación |
+|---------|-------------|
+| **Partición de equivalencia** | Datos válidos versus inválidos en formularios (ejemplo: cantidad negativa en stock). |
+| **Análisis de valores límite** | Stock mínimo igual a cero, cantidad máxima permitida. |
+| **Pruebas de transición de estados** | Presupuesto, Pedido, Facturado, Cancelado, Recibido. |
+| **Aislamiento con mocks** | Sustitución de ForeignKeys con `MagicMock` en pruebas unitarias. |
+| **Pruebas de señal** | Validación de `pre_delete` para reajuste de stock. |
+
+### 5.4 Criterio de Finalización y Prueba
+
+Se consideran finalizadas las pruebas cuando se cumplen las siguientes condiciones:
+
+- Se ejecutaron el 100% de las pruebas unitarias diseñadas (245 pruebas).
+- La cobertura de código en los tres módulos supera el 85% (se alcanzó 98.73% en unitarias).
+- Todos los defectos críticos y de alta prioridad fueron corregidos y verificados.
+- El Líder de Pruebas ha aprobado el informe final de pruebas.
+
+### 5.5 Métricas
+
+| Métrica | Fórmula | Umbral |
+|---------|---------|--------|
+| Cobertura de código (unitarias) | (líneas ejecutadas / total líneas) × 100 | Mayor o igual a 85% |
+| Tasa de éxito de pruebas | (casos exitosos / total casos) × 100 | Mayor o igual a 95% |
+| Tiempo de ejecución de pruebas | Tiempo total de la suite | Menor a 1 minuto (unitarias) |
+
+**Resultados alcanzados:**
+
+| Módulo | Cobertura unitaria |
+|--------|-------------------|
+| Compras | 94 – 100% |
+| Ventas | 100% |
+| Inventario | 98 – 100% |
+| **Promedio** | **98.73%** |
+
+### 5.6 Requisitos del entorno de Pruebas
+
+#### 5.6.1 Ambiente de pruebas
+
+| Componente | Versión / Configuración |
+|------------|--------------------------|
+| Sistema operativo | Ubuntu 22.04 / Windows 11 |
+| Navegadores | Chrome, Firefox, Edge (últimas versiones) |
+| Contenedores | Docker Compose con PostgreSQL 18, Gunicorn, Nginx |
+
+#### 5.6.2 Herramientas de Pruebas
+
+| Herramienta | Propósito |
+|-------------|-----------|
+| `unittest` / `django.test.TestCase` | Framework base de pruebas unitarias. |
+| `coverage.py` | Medición de cobertura de código. |
+| `unittest.mock` / `MagicMock` | Aislamiento de dependencias. |
+| `selenium` (opcional) | Pruebas funcionales automatizadas. |
+
+### 5.7 Re-testing y regresión de las Pruebas
+
+- **Re-testing:** Se ejecuta inmediatamente después de corregir un defecto, usando el mismo caso de prueba que falló originalmente.
+- **Regresión:** Se ejecuta la suite completa de pruebas unitarias (245 pruebas) antes de cada commit y en cada solicitud de integración mediante GitHub Actions.
+
+### 5.8 Criterios de Suspensión y Reanudación
+
+#### 5.8.1 Criterios de suspensión
+
+Las pruebas se suspenden si:
+
+- El contenedor de PostgreSQL no responde a las conexiones.
+- La cobertura de código cae por debajo del 70% en algún módulo crítico.
+- Se detecta un error bloqueante en la lógica de actualización de stock.
+
+#### 5.8.2 Criterio de reanudación
+
+Las pruebas se reanudan cuando:
+
+- El entorno de pruebas ha sido restaurado y validado.
+- Los errores bloqueantes han sido corregidos y verificados mediante re-testing.
+
+---
+
+## 6. Actividades y Estimados de Prueba
+
+| Actividad | Duración estimada | Responsable |
+|-----------|-------------------|--------------|
+| Definición de estrategia de pruebas unitarias | 1 día | Arquitecto de Pruebas |
+| Configuración de `coverage.py` y `.coveragerc` | 0.5 día | Arquitecto de Pruebas |
+| Implementación de pruebas unitarias – Compras | 2 días | Diseñador de Pruebas |
+| Implementación de pruebas unitarias – Ventas | 2 días | Diseñador de Pruebas |
+| Implementación de pruebas unitarias – Inventario | 1.5 días | Diseñador de Pruebas |
+| Ejecución y ajuste de cobertura | 1 día | Analista de Pruebas |
+| Documentación de resultados | 1 día | Líder de Pruebas |
