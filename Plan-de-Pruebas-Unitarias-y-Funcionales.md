@@ -1,4 +1,3 @@
-# Plan de Pruebas Unitarias y Funcionales – DjangoSIGE (ERP)
 
 ## Índice
 
