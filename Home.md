@@ -32,9 +32,7 @@ El objetivo principal es aplicar conceptos avanzados de pruebas de software en u
 | **Lenguaje Base** | Python 3.12 (gestionado con `uv` o `pip`) |
 | **Framework Web** | Django 5.2.x (LTS) |
 | **Base de Datos** | PostgreSQL 18 (Despliegue vía Docker) |
-| **Generación de Reportes**| WeasyPrint (HTML a PDF) |
 | **Infraestructura / DevOps** | Docker & Docker Compose (Gunicorn + Nginx) |
-| **Módulos Fiscales** | PySIGNFe (Generación de NF-e/NFC-e y comunicación SEFAZ) |
 
 
 
