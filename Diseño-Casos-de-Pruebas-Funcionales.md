@@ -25,7 +25,7 @@ A continuación, se detallan los requisitos funcionales cubiertos por el conjunt
 | RF-COM-01 | Compras | Gestión de Presupuesto de Compra| Alta |
 | RF-COM-02 | Compras | Conversión de Presupuesto a Pedido | Alta |
 | RF-COM-03 | Compras | Gestión de Pedidos de Compra | Alta |
-| RF-VEN-01 | Ventas | Gestión de Presupuesto de Venta (Orçamento de Venda) | Alta |
+| RF-VEN-01 | Ventas | Gestión de Presupuesto de Venta | Alta |
 | RF-VEN-02 | Ventas | Conversión de Presupuesto a Pedido de Venta | Alta |
 | RF-VEN-03 | Ventas | Gestión de Pedidos de Venta | Alta |
 | RF-EST-01 | Estoque | Gestión de Movimientos de Estoque (Entrada, Salida, Transferencia) | Alta |
