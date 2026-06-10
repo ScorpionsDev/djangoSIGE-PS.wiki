@@ -369,7 +369,7 @@ Cada caso de prueba será descrito siguiendo una estructura estandarizada:
 | :--- | :--- | :--- | :--- |
 | EST01-CP-001 | data_movimento=06/06/2026, local_dest=1, produto=1, quantidade=10.00, valor_unit=5.00 | Entrada registrada. El stock global y del local 1 aumenta en 10 unidades | f+ |
 | EST01-CP-002 | data_movimento=06/06/2026, local_orig=1, produto=1, quantidade=5.00 | Saída registrada. El stock global y del local 1 disminuye en 5 unidades | f+ |
-| EST01-CP-003 | data_movimento=06/06/2026, local_orig=1, produto=1, quantidade=100.00 (con stock de 10) | La cantidad retirada se ajusta a 10.00 y el stock local 1 queda en 0.00 | f+ |
+| EST01-CP-003 | data_movimento=06/06/2026, local_orig=1, produto=1, quantidade=100.00 (con stock de 5) | La cantidad retirada se ajusta a 5.00 y el stock local 1 queda en 0.00 | f+ |
 | EST01-CP-004 | local_estoque_orig=1, local_estoque_dest=2, produto=1, quantidade=3.00 | Transferencia registrada. El stock del local 1 disminuye 3 y el del local 2 aumenta 3 | f+ |
 | EST01-CP-005 | Eliminar movimiento de Entrada (ID key) de la lista | El movimiento se elimina y el stock del producto disminuye por signal | f+ |
 | EST01-CP-006 | Eliminar movimiento de Saída (ID key) de la lista | El movimiento se elimina y el stock del producto aumenta por signal | f+ |
