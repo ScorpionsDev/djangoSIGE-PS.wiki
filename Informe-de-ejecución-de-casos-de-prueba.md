@@ -111,18 +111,6 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 ##### Evidencia
 
-
-<img width="512" height="237" alt="unnamed" src="https://github.com/user-attachments/assets/def241f3-c14e-46b1-9968-2c333d2f63f5" />
-<img width="1591" height="910" alt="image" src="https://github.com/user-attachments/assets/9fc8857e-4054-4b82-8200-d0eaf38e0599" />
-<img width="1581" height="758" alt="image" src="https://github.com/user-attachments/assets/031a6da6-738f-447c-ad18-730a2187813d" />
-
-<img width="1585" height="515" alt="image" src="https://github.com/user-attachments/assets/dc2d0728-b1aa-455e-95a1-269d64b48f23" />
-<img width="1590" height="392" alt="image" src="https://github.com/user-attachments/assets/4d5761d7-fbfa-41a8-80d1-0b58f86d3f9e" />
-<img width="1610" height="500" alt="image" src="https://github.com/user-attachments/assets/46e127eb-0644-48b6-9589-7f3f1d4ba5f0" />
-<img width="1623" height="456" alt="image" src="https://github.com/user-attachments/assets/f90be4bd-77bd-4e4b-a4cb-7186a49a6b6a" />
-<img width="1618" height="448" alt="image" src="https://github.com/user-attachments/assets/ea758192-7a74-412c-b94c-be54317695aa" />
-<img width="1621" height="454" alt="image" src="https://github.com/user-attachments/assets/bbd8b6d7-ca9f-4b68-9503-22687b058145" />
-<img width="1638" height="449" alt="image" src="https://github.com/user-attachments/assets/41bbb487-279a-4d31-988a-a5bd4e4652e9" />
 <p align="center">
   <img src="https://github.com/user-attachments/assets/def241f3-c14e-46b1-9968-2c333d2f63f5" alt="Captura">
 </p>
