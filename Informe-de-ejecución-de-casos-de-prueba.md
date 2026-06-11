@@ -112,7 +112,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 ##### Evidencia
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/c935ef21-e329-496f-a2e4-21805aed777a"  alt="Captura"/>
+  <img src="https://github.com/user-attachments/assets/c935ef21-e329-496f-a2e4-21805aed777a" alt="Captura">
 </p>
 
 
