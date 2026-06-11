@@ -496,11 +496,30 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 ---
 
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM02-CP-004** | Verificar error al usar ID de presupuesto inexistente. | Manual | Exitos | No se encontraron defectos |
+
+* **Resultado esperado:** “Error: 404 recurso no encontrado”
+* **Resultado obtenido:** “Error: 404 Esta página no existe”
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/4cfd8adc-64f8-436a-9cba-b69314f09dae" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se muestra que al momento de entrar a un presupuesto con un ID inexistente sale error 404 el cual menciona que esta página no existe y nos muestra un botón para volver a la página principal.
+
+---
+
 ### Casos cubiertos – Conversión de Presupuesto a Pedido (RF-COM-02)
 
 | Total de casos | Ejecutados | Exitosos | No exitosos |
 | :---: | :---: | :---: | :---: |
-| 3 | 3 | 3 | 0 |
+| 4 | 4 | 4 | 0 |
 
 ---
 
@@ -609,7 +628,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 <p align="center">
 <p align="center">
-<img src="https://github.com/user-attachments/assets/f7e6a5ec-35a1-4fca-a374-1921dfb1fdf2" alt="Captura">
+<img src="https://github.com/user-attachments/assets/016db934-586f-456c-bf8f-71e744810cca" alt="Captura">
 </p>
 </p>
 
