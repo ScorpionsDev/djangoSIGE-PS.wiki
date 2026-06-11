@@ -451,9 +451,8 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 <p align="center">
   <img src="https://github.com/user-attachments/assets/41bbb487-279a-4d31-988a-a5bd4e4652e9" alt="Captura">
 </p>
-
-
 Se muestra el formulario completado y el mensaje “Presupuesto de venta 1 añadido correctamente”, confirmando la creación y listado en la interfaz.
+
 ---
 
 | ID | Descripción | Tipo | Estado | Defectos |
