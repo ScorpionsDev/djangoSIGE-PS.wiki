@@ -98,7 +98,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 ## 3. Resultados de ejecución
 
-### 3.1. Módulo Ventas
+### 3.1. Módulo Compras
 
 #### 3.1.1. Gestión de presupuestos de compra (RF-COM-01)
 
