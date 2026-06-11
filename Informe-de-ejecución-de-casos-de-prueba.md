@@ -1269,8 +1269,12 @@ Se muestra el presupuesto seleccionado y la acción de eliminación realizada, c
 
 ---
 
-## 4. Cobertura
+## 4. Conclusiones
 
----
+Durante la ejecución de las pruebas, basadas en el catálogo de casos previamente diseñado, se evaluaron las funcionalidades más importantes del sistema **DjangoSIGE**, abarcando exclusivamente el frontend de los módulos de **Compras, Ventas e Inventario**, así como aspectos de integración entre estos módulos y la correcta persistencia de los datos visualizados en la interfaz.
 
-## 5. Conclusiones
+Se ejecutaron **manualemente** un total de **60 casos de prueba**, distribuidos entre los tres módulos funcionales del sistema. Los resultados muestran que el **100% de los casos fueron exitosos**, lo que refleja una excelente estabilidad general de la aplicación desde el punto de vista funcional y un cumplimiento pleno de los requisitos definidos para el alcance evaluado.
+
+No se identificaron problemas relacionados con el entorno de despliegue, gracias a que el sistema fue probado sobre una instalación local gestionada mediante **Docker**, lo que garantizó un entorno controlado, aislado y reproducible desde el inicio. Esto permitió ejecutar todas las pruebas de forma fluida, sin retrasos ni necesidad de reintentos.
+
+En general, el proceso permitió verificar el correcto comportamiento de los principales procesos de negocio (compras, ventas y control de inventario), validar la cobertura funcional de los módulos analizados y reforzar la comunicación entre los roles de QA y desarrollo, contribuyendo así a la mejora continua de la calidad del sistema DjangoSIGE.
