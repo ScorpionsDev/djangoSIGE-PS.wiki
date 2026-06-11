@@ -60,7 +60,7 @@ El siguiente diagrama presenta el modelo Entidad–Relación (ER) de la base de 
 | Eduardo Sebastian Stephan Portugal Portugal | Líder de Testing |
 | Edysson Darwin Quispe Marca | Tester Funcional |
 | Juan Victor Salas Aguilar | Tester |
-| Jhoel Luis | Tester Automatizado |
+| Jhoel Luis Vera Zapacayo | Tester Automatizado |
 | Rodrigo Ferdinand Quispe Huaman | Documentación |
 | Victor Narciso Mamani Anahua | Análisis y Reportes |
 
