@@ -506,7 +506,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 ### 3.2. Módulo Ventas
 
-#### 3.2.1. Gestión de Orçamentos de Venda (RF-VEN-01)
+#### 3.2.1. Gestión de Presupuestos de Venta (RF-VEN-01)
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
@@ -890,7 +890,7 @@ Se muestra el presupuesto en estado Aberto seleccionado, se genera el pedido de 
   <img src="https://github.com/user-attachments/assets/3760f52f-1d7e-4be1-adf6-4acf8f0ddde1" alt="Captura">
 </p>
 
-Se muestra la URL `:8000/vendas/orcamentovenda/editar/99999/` en la interfaz, confirmando que el sistema retorna un error 404 para un ID inexistente.
+Se muestra la URL `http://127.0.0.1:8000/vendas/orcamentovenda/editar/99999/` en la interfaz, confirmando que el sistema retorna un error 404 para un ID inexistente.
 
 ---
 
