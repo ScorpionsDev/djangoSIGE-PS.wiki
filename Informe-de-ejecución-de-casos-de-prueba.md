@@ -785,6 +785,15 @@ Se muestra el presupuesto seleccionado y la acción de eliminación realizada, c
 Se muestra el presupuesto seleccionado y la generación del PDF, confirmando que el archivo contiene correctamente toda la información ingresada en la interfaz.
 
 ---
+### Casos Cubiertos – Gestión de presupuestos de ventas (RF-VEN-01)
+
+| Total de casos | Ejecutados | Exitosos | No exitosos |
+| :---: | :---: | :---: | :---: |
+| 11 | 11 | 11 | 0 |
+
+---
+
+
 
 
 
