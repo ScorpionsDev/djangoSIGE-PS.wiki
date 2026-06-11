@@ -687,7 +687,28 @@ Se muestra el presupuesto seleccionado en estado Aberto y la acción de cancelar
 
 ---
 
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN01-CP-007** | Verificar que un presupuesto vencido aparezca en la lista de vencidos | Manual | Exitoso | No se encontraron defectos |
 
+* **Resultado esperado:** El presupuesto aparece en la lista de vencidos
+* **Resultado obtenido:** El presupuesto aparece en la lista de vencidos
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/66c1ff51-6427-4bfa-ad23-b45dd349ac44" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/a750b304-bff7-4f34-9873-3e17c89f34d8" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/2f1db55b-0965-4196-a00a-86674f09e553" alt="Captura">
+</p>
+
+Se muestra el presupuesto con fecha de vencimiento pasada y la lista de presupuestos vencidos, confirmando que el sistema identifica correctamente los presupuestos vencidos.
+
+---
 
 
 
