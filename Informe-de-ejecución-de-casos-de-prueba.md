@@ -111,7 +111,10 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 ##### Evidencia
 
-<img width="512" height="237" alt="image" src="https://github.com/user-attachments/assets/c935ef21-e329-496f-a2e4-21805aed777a" />
+<p align="center">
+  <img width="512" height="237" alt="image" src="https://github.com/user-attachments/assets/c935ef21-e329-496f-a2e4-21805aed777a" />
+</p>
+
 
 
 Se muestra el formulario completado y el mensaje “Presupuesto de venta 1 añadido correctamente”, confirmando la creación y listado en la interfaz.
