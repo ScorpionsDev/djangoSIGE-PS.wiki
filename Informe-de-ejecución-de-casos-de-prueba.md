@@ -454,9 +454,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 
 Se muestra el formulario completado y el mensaje “Presupuesto de venta 1 añadido correctamente”, confirmando la creación y listado en la interfaz.
-
-
-### 3.2.1. Gestión de Orçamentos de Venda (RF-VEN-01)
+---
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
@@ -482,12 +480,40 @@ Se muestra el formulario completado y el mensaje “Presupuesto de venta 1 añad
 
 Se muestra el formulario con el campo cliente vacío y el mensaje “Selecciona un elemento de la lista”, confirmando la validación del sistema.
 
+---
 
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN01-CP-003** | Validar error al no agregar ítems en presupuesto de venta | Manual | Exitoso | No se encontraron defectos |
 
-<img width="1594" height="740" alt="image" src="https://github.com/user-attachments/assets/dcf46c2b-0cf0-4d4b-9b9c-36e699b831ac" />
-<img width="1587" height="898" alt="image" src="https://github.com/user-attachments/assets/72c4a391-010f-4676-af88-c4dfa15c65e7" />
-<img width="1586" height="749" alt="image" src="https://github.com/user-attachments/assets/18d7ac03-6c17-4b2b-9966-eb0f8dd2c3be" />
-<img width="1584" height="916" alt="image" src="https://github.com/user-attachments/assets/7401ddd4-9a4c-4b2a-9558-04d6c9df5900" />
+* **Resultado esperado:** Error: formulario inválido sin ítems
+* **Resultado obtenido:** Error: formulario inválido sin ítems
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3a50c9ee-7bb9-4113-a6d0-ea78c79d187b" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/be476d09-4dc6-48b1-b67a-1cfccc1403bd" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/9a044e1b-b300-4e91-9836-8d3a309bc3f6" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/31c96f9e-60f8-4da8-9e4e-7d0587c1a7ea" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/07668f06-faad-4dac-9ebe-23c111694a4b" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/a17425cc-2e4e-4012-b7fe-81827883ed83" alt="Captura">
+</p>
+
+Se muestra el formulario del presupuesto sin ítems agregados y el campo de producto resaltado en rojo, confirmando que al menos un ítem es obligatorio para guardar el presupuesto.
+
+---
+
 
 
 ### 3.3. Módulo Estoque
