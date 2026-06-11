@@ -98,6 +98,307 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 ## 3. Resultados de ejecución
 
+### 3.1. Módulo Ventas
+
+#### 3.1.1. Gestión de presupuestos de compra (RF-COM-01)
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM01-CP-001** | Verificar creación de presupuesto con datos válidos. | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Presupuesto creado y listado correctamente.
+* **Resultado obtenido:** Presupuesto creado y listado correctamente.
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/0340d2d4-4d3f-4dec-b071-60492a0a75b4" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/ea161788-0afe-45ea-aa0f-6f48d9bdec3d" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/5b512ea7-e8a4-4cef-bd3e-5f708471b1c0" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/5597aafc-ffb7-4402-87e9-bf2b6a0c3ca9" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/69de6669-c929-4001-9356-a429b875b359" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se muestra que la creación del presupuesto es exitosa y queda registrada en el sistema, a la espera de ser utilizada.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM01-CP-002** | Verificar que el campo proveedor no admita valores vacíos. | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Error: campo de proveedor obligatorio.
+* **Resultado obtenido:** Error: campo de proveedor obligatorio.
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/4134f37d-110b-4c96-8cca-7d13c2837bff" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/2579a458-9d1f-4d79-bf28-a48abcff5cd2" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/86bcd175-2d46-4229-8f5a-32ac2824c177" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/141eb10a-156b-40a5-aa81-af2634fe29be" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se muestra que la creación del presupuesto es rechazada porque el proveedor es obligatorio y el sistema informa que debe seleccionarse un proveedor de la lista.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM01-CP-003** | Verificar que se requiera al menos un ítem de compra. | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Error: formulario inválido sin ítems.
+* **Resultado obtenido:** El sistema resalta en rojo la sección de productos.
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/9a85c0b9-3fbb-419c-b5db-5cc57aeccb77" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/a6a4e5fb-3633-4368-a561-0d2e01aa0f47" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/aad89721-4c91-443b-b157-a3a0c69c5c34" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/9e8c5a4b-5959-47c5-bc40-36cc6eb9ade7" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/0adbd4b4-a1a5-44aa-a051-cf9799a59862" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se muestra que el sistema no permite la creación del presupuesto de compra porque no se ha añadido ningún producto y resalta la tabla correspondiente indicando que falta agregar al menos un ítem de compra.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM01-CP-004** | Verificar que se pueda editar un presupuesto existente. | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Presupuesto editado y cambios persistentes.
+* **Resultado obtenido:** Presupuesto de compra 1 editado con éxito.
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/a2e2777c-b604-4a9f-b14e-aef1f4b0ed63" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/82332e1a-3c8e-421e-92a5-7fec5f69ac80" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/7de3dc31-fc5d-434f-bd86-e126f8f09b56" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se muestra cómo se modifica la información de un presupuesto existente y cómo el sistema registra correctamente los cambios realizados.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM01-CP-005** | Verificar que la opción copiar genere un duplicado editable del presupuesto. | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Presupuesto copiado genera duplicado editable.
+* **Resultado obtenido:** Al copiar, se crea un nuevo presupuesto con el siguiente ID disponible y es editable.
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/b6a606ff-fd31-45ab-9327-98fade24c434" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/c0be0bb2-0999-410a-85ea-f11edc4cf294" alt="Captura">
+</p>
+</p>
+
+**Descripción:** El sistema no muestra un mensaje de confirmación, pero se observa que la copia se realiza correctamente y se genera un nuevo presupuesto duplicado que puede ser editado.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM01-CP-006** | Verificar cancelación de presupuesto. | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Estado cambia a Cancelado.
+* **Resultado obtenido:** Estado cambia a Cancelado.
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/335a6f23-5849-4f6e-9403-5e3a49ce25fd" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/bffd5207-2217-4416-99e1-2043aa14dab7" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se muestra que al cancelar el presupuesto, el estado cambia a "Cancelado" y las opciones para generar pedido o cancelar desaparecen, indicando que ya no puede ser modificado ni utilizado para generar pedidos.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM01-CP-007** | Verificar que presupuesto vencido aparezca en lista "Vencidos". | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Presupuesto aparece en lista Vencidos.
+* **Resultado obtenido:** Presupuesto aparece en lista Vencidos.
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/f72eec4c-c34a-42d7-93b4-c2b389699455" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/8800519e-4e06-4946-953b-201fa666e5b8" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se muestra que el presupuesto cuya fecha de vencimiento ya expiró aparece correctamente dentro de la lista de presupuestos vencidos del sistema.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM01-CP-008** | Verificar que presupuesto con vencimiento hoy aparezca en lista "Vence Hoy". | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Presupuesto aparece en lista de Vence Hoy.
+* **Resultado obtenido:** Presupuesto aparece en lista de Vence Hoy.
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/2ec16895-e7ce-41cd-a55c-2cb06e0e30ec" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/f11bdff4-6132-4c56-a761-41087f0c7404" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/884faa17-c70d-489c-9164-32e6fc346c9f" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se evidencia que el sistema cuenta con una sección para los presupuestos que vencen en la fecha actual y que el presupuesto evaluado aparece correctamente en dicha lista.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM01-CP-009** | Verificar eliminación de presupuesto. | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Presupuesto eliminado desaparece de la lista.
+* **Resultado obtenido:** Presupuesto eliminado desaparece de la lista.
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/28201983-faf7-4d92-be56-7c3061775a97" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/3efd5207-19e5-44be-9ceb-a8ca95652866" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/6bb9e79e-5a19-4673-bcbc-84e33b20a0ca" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se evidencia que el presupuesto fue eliminado correctamente y que deja de mostrarse en el listado de presupuestos disponibles del sistema.
+
+---
+
+### Casos Cubiertos – Gestión de presupuestos de compra (RF-COM-01)
+
+| Total de casos | Ejecutados | Exitosos | No exitosos |
+| :---: | :---: | :---: | :---: |
+| 9 | 9 | 9 | 0 |
+
 ### 3.2. Módulo Ventas
 
 #### 3.2.1. Gestión de Orçamentos de Venda (RF-VEN-01)
