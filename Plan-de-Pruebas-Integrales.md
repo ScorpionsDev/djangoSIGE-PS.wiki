@@ -1,4 +1,3 @@
-# PLAN DE PRUEBAS INTEGRALES
 ## DjangoSIGE - Plan de Pruebas Integrales
 
 # 1. Introducción
@@ -118,137 +117,296 @@ Validar el comportamiento del sistema desde la perspectiva del usuario final.
 
 ---
 
-# 4. Estrategia de Pruebas Unitarias (Fase DEV)
+# 4. Estrategia de Pruebas Integrales (Fase DEV y QA)
 
-## 4.1 Cobertura de Código Mínima
+## 4.1 Objetivo de las Pruebas Integrales
 
-Se establece una cobertura mínima del **80%** para:
+Verificar que los módulos de **Compras**, **Inventario** y **Ventas** interactúan correctamente entre sí, garantizando:
 
-- Modelos.
-- Vistas.
-- Funciones de negocio.
-- Validaciones.
+- Integridad de los datos.
+- Consistencia del stock.
+- Correcta propagación de cambios entre módulos.
+- Trazabilidad de movimientos de inventario.
+- Cumplimiento de los procesos de negocio del ERP.
 
-## 4.2 Elementos a Evaluar a Nivel de Código
+## 4.2 Flujos de Negocio Evaluados
 
-### Compras
+### Flujo 1: Compra → Inventario
 
-- Creación de compras.
-- Validación de cantidades.
-- Registro de movimientos de entrada.
-
-### Inventario
-
-- Actualización de stock.
-- Consultas de existencias.
-- Movimientos de inventario.
-
-### Ventas
-
-- Registro de ventas.
-- Descuento de stock.
-- Validación de disponibilidad.
-
-## 4.3 Configuración del Framework de Pruebas Unitarias
-
-Framework utilizado:
-
-- unittest
-- django.test.TestCase
-
-### Ejecución
-
-```bash
-python manage.py test
+```text
+Proveedor
+   ↓
+Compra
+   ↓
+Inventario
 ```
 
-## 4.4 Configuración de la Herramienta de Cobertura
+**Validaciones:**
 
-Herramienta utilizada:
+- Registro correcto de la compra.
+- Actualización automática del stock.
+- Registro del movimiento de entrada.
+- Persistencia correcta de los datos.
 
-**Coverage.py**
+---
 
-### Comandos
+### Flujo 2: Inventario → Venta
 
-```bash
-coverage run manage.py test
-coverage report
-coverage html
+```text
+Inventario
+    ↓
+Venta
+```
+
+**Validaciones:**
+
+- Consulta correcta del stock disponible.
+- Descuento automático de existencias.
+- Registro del movimiento de salida.
+- Actualización inmediata del inventario.
+
+---
+
+### Flujo 3: Compra → Inventario → Venta
+
+```text
+Compra
+   ↓
+Inventario
+   ↓
+Venta
+```
+
+**Validaciones:**
+
+- Disponibilidad inmediata del producto comprado.
+- Actualización correcta del stock.
+- Consistencia del inventario después de la venta.
+- Integridad de las transacciones realizadas.
+
+## 4.3 Integraciones a Evaluar
+
+| ID | Integración |
+|----|-------------|
+| INT-01 | Compras ↔ Inventario |
+| INT-02 | Inventario ↔ Ventas |
+| INT-03 | Compras ↔ Inventario ↔ Ventas |
+
+## 4.4 Cobertura de Integración
+
+Se considerará aceptable cuando:
+
+- El 100% de las interfaces entre módulos hayan sido evaluadas.
+- El 100% de los flujos críticos hayan sido ejecutados.
+- No existan errores críticos de integración.
+- La consistencia de inventario sea correcta en todos los escenarios evaluados.
+
+---
+
+# 5. Estrategia de Pruebas Integrales / Caja Negra (Fase QA)
+
+## 5.1 Técnicas Utilizadas
+
+### Casos de Uso
+
+Validación de los procesos reales del negocio utilizando el sistema ERP.
+
+### Flujo End-to-End
+
+Ejecución completa de operaciones desde el registro de compras hasta la venta final.
+
+### Pruebas Basadas en Riesgo
+
+Priorización de escenarios que afectan directamente al control de inventario y a la continuidad del negocio.
+
+### Partición de Equivalencia
+
+Validación de entradas válidas e inválidas en los procesos de compra y venta.
+
+### Análisis de Valores Límite
+
+Pruebas sobre cantidades mínimas, máximas y valores cercanos a los límites permitidos.
+
+---
+
+## 5.2 Escenarios Integrales Evaluados
+
+### PI-01 Compra actualiza Inventario
+
+**Módulos involucrados**
+
+- Compras
+- Inventario
+
+**Precondiciones**
+
+- Producto registrado.
+- Proveedor registrado.
+- Stock inicial conocido.
+
+**Pasos**
+
+1. Registrar una compra de 20 unidades.
+2. Confirmar la compra.
+3. Consultar el inventario.
+
+**Resultado esperado**
+
+- La compra se registra correctamente.
+- Se genera un movimiento de entrada.
+- El stock incrementa en 20 unidades.
+
+---
+
+### PI-02 Venta descuenta Inventario
+
+**Módulos involucrados**
+
+- Ventas
+- Inventario
+
+**Precondiciones**
+
+- Producto con stock suficiente.
+
+**Pasos**
+
+1. Registrar una venta de 10 unidades.
+2. Confirmar la operación.
+3. Consultar el inventario.
+
+**Resultado esperado**
+
+- La venta se registra correctamente.
+- Se genera un movimiento de salida.
+- El stock disminuye en 10 unidades.
+
+---
+
+### PI-03 Venta con Stock Insuficiente
+
+**Módulos involucrados**
+
+- Ventas
+- Inventario
+
+**Precondiciones**
+
+- Stock disponible menor a la cantidad solicitada.
+
+**Pasos**
+
+1. Intentar vender una cantidad superior al stock disponible.
+
+**Resultado esperado**
+
+- La operación es rechazada.
+- Se muestra un mensaje de error.
+- El inventario permanece sin cambios.
+
+---
+
+### PI-04 Flujo Completo Compra → Venta
+
+**Módulos involucrados**
+
+- Compras
+- Inventario
+- Ventas
+
+**Precondiciones**
+
+- Producto con stock inicial de 0 unidades.
+
+**Pasos**
+
+1. Registrar compra de 100 unidades.
+2. Verificar actualización del inventario.
+3. Registrar venta de 30 unidades.
+4. Consultar stock final.
+
+**Resultado esperado**
+
+- Entrada registrada correctamente.
+- Salida registrada correctamente.
+- Stock final igual a 70 unidades.
+
+---
+
+### PI-05 Múltiples Compras y Ventas
+
+**Módulos involucrados**
+
+- Compras
+- Inventario
+- Ventas
+
+**Pasos**
+
+1. Comprar 50 unidades.
+2. Comprar 30 unidades.
+3. Vender 20 unidades.
+4. Vender 10 unidades.
+5. Consultar inventario.
+
+**Resultado esperado**
+
+- Todos los movimientos son registrados.
+- El stock final coincide con los movimientos realizados.
+
+**Fórmula de validación**
+
+```text
+Stock Final = Stock Inicial + Entradas - Salidas
 ```
 
 ---
 
-# 5. Estrategia de Pruebas Funcionales / Caja Negra (Fase QA)
+### PI-06 Consistencia de Movimientos
 
-## 5.1 Técnicas de Diseño de Caja Negra
+**Módulos involucrados**
 
-Las pruebas se diseñarán utilizando:
+- Compras
+- Inventario
+- Ventas
 
-- Partición de equivalencia.
-- Análisis de valores límite.
-- Tablas de decisión.
-- Casos de uso del negocio.
+**Pasos**
 
-## 5.2 Escenarios Funcionales por Módulo Evaluado
+1. Registrar varias compras.
+2. Registrar varias ventas.
+3. Consultar historial de movimientos.
 
-### Compras
+**Resultado esperado**
 
-#### CP-01 Registro correcto de compra
-
-**Resultado esperado:**
-La compra se almacena correctamente.
-
-#### CP-02 Compra con cantidad inválida
-
-**Resultado esperado:**
-El sistema rechaza la operación.
+- Cada compra genera una entrada.
+- Cada venta genera una salida.
+- No existen movimientos duplicados.
+- El saldo coincide con el stock actual.
 
 ---
 
-### Inventario
+### PI-07 Recuperación ante Error
 
-#### CP-03 Actualización automática de stock
+**Módulos involucrados**
 
-**Resultado esperado:**
-El stock incrementa al registrar una compra.
+- Compras
+- Inventario
 
-#### CP-04 Consulta de existencias
+**Escenario**
 
-**Resultado esperado:**
-La cantidad mostrada coincide con la base de datos.
+Interrupción del proceso durante el registro de una compra.
 
----
+**Pasos**
 
-### Ventas
+1. Iniciar una compra.
+2. Simular fallo antes de finalizar la transacción.
+3. Consultar la base de datos.
 
-#### CP-05 Venta con stock disponible
+**Resultado esperado**
 
-**Resultado esperado:**
-La venta se registra exitosamente.
-
-#### CP-06 Venta con stock insuficiente
-
-**Resultado esperado:**
-La operación es rechazada.
-
----
-
-### Integración
-
-#### CP-07 Flujo Compra → Inventario
-
-**Resultado esperado:**
-Se genera entrada de inventario.
-
-#### CP-08 Flujo Inventario → Venta
-
-**Resultado esperado:**
-Se descuenta el stock correspondiente.
-
-#### CP-09 Flujo Completo Compra → Inventario → Venta
-
-**Resultado esperado:**
-El stock final coincide con las operaciones realizadas.
+- No existen registros incompletos.
+- La transacción es revertida.
+- El inventario permanece consistente.
 
 ---
 
@@ -256,11 +414,13 @@ El stock final coincide con las operaciones realizadas.
 
 | Métrica | Objetivo |
 |----------|----------|
-| Cobertura de código | ≥ 80% |
+| Flujos integrales ejecutados | 100% |
+| Integraciones cubiertas | 100% |
 | Casos ejecutados | 100% |
 | Casos aprobados | ≥ 95% |
-| Defectos críticos | 0 |
-| Defectos mayores | ≤ 2 |
+| Defectos críticos abiertos | 0 |
+| Consistencia de inventario | 100% |
+| Tasa de éxito de integración | ≥ 95% |
 
 ---
 
