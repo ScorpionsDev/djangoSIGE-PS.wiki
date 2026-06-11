@@ -504,6 +504,342 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 ---
 
+#### 3.1.3. Gestión de pedidos de compra (RF-COM-03)
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM03-CP-001** | Verificar creación de pedido de compra con datos válidos. | Manual | Exitos | No se encontraron defectos |
+
+* **Resultado esperado:** “Pedido creado y listado correctamente”
+* **Resultado obtenido:** “Orden de compra añadida correctamente.”
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/db3c1c57-df5e-469c-9122-b8e412e2fbc8" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/3933cd8d-4c89-47b7-b00a-d578cc6ff737" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/b3bf0aba-93fe-46ab-9afe-c67dcb00fbbe" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/c5dc149b-61e2-4712-a05b-3c5533f6856e" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/49cf3df1-64e8-4cf0-bf9d-95495e111be5" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/748efbd2-a669-49ad-acf6-d8a9c964af77" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se muestra que al crear un pedido de compra directamente, todos los campos del formulario se llenan correctamente y el pedido se registra exitosamente en la lista.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM03-CP-002** | Verificar que el campo proveedor no admita valores vacíos. | Manual | Exitos | No se encontraron defectos |
+
+* **Resultado esperado:** “Error: campo proveedor obligatorio”
+* **Resultado obtenido:** “Seleccione un elemento de la lista”
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/799e2b1e-f589-4309-a0a6-2ff250b849d5" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/173729d7-d1b0-4688-8f4f-5bc1f399ae92" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/e78c0d03-a28d-4bad-9763-d3dfdffc34f9" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/359471a3-ef91-4da1-846c-f2d05c283283" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se muestra que al momento de darle al botón de salvar sale un mensaje en el cual nos indica que debemos seleccionar un elemento de la lista y no permite crear un pedido de compra.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM03-CP-003** | Verificar que se requiera al menos un ítem de compra. | Manual | Exitos | No se encontraron defectos |
+
+* **Resultado esperado:** “Error: formulario inválido sin ítems”
+* **Resultado obtenido:** “El sistema resalta con rojo el campo de productos”
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/8ec39845-678a-4efd-b20e-c5d690d63d93" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/4dfd82df-d9e9-419a-bc1d-917bb7f92360" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/a145429b-9361-442e-a5ae-d2d4e50c0bf2" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se muestra que el sistema no permite la creación del pedido de compra porque no se ha añadido ningún producto, y el sistema resalta de color rojo la tabla de productos indicando que falta agregar al menos un ítem de compra.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM03-CP-004** | Verificar edición de pedido existente. | Manual | Exitos | No se encontraron defectos |
+
+* **Resultado esperado:** “Pedido editado y cambios persistidos”
+* **Resultado obtenido:** “Pedido de compra editado exitosamente”
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/af69de72-6739-49d6-aa2e-f332ae6ca0b2" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/373f2787-9e53-4e0d-9d3b-24a9efea8361" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/e53c8465-07f3-4391-8c06-72f9c75c3bf0" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/69975c08-79b7-4324-b601-6e5161e95eda" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se muestra cómo editamos el pedido de compra 15 y, al momento de guardar los cambios, el sistema lo registra exitosamente.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM03-CP-005** | Verificar que la copia de un pedido de compra sea editable. | Manual | Exitos | No se encontraron defectos |
+
+* **Resultado esperado:** “Pedido copiado genera duplicado editable”
+* **Resultado obtenido:** “Pedido generado con referencia al ID del presupuesto origen”
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/ba9b136d-4c20-424f-9c19-9c54a2afa0fc" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/d7aaf285-b7d6-4061-a6f8-d09131f64293" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se muestra que al generar una copia de un pedido existente, se crea otro pedido en el cual se pueden editar los datos.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM03-CP-006** | Verificar que al momento de cancelar el pedido cambie de estado a “cancelado”. | Manual | Exitos | No se encontraron defectos |
+
+* **Resultado esperado:** “Estado cambia a Cancelado”
+* **Resultado obtenido:** “Estado cambia a Cancelado”
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/94bd0809-960b-4366-a333-95506f7054f6" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/8e3e0d44-e58f-4556-a4e5-340322b399f9" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se muestra que al momento de cancelar un pedido de compra, el estado del mismo cambia de 'Abierto' a 'Cancelado'.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM03-CP-007** | Verificar que el pedido con fecha de entrega vencida aparezca en lista "Atrasados". | Manual | Exitos | No se encontraron defectos |
+
+* **Resultado esperado:** “Pedido aparece en lista Atrasados”
+* **Resultado obtenido:** “Pedido aparece en lista Atrasados”
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/c9dd7054-f37d-44e9-9934-a9c0131ff15b" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/6473b248-a842-43d8-b9bd-77e938dcb7d4" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/e563ed06-0e41-4ccc-b637-b43804fc742c" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se muestra que el pedido atrasado aparece en la lista de 'Pedidos de compra atrasados' y se visualiza correctamente allí.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM03-CP-008** | Verificar que pedido con fecha de entrega hoy aparezca en lista "Entrega Hoy". | Manual | Exitos | No se encontraron defectos |
+
+* **Resultado esperado:** “El pedido aparece en lista de pedidos de Entrega Hoy”
+* **Resultado obtenido:** “Pedido aparece en lista de pedidos de Entrega Hoy”
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/93fa410e-ace3-4c98-8620-0bed487c7a58" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/52b444e0-7a79-42cd-ad8b-44eab05d2dcd" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/6257677a-a4bc-4b01-88d2-abadc3a20a59" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se visualiza que un pedido de compra con fecha de vencimiento del día de hoy aparece en la lista que tiene la fecha del mismo día.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM03-CP-009** | Verificar la eliminación de un pedido de compra. | Manual | Exitos | No se encontraron defectos |
+
+* **Resultado esperado:** “Pedido eliminado desaparece de la lista”
+* **Resultado obtenido:** “Pedido eliminado desaparece de la lista”
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/1ef4e03c-0ef1-45af-a1e8-24e9d64ae943" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/8727036d-3d53-4359-a831-90395b060406" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se visualiza cómo el pedido, al momento de darle a eliminar, desaparece de la lista de pedidos de compra.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM03-CP-010** | Verificar que al recibir un pedido sin mover stock, no se genere movimiento de inventario. | Manual | Exitos | No se encontraron defectos |
+
+* **Resultado esperado:** “Recepción del pedido no genera movimiento de stock”
+* **Resultado obtenido:** “Recepción del pedido no genera movimiento de stock”
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/91199671-57d7-43dd-b6c1-c5419b7af813" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/783cb105-ce75-4e13-b67c-108be132db58" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/8c810325-11c5-4c72-9093-56bb114ecbcc" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/99c7de63-a2b7-4f58-8303-98ef5b2b0ccd" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se creó un pedido de compra solicitando una unidad del producto 'A simplicidade de mudar com confiança'. Una vez confirmada y recibida la compra, se consultó el stock del producto y se verificó que la cantidad actual sigue siendo 0,00 unidades. Esto confirma que, al tener la opción 'Movimentar estoque?' desactivada, el sistema no modifica el inventario al recibir el pedido.
+
+---
+
+### Casos cubiertos – Gestión de pedidos de compra (RF-COM-03)
+
+| Total de casos | Ejecutados | Exitosos | No exitosos |
+| :---: | :---: | :---: | :---: |
+| 10 | 10 | 10 | 0 |
+
 ### 3.2. Módulo Ventas
 
 #### 3.2.1. Gestión de Presupuestos de Venta (RF-VEN-01)
