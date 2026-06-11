@@ -1277,6 +1277,62 @@ Se muestra el formulario del pedido de venta completado con cliente, ítems, fec
 ---
 
 
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN03-CP-002** | Validar error al no seleccionar cliente en pedido de venta | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Error: campo cliente obligatorio
+* **Resultado obtenido:** Error: campo cliente obligatorio
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/2e3292f4-c4de-4c87-b38f-82a3a7be95d3" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/428823c9-a225-4849-b05b-775a3d30a570" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c1bba733-aafc-4621-ac15-6fdfd7272f22" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/fa76059f-8525-43b1-bf8c-ba83e5b1432a" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/692673ed-5a30-48cb-b2b6-e328d0eb25c8" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/eb4827cf-7e57-4585-8907-89299ea0f9ac" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c8ed6d5f-6035-4fb5-89e4-d300bc576635" alt="Captura">
+</p>
+
+Se muestra el formulario del pedido con el campo cliente vacío y el mensaje de advertencia, confirmando que el sistema valida la obligatoriedad del cliente.
+
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
