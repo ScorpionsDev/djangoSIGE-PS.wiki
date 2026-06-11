@@ -98,6 +98,25 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 ## 3. Resultados de ejecución
 
+### 3.2. Módulo Ventas
+
+#### 3.2.1. Gestión de Orçamentos de Venda (RF-VEN-01)
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN01-CP-001** | Crear y listar correctamente un presupuesto de venta | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Presupuesto de venta creado y listado correctamente
+* **Resultado obtenido:** Presupuesto de venta creado y listado correctamente
+
+##### Evidencia
+
+<img width="512" height="237" alt="image" src="https://github.com/user-attachments/assets/c935ef21-e329-496f-a2e4-21805aed777a" />
+
+
+Se muestra el formulario completado y el mensaje “Presupuesto de venta 1 añadido correctamente”, confirmando la creación y listado en la interfaz.
+
+
 ### 3.3. Módulo Estoque
 
 #### 3.3.1. Gestión de Movimientos de Estoque (RF-EST-01)
