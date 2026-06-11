@@ -1,4 +1,4 @@
-## DjangoSIGE - Plan de Pruebas Integrales
+## DjangoSIGE - Plan de Pruebas de Integración
 
 # 1. Introducción
 
