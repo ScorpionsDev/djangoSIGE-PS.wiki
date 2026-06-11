@@ -562,6 +562,51 @@ Se muestra el presupuesto seleccionado, se ejecuta la opción de copiar y se ver
 
 ---
 
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN01-CP-006** | Cancelar un presupuesto de venta en estado Aberto | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Estado cambia a Cancelado
+* **Resultado obtenido:** Estado cambia a Cancelado
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3a8912e8-4e8e-4afa-b0a0-025bd51bc10e" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/8fcbcc70-4eb1-4eb7-a6d1-c1e00b270ca1" alt="Captura">
+</p>
+
+Se muestra el presupuesto seleccionado en estado Aberto y la acción de cancelar activada; al confirmar, el estado se actualiza a Cancelado en la lista.
+
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ### 3.3. Módulo Estoque
