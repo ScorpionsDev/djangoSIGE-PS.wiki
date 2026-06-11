@@ -903,6 +903,76 @@ Se muestra la URL `http://127.0.0.1:8000/vendas/orcamentovenda/editar/99999/` en
 ---
 
 
+#### 3.2.3. Gestión de Pedidos de Venta (RF-VEN-03)
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN03-CP-001** | Crear y listar un pedido de venta completo | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Pedido creado y listado correctamente
+* **Resultado obtenido:** Pedido creado y listado correctamente
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/af524cf6-eed1-4192-8cc0-d43d061c97b3" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0a1aee4b-a762-4b2e-8715-c06a108a79bc" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/2c207985-88a9-491e-8fb3-6f05b64d9ce9" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0867bd51-2e4b-464a-bbdd-a0583d7f6313" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e77d5b64-d880-4343-9c42-0f08549558bf" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e10edee2-9c81-43f5-8645-5a5cc4004be7" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/6907bbd8-23ed-4685-ab51-006c098c8562" alt="Captura">
+</p>
+
+Se muestra el formulario del pedido de venta completado con cliente, ítems, fechas y totales, confirmando que el pedido se creó y aparece listado correctamente en la interfaz.
+
+---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
