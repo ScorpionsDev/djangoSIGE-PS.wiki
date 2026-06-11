@@ -33,11 +33,6 @@
 
 8. [Registro de Riesgos](#8-registro-de-riesgos)  
 
-9. [Resultados de Cobertura de Pruebas Unitarias](#9-resultados-de-cobertura-de-pruebas-unitarias)  
-   9.1 [Resumen de Cobertura Alcanzada](#91-resumen-de-cobertura-alcanzada)  
-   9.2 [Análisis de los Resultados](#92-análisis-de-los-resultados)  
-   9.3 [Conclusión](#93-conclusión)
-
 ---
 
 ## 1. Introducción
