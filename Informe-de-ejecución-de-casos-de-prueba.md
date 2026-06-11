@@ -1,0 +1,591 @@
+# Informe de Ejecución de Pruebas Funcionales - DjangoSIGE
+
+**Universidad Nacional de San Agustín de Arequipa** **Facultad de Ingeniería de Producción y Servicios** **Escuela Profesional de Ingeniería de Sistemas** **Asignatura:** Pruebas de Software  
+**Docente:** Ing. Robert Edison Arisaca Mamani  
+**Proyecto:** Informe de Ejecución de Casos de Pruebas Funcionales - Módulo Estoque  
+**Sistema Evaluado:** DjangoSIGE ERP  
+
+**Integrantes:** 
+* Mamani Anahua Victor Narciso (QA Engineer)  
+* Salas Aguilar Juan Victor (Test Lead)  
+* Quispe Huaman Rodrigo Ferdinand (Test Design)  
+* Quispe Marca Edysson Darwin (Test Design)  
+* Portugal Portugal Eduardo Sebastian (Test Design)  
+
+**Fecha:** Junio de 2026  
+
+---
+
+### Historial de versiones
+
+| Versión | Autor(es) | Descripción | Fecha |
+| :---: | :--- | :--- | :---: |
+| 1.0 | Equipos QA | Versión inicial del documento | 10/06/2025 |  
+
+---
+
+## Índice
+1. Introducción
+   1.1. Propósito
+   1.2. Alcance
+   1.3. Referencias
+2. Entorno de pruebas
+   2.1. Configuración
+   2.2. Limitaciones
+3. Resultados de ejecución
+   3.1. Módulo Compras
+   3.2. Módulo Ventas
+   3.3. Módulo Estoque
+        3.3.1. Gestión de Movimientos de Estoque (RF-EST-01)
+        3.3.2. Gestión de Locales y Consulta de Estoque (RF-EST-02)
+4. Cobertura
+5. Conclusiones
+
+---
+
+## 1. Introducción
+
+### 1.1. Propósito
+El presente informe tiene como objetivo documentar la ejecución de pruebas funcionales realizadas sobre el sistema DjangoSIGE. A través de este informe se registran los resultados obtenidos, los defectos identificados y el nivel de cumplimiento de los requisitos evaluados en los módulos seleccionados, con la finalidad de proporcionar evidencia sobre la calidad y funcionamiento del sistema.
+
+### 1.2. Alcance
+El de pruebas abarca los módulos de Compras, Ventas e Inventario del sistema DjangoSIGE, un sistema ERP de código abierto desarrollado con Django y orientado a la gestión empresarial. Las pruebas realizadas incluyen la validación de funcionalidades relacionadas con el registro y gestión de productos, control de existencias, generación de pedidos de compra y venta, actualización de inventario, navegación entre módulos y validación de entradas de datos. Asimismo, se consideran pruebas manuales orientadas a verificar el correcto funcionamiento de los principales procesos de negocio disponibles en los módulos evaluados.
+
+### 1.3. Referencias
+* ISO/IEC/IEEE 29119: Estándar internacional para pruebas de software.
+* Documentación oficial de DjangoSIGE.
+* Repositorio oficial de djangoSIGE: `https://github.com/thiagopena/djangoSIGE.git`
+
+---
+
+## 2. Entorno de pruebas
+
+Con el propósito de garantizar la calidad y el correcto funcionamiento del sistema DjangoSIGE, se implementó un entorno de pruebas controlado ejecutado de manera local. Este entorno permitió evaluar de forma segura y eficiente las funcionalidades correspondientes a los módulos de Compras, Ventas e Inventario, simulando escenarios de uso reales sin comprometer la integridad de los datos ni afectar operaciones productivas. Asimismo, proporcionó las condiciones necesarias para identificar defectos, verificar el cumplimiento de los requisitos funcionales y validar el comportamiento esperado del sistema antes de su posible implementación en un entorno operativo real.
+
+### 2.1. Configuración
+* **Configuración del Entorno:** Las pruebas se realizaron sobre una instalación local de DjangoSIGE ejecutada en localhost. El proyecto fue clonado desde su repositorio oficial y desplegado mediante Docker, lo que permitió contar con un entorno controlado, aislado y reproducible para la ejecución de las pruebas. Esta configuración facilitó la gestión de dependencias, la ejecución repetitiva de los casos de prueba y la validación de los módulos de Compras, Ventas e Inventario en condiciones similares a un entorno real, sin depender de servicios externos ni afectar información productiva.
+* **Navegadores Utilizados:** Para verificar la compatibilidad y el comportamiento de la aplicación web, se utilizaron los siguientes navegadores:
+  * Google Chrome: navegador principal utilizado durante la ejecución de pruebas por su amplio uso y compatibilidad con aplicaciones web modernas.
+  * Mozilla Firefox: empleado para validar la compatibilidad multiplataforma y detectar posibles diferencias de comportamiento en la interfaz.
+  * Opera: utilizado para verificar la correcta visualización y funcionamiento de las funcionalidades principales en otro navegador basado en Chromium.
+* **Sistemas Operativos Utilizados:** Las pruebas se ejecutaron en dos versiones comunes de sistemas operativos Windows, para garantizar una cobertura adecuada:
+  * Windows 11 Pro: sistema operativo principal utilizado para la instalación, configuración y ejecución de las pruebas funcionales, debido a su amplia adopción en entornos académicos y empresariales, así como su compatibilidad con las herramientas empleadas durante el proceso de pruebas.
+* **Herramientas de registro de pruebas manuales:**
+  * Sistema DjangoSIGE.
+  * Hojas de cálculo de Google.
+
+### 2.2. Limitaciones
+* Las pruebas se limitaron únicamente a los módulos de Compras, Ventas e Inventario.
+* No se evaluaron los módulos Financiero, Fiscal ni funcionalidades relacionadas con la emisión de documentos electrónicos ante organismos gubernamentales.
+* No se realizaron pruebas sobre la infraestructura de despliegue ni sobre configuraciones avanzadas de servidores.
+* Las correcciones de defectos identificados no forman parte del alcance del equipo de pruebas.
+* El acceso a servicios externos y configuraciones tributarias específicas de Brasil no fue considerado dentro del alcance de la evaluación.
+
+---
+
+## Estrategia de Métodos de Prueba Aplicados
+
+Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplicaron diferentes técnicas de diseño de pruebas de caja negra con el objetivo de verificar el cumplimiento de las reglas de negocio asociadas a los módulos de Compras, Ventas e Inventario. Estas técnicas permitieron validar tanto el comportamiento esperado del sistema como su respuesta ante condiciones inválidas o excepcionales.
+
+* **Partición de Equivalencia:** Se clasificaron los datos de entrada en categorías válidas e inválidas para reducir la cantidad de casos de prueba sin afectar la cobertura funcional. Esta técnica fue aplicada principalmente en formularios de registro y gestión de compras, ventas y productos, verificando el comportamiento del sistema ante datos completos, incompletos o incorrectos.
+* **Análisis de Valores Límite:** Se evaluaron valores cercanos a los límites permitidos por el sistema, tales como cantidades mínimas y máximas de productos, fechas de vencimiento, campos obligatorios y valores monetarios. El objetivo fue comprobar que el sistema gestione correctamente las condiciones extremas y evite errores en el procesamiento de información.
+* **Tablas de Decisión:** Se utilizaron tablas de decisión para validar reglas de negocio donde intervienen múltiples condiciones. Esta técnica permitió verificar distintos escenarios relacionados con la gestión de compras y ventas, asegurando que el sistema genere la respuesta adecuada según la combinación de datos ingresados y el estado de las operaciones.
+* **Transición de Estados:** Se aplicó la técnica de transición de estados para validar el ciclo de vida de documentos y procesos dentro del sistema. Se verificaron cambios de estado en presupuestos y pedidos de compra, asegurando que las transiciones ocurran únicamente cuando se cumplen las condiciones establecidas por las reglas de negocio.
+* **Pruebas de Casos de Uso:** Se ejecutaron los principales flujos funcionales de los módulos evaluados, incluyendo la creación de presupuestos de compra, generación de pedidos de compra, gestión de inventario y registro de operaciones comerciales. Estas pruebas permitieron comprobar que los procesos se ejecutan correctamente desde la perspectiva del usuario final.
+* **Validación de Entradas:** Se ingresaron datos inválidos, incompletos o fuera de los formatos permitidos para verificar que el sistema detecte los errores y muestre mensajes adecuados al usuario, evitando el registro de información inconsistente en la aplicación.
+
+---
+
+## 3. Resultados de ejecución
+
+### 3.3. Módulo Estoque
+
+#### 3.3.1. Gestión de Movimientos de Estoque (RF-EST-01)
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **EST01-CP-001** | Verificar que el sistema permita registrar una entrada manual de stock seleccionando un almacén de destino, un producto y cantidades válidas, incrementando correctamente las existencias globales y locales. | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Entrada registrada exitosamente. El stock consolidado global del producto y el stock específico dentro del almacén seleccionado en Local de destino aumentan en exactamente 10.00 unidades. Redirección automática al listado de movimientos de entrada bajo el título ENTRADAS EM ESTOQUE con un mensaje emergente de éxito.
+* **Resultado obtenido:** El formulario se guardó correctamente. La tabla del historial de movimientos añadió el registro y las existencias físicas del almacén destino se incrementaron de inmediato.
+
+##### Evidencia
+
+* **Paso 1:** Iniciar sesión y navegar en el menú lateral izquierdo al apartado Estoque hacia Movimentos. Hacer clic en el botón verde/desplegable Adicionar y seleccionar la opción Entrada em estoque.
+  
+<p align="center">
+  
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/48651092-57ab-415c-a1e6-304cc9a0e66b" alt="Captura">
+</p>
+
+</p>
+
+<p align="center">
+  
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/40226385-0b4e-44f3-9662-b75177b61cef" alt="Captura">
+</p>
+
+</p>
+
+* **Paso 2:** En la pestaña activa DADOS GERAIS, completar la fecha en Data da entrada, seleccionar el tipo de movimiento en Tipo como "Ajuste" y seleccionar el almacén receptor en el selector del Local de destino.
+
+<p align="center">
+  
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/85a3dcb5-ab62-4358-a970-51efb2c26d47" alt="Captura">
+</p>
+
+</p>
+
+* **Paso 3:** Hacer clic en la pestaña ITENS. En la sección de la tabla "Itens movimentados", seleccionar el artículo de la lista en Produto, ingresar la cantidad en Quantidade como "10,00". Validar que el Subtotal se calcule automáticamente con el valor adecuado.
+  
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5db30c70-4a86-4585-a3d0-9c9cffa4fa04" alt="Captura">
+</p>
+
+
+
+* **Paso 4:** Hacer clic en el botón verde SALVAR al pie del formulario. Confirmar que el sistema redirige al listado ENTRADAS EM ESTOQUE y la fila recién creada.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7b9129bc-5c3c-4b72-8b52-9d994206129a" alt="Captura">
+</p>
+
+
+* **Paso 5:** Navegar en el menú lateral a Estoque hacia Consulta de estoque para verificar que el producto seleccionado registra un incremento de 10.00 unidades en la columna Qtd. Atual para el almacén de destino.
+  
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/9b57a633-1df3-461c-aab1-8df185af782a" alt="Captura">
+</p>
+
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **EST01-CP-002** | Verificar que el sistema permite registrar una Salida manual de stock seleccionando un almacén de origen, un producto y una cantidad menor o igual al stock disponible actual en ese local, disminuyendo correctamente las existencias. | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Salida registrada de forma correcta. Las existencias del producto disminuyen en 5.00 unidades tanto en el inventario global como en las físicas de ese almacén de origen. Redirección al listado SAÍDAS EM ESTOQUE con mensaje de confirmación de éxito.
+* **Resultado obtenido:** El movimiento se procesó correctamente, descontando las existencias de forma inmediata en el inventario global y en el almacén especificado.
+
+##### Evidencia
+
+* **Paso 1:** Ir a Estoque hacia Movimentos, hacer clic en el desplegable de Adicionar y seleccionar la opción Saída de estoque.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7f396935-4a4a-4546-bd7e-ab5efee04706" alt="Captura">
+</p>
+
+
+* **Paso 2:** En la pestaña DADOS GERAIS, rellenar el campo Data da saída, establecer el Tipo en "Ajuste" y elegir el depósito de origen en Local de origem.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/6f93014e-479b-4711-a693-5a2546bf6de8" alt="Captura">
+</p>
+
+
+* **Paso 3:** Abrir la pestaña ITENS, seleccionar el artículo en Produto e introducir una cantidad de "5,00" en el campo Quantidade.
+  
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/cdb12a56-1713-4472-9e68-46b443a04ded" alt="Captura">
+</p>
+
+
+* **Paso 4:** Pulsar el botón verde SALVAR. Validar la redirección al listado SAÍDAS EM ESTOQUE y el mensaje de confirmación de éxito en pantalla.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f63387c5-f10f-475b-ac50-86fc82f473e5" alt="Captura">
+</p>
+
+
+* **Paso 5:** Ingresar a la consulta de inventario para validar que las cantidades físicas y consolidadas del producto se redujeron en exactamente 5.00 unidades.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f7a61a51-5ee1-430b-a07c-8f7d7f6df0e1" alt="Captura">
+</p>
+
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **EST01-CP-003** | Verificar el comportamiento del sistema al intentar registrar una salida por una cantidad mayor a la disponible en el almacén de origen. El sistema debe limitar automáticamente la cantidad de la salida al stock fisico real del almacén, dejando su saldo en 0.00 y evitando saldos negativos. | Manual | Exitoso | Un defecto es el valor total mostrado en las salidas respecto al producto que seleccionamos. |
+
+* **Resultado esperado:** El sistema detecta que la cantidad a retirar supera las existencias del almacén (5.00 unidades). Limita y ajusta la salida a ese saldo disponible actual, procesando la transacción bajo este tope y provocando que el stock final de ese producto en el almacén de origen sea exactamente de 0.00, impidiendo valores negativos.
+* **Resultado obtenido:** El sistema controló la sobredemanda impidiendo saldos negativos locales y recalculó de manera interna la salida para dejar el inventario del almacén origen en 0.00.
+
+##### Evidencia
+
+* **Paso 1:** Ir a Estoque hacia Consulta de estoque y verificar el stock disponible (Quantidade) de un producto en un almacén específico (por ejemplo, "Estoque Padrão" con 5.00 unidades).
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/50c3c955-29df-4867-91d3-977d46f7d15e" alt="Captura">
+</p>
+
+
+* **Paso 2:** Ir a Estoque hacia Movimentos, presionar el botón de añadir y seleccionar Saída de estoque. En la pestaña DADOS GERAIS, configurar el almacén de origen y fecha. En la pestaña ITENS, elegir el producto e ingresar intencionalmente la cantidad "100,00" superando el límite local.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/80c80796-fb54-4be2-b99c-3b0463482c6d" alt="Captura">
+</p>
+
+
+* **Paso 3:** Pulsar el botón verde SALVAR. La transacción se procesará y el sistema ajustará la cantidad real del movimiento al saldo disponible en el almacén de origen (5.00 unidades).
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7ba60133-19be-48a1-a556-297cef00eb72" alt="Captura">
+</p>
+
+
+
+* **Paso 4:** Volver a la consulta de inventario para confirmar que las existencias del producto en ese almacén origen quedaron exactamente en 0.00, sin saldos negativos anómalos.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/462c4b90-812a-4d90-8903-127bab48a8b2" alt="Captura">
+</p>
+
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0029de69-4f7d-45f7-b9ab-057508bd396d" alt="Captura">
+</p>
+
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **EST01-CP-004** | Validar el flujo completo de una Transferencia de inventario, asegurando que se resten las existencias en el almacén de origen y se incrementen simultáneamente en el de destino, manteniendo estable el consolidado global. | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Registro unificado de la transferencia exitoso. El stock del almacén de origen disminuye en 3.00 unidades y el del almacén de destino aumenta en exactamente 3.00 unidades. El stock global de la empresa no sufre variaciones.
+* **Resultado obtenido:** El movimiento unificado actualizó las tablas de existencias cruzadas de manera correcta y simultánea en el sistema.
+
+##### Evidencia
+
+* **Paso 1:** Creamos una entrada de un producto después hay que navegar al apartado de movimientos y seleccionar la opción para registrar una transferencia de inventario (El boton Adicionar y seleccionamos "Transferência de estoque").
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f7e37614-a661-4adb-8c9b-65cce71591e6" alt="Captura">
+</p>
+
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/aaeac4d0-0850-439a-a410-1ab2248b72f0" alt="Captura">
+</p>
+
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/36016210-b7a4-483d-9bee-e98c80ca1d7f" alt="Captura">
+</p>
+
+
+* **Paso 2:** En la pestaña DADOS GERAIS, establecer la fecha, elegir el almacén de partida en Local de origem y el almacén receptor en Local de destino.
+  
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/66f23d90-863b-4f04-9956-24ead08aec7b" alt="Captura">
+</p>
+
+
+* **Paso 3:** Abrir la pestaña ITENS, seleccionar el producto a transferir e ingresar la cantidad a mover (por ejemplo, "3,00" unidades).
+  
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0387e9d5-630a-4afd-b850-287c7515c655" alt="Captura">
+</p>
+
+
+
+* **Paso 4:** Pulsar el botón verde SALVAR. Confirmar que redirige al listado TRANSFERÊNCIAS EM ESTOQUE con la alerta verde superior de éxito y el registro de la transferencia en la lista.
+  
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/28e74d56-ef69-4c5c-b3e0-f4d811ade49a" alt="Captura">
+</p>
+
+
+* **Paso 5:** Ir a la consulta de inventario para verificar que el stock en el almacén de origen disminuyó en 3.00 unidades y en el almacén de destino aumentó en 3.00 unidades.
+  
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/41291a37-2151-4f57-967f-262afc860b4a" alt="Captura">
+</p>
+
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **EST01-CP-005** | Comprobar que al eliminar un movimiento histórico de entrada, el sistema actúe automáticamente deshaciendo la operación y restando el stock físico añadido previamente al inventario global y del almacén. | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** El movimiento de entrada se elimina permanentemente del historial. El sistema ejecuta una reversión en segundo plano que resta del stock físico del producto las unidades asociadas al movimiento eliminado.
+* **Resultado obtenido:** El movimiento de entrada se elimina permanentemente del historial. El sistema ejecuta una reversión en segundo plano que resta del stock físico del producto las unidades asociadas al movimiento eliminado.
+
+##### Evidencia
+
+* **Paso 1:** Ir a la consulta de inventario y comprobar el stock actual del producto en el almacén de destino antes de la eliminación, también creamos una entrada para el producto seleccionado con tal que se pruebe este caso de prueba.
+  
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/cdd28609-5e5f-4655-bf5f-7fb13d58e0ba" alt="Captura">
+</p>
+
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/02c1333f-39b6-4921-840c-eee1c9dfe547" alt="Captura">
+</p>
+
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e68a0dc3-3c37-457a-a23b-40d577a9397e" alt="Captura">
+</p>
+
+
+* **Paso 2:** Ir al listado de movimientos de entrada en Estoque. Localizar la fila correspondiente y marcar la casilla en la columna Remover.
+  
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/46b648f4-da57-4a10-8a77-d39bb2bcfa2c" alt="Captura">
+</p>
+
+
+* **Paso 3:** Hacer clic en el botón rojo de eliminación (icono de papelera) situado en el encabezado del listado y confirmar la eliminación definitiva en el cuadro emergente del sistema.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/89eda36f-dce8-4bd8-bff4-fdf939fd7a13" alt="Captura">
+</p>
+
+
+* **Paso 4:** Abrir la consulta de inventario y verificar que el stock global y del almacén de destino del producto se redujeron de inmediato en la misma cantidad que contenía la entrada eliminada.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/4406bc4e-2bca-419a-a2f3-a49e3d221601" alt="Captura">
+</p>
+
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **EST01-CP-006** | Comprobar que al eliminar un movimiento histórico de salida de mercancía, el sistema actúe de forma automática restituyendo el inventario y sumando de vuelta los productos al stock del almacén de origen. | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** El movimiento se elimina de la lista histórica. El sistema ejecuta una reversión en segundo plano que suma de vuelta las unidades al stock disponible global y del almacén de origen del producto.
+* **Resultado obtenido:** La salida histórica se eliminó de manera correcta y el inventario fue restablecido al alza automáticamente.
+
+##### Evidencia
+
+* **Paso 1:** Adicionamos una salida con tal que se pueda probar el caso de prueba para el producto seleccionado, después hacemos la consulta en inventario del stock actual del producto en el almacén de origen antes de realizar la reversión.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5fbd2648-e87b-4fca-93c5-1c7de9472ae7" alt="Captura">
+</p>
+
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/594449f0-2dd1-461a-9d2c-de42b0fdf73b" alt="Captura">
+</p>
+
+
+* **Paso 2:** Ir al listado de movimientos de salida en Estoque dentro de Movimentos, localizar el registro y activar la casilla de verificación en la columna Remover.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7fb8f710-8a4e-4c8e-97b0-ce9400671f3d" alt="Captura">
+</p>
+
+
+* **Paso 3:** Presionar el botón rojo de eliminación (icono de papelera) en el encabezado y confirmar el borrado definitivo en la alerta del sistema.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ae01945a-8ef1-4e5a-8134-cf7655340a87" alt="Captura">
+</p>
+
+
+* **Paso 4:** Ingresar a la consulta de inventario para corroborar que el stock global y en el almacén de origen del producto aumentaron en la misma magnitud del movimiento eliminado.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c2fe3094-6846-43f8-b12d-6e11c572a6e2" alt="Captura">
+</p>
+
+
+---
+
+### Casos Cubiertos – Gestión de Movimientos de Estoque (RF-EST-01)
+
+| Total de casos | Ejecutados | Exitosos | No exitosos |
+| :---: | :---: | :---: | :---: |
+| 6 | 6 | 6 | 0 |
+
+#### 3.3.2. Gestión de Locales y Consulta de Estoque (RF-EST-02)
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **EST02-CP-001** | Verificar que la interfaz del sistema permita registrar nuevos almacenes o locales de inventario introduciendo descripciones válidas. | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Almacén registrado y persistido correctamente. Se redirige al listado maestro de almacenes mostrando una alerta de éxito y el nuevo local queda disponible en los selectores de movimientos de inventario.
+* **Resultado obtenido:** El almacén se guardó correctamente y quedó habilitado de inmediato para su uso en movimientos.
+
+##### Evidencia
+
+* **Paso 1:** Acceder en el menú lateral a Estoque hacia Locais de estoque y hacer clic en el botón verde ADICIONAR.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f4044acb-287c-42bc-9c15-a20bafea3376" alt="Captura">
+</p>
+
+
+* **Paso 2:** Ingresar en el campo de entrada Descrição el nombre descriptivo (por ejemplo, "Almacén de Repuestos").
+  
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/330ff98d-36f7-4215-9c91-76f8785718c6" alt="Captura">
+</p>
+
+
+* **Paso 3:** Pulsar el botón verde SALVAR. Validar la redirección a la tabla general de almacenes.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7b8357e2-6024-48ef-9c86-5ce738f6bcd8" alt="Captura">
+</p>
+
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **EST02-CP-002** | Validar que el sistema impida registrar un almacén de stock si el campo obligatorio de descripción queda en blanco, mostrando un mensaje de error y evitando el envío del formulario. | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** El formulario bloquea el envío de la información. La interfaz emite un mensaje que el campo está vacío y muestra un mensaje indicando que es "Completa este campo".
+* **Resultado obtenido:** El sistema rechazó el envío de datos nulos y resaltó el campo en la interfaz de usuario.
+
+##### Evidencia
+
+* **Paso 1:** Abrir el formulario para agregar un nuevo almacén desde Estoque hacia Locais de estoque y después ADICIONAR.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/8fc14124-554f-4b1d-943e-c9be15050d3c" alt="Captura">
+</p>
+
+
+* **Paso 2:** Dejar el campo Descrição vacío y hacer clic directamente en el botón SALVAR.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/99f7d082-1b0f-49c3-95d2-c233b26c4f98" alt="Captura">
+</p>
+
+
+* **Paso 3:** Comprobar que el formulario está retenido en pantalla y la interfaz renderiza el mensaje de advertencia indicando que el campo es obligatorio.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/6236b759-7497-487d-b070-c97c6edebc0f" alt="Captura">
+</p>
+
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **EST02-CP-003** | Validar que la interfaz de consulta de stock muestre por defecto todos los productos con inventario controlado y existencias activas mayores a cero cuando no se seleccionan filtros. | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** La consulta devuelve de forma consolidada todos los productos de inventario activo cuyas existencias actuales sean superiores a cero.
+* **Resultado obtenido:** La tabla consolidadora renderizó correctamente todos los productos estocados activos en el sistema sin restricciones de búsqueda.
+
+##### Evidencia
+
+* **Paso 1:** Acceder al menú lateral y hacer clic en Estoque después a Consulta de estoque.
+* **Paso 2:** Confirmar que los selectores de búsqueda para Produto y Local de estoque muestren la opción "Todos", y presionar el botón azul BUSCAR.
+* **Paso 3:** Comprobar que la cuadrícula muestre el consolidado completo de todos los productos y sus existencias en cada uno de los almacenes del ERP (mostrando columnas como Código, Produto, Categoria, Qtd. Atual, Qtd. Mínima y Vl. Unitário, con subfilas que detallan Local y Quantidade).
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/eb0f2af7-b8a7-4077-9c8f-72f0ca198fcd" alt="Captura">
+</p>
+
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **EST02-CP-004** | Validar que al aplicar el filtro de un producto específico en la pantalla de consulta de inventario, los resultados se limiten únicamente al artículo buscado. | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** El sistema filtra los datos y reduce la tabla para exponer única y exclusivamente los registros de stock asociados al producto seleccionado, distribuidos por almacén.
+* **Resultado obtenido:** Los resultados se acotaron con éxito a las existencias asociadas al producto seleccionado.
+
+##### Evidencia
+
+* **Paso 1:** Abrir la pantalla de consulta de stock en Estoque después a Consulta de estoque.
+* **Paso 2:** Desplegar el selector de Produto y elegir el artículo de interés, dejando el selector de Local de estoque en la opción "Todos", y presionar BUSCAR.
+* **Paso 3:** Verificar que en los resultados de la tabla solo figuran las líneas del stock pertenecientes al producto filtrado.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/65865630-71f7-4527-9abc-6bfb36847c22" alt="Captura">
+</p>
+
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **EST02-CP-005** | Validar que al aplicar el filtro de un almacén en la pantalla de consulta de inventario, el sistema devuelva exclusivamente la lista de productos y sus cantidades correspondientes a ese depósito. | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** La grilla se actualiza para mostrar exclusivamente los productos que poseen stock disponible superior a cero en el almacén seleccionado, descartando el resto de depósitos.
+* **Resultado obtenido:** El filtrado se completó satisfactoriamente, limitando los registros a las existencias físicas del almacén consultado.
+
+##### Evidencia
+
+* **Paso 1:** Cargar la pantalla de consulta de stock y limpiar cualquier filtro anterior.
+* **Paso 2:** Mantener el selector Produto en la opción "Todos", desplegar el selector de Local de estoque para elegir el almacén de interés y presionar BUSCAR.
+* **Paso 3:** Comprobar que la tabla final muestre únicamente las existencias físicas asociadas a ese almacén.
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/12c5efcc-465d-41aa-a63f-e80f3108fb31" alt="Captura">
+</p>
+
+
+---
+
+### Casos Cubiertos – Gestión de Locales y Consulta de Estoque (RF-EST-02)
+
+| Total de casos | Ejecutados | Exitosos | No exitosos |
+| :---: | :---: | :---: | :---: |
+| 5 | 5 | 5 | 0 |
+
+---
+
+## 4. Cobertura
+
+---
+
+## 5. Conclusiones
