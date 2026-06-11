@@ -513,6 +513,35 @@ Se muestra el formulario del presupuesto sin ítems agregados y el campo de prod
 
 ---
 
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN01-CP-004** | Editar un presupuesto de venta y modificar observaciones | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Presupuesto editado y cambios persistidos
+* **Resultado obtenido:** Presupuesto editado y cambios persistidos
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e59cd009-1072-4f2a-8260-2e1743dc1f67" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ea2f4817-5ceb-4dad-a9b2-2db3e50bcdde" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0d6a9f9a-c93c-4c0f-8694-13af16eb5d55" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c4ebf521-e669-45a4-a1bc-d4ec3fc41200" alt="Captura">
+</p>
+
+Se muestra el presupuesto seleccionado, se modificó el campo de observaciones y se confirma que los cambios se reflejan correctamente en la lista de presupuestos.
+
+---
+
+
+
+
 
 
 ### 3.3. Módulo Estoque
