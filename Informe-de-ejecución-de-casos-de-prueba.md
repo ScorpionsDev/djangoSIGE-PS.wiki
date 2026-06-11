@@ -155,6 +155,40 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 Se muestra el formulario completado y el mensaje “Presupuesto de venta 1 añadido correctamente”, confirmando la creación y listado en la interfaz.
 
 
+### 3.2.1. Gestión de Orçamentos de Venda (RF-VEN-01)
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN01-CP-002** | Validar error al no seleccionar cliente en presupuesto de venta | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Error: campo cliente obligatorio
+* **Resultado obtenido:** Error: campo cliente obligatorio
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/dcf46c2b-0cf0-4d4b-9b9c-36e699b831ac" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/72c4a391-010f-4676-af88-c4dfa15c65e7" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/18d7ac03-6c17-4b2b-9966-eb0f8dd2c3be" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7401ddd4-9a4c-4b2a-9558-04d6c9df5900" alt="Captura">
+</p>
+
+Se muestra el formulario con el campo cliente vacío y el mensaje “Selecciona un elemento de la lista”, confirmando la validación del sistema.
+
+
+
+<img width="1594" height="740" alt="image" src="https://github.com/user-attachments/assets/dcf46c2b-0cf0-4d4b-9b9c-36e699b831ac" />
+<img width="1587" height="898" alt="image" src="https://github.com/user-attachments/assets/72c4a391-010f-4676-af88-c4dfa15c65e7" />
+<img width="1586" height="749" alt="image" src="https://github.com/user-attachments/assets/18d7ac03-6c17-4b2b-9966-eb0f8dd2c3be" />
+<img width="1584" height="916" alt="image" src="https://github.com/user-attachments/assets/7401ddd4-9a4c-4b2a-9558-04d6c9df5900" />
+
+
 ### 3.3. Módulo Estoque
 
 #### 3.3.1. Gestión de Movimientos de Estoque (RF-EST-01)
