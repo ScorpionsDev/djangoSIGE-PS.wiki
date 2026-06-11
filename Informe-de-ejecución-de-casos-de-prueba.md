@@ -711,8 +711,31 @@ Se muestra el presupuesto con fecha de vencimiento pasada y la lista de presupue
 ---
 
 
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN01-CP-008** | Verificar que un presupuesto con vencimiento hoy aparezca en lista Vence Hoy | Manual | Exitoso | No se encontraron defectos |
 
+* **Resultado esperado:** El presupuesto aparece en la lista “Vence Hoy”
+* **Resultado obtenido:** El presupuesto aparece en la lista “Vence Hoy”
 
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ea24bc1b-d63c-46c1-8647-173e12f13f51" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/eb2b60da-bfad-4c8f-8df4-87576a66ce9e" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0fd3a4f5-6f40-44d6-974e-65d800c1c56a" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/93a1aec9-34cf-4ddd-861e-ed71726cc15f" alt="Captura">
+</p>
+
+Se muestra el presupuesto con fecha de vencimiento de hoy y la lista “Vence Hoy”, confirmando que el sistema identifica correctamente los presupuestos con vencimiento actual.
+
+---
 
 
 
