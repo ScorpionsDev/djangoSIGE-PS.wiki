@@ -539,8 +539,28 @@ Se muestra el presupuesto seleccionado, se modificó el campo de observaciones y
 
 ---
 
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN01-CP-005** | Copiar un presupuesto de venta y generar duplicado editable | Manual | Exitoso | No se encontraron defectos |
 
+* **Resultado esperado:** Presupuesto copiado genera duplicado editable en estado Aberto
+* **Resultado obtenido:** Presupuesto copiado genera duplicado editable en estado Aberto
 
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/1ffa4118-b44c-46dc-a2a2-c1ddaacf8d02" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f3626241-3b9c-4ff0-862c-4777dfafd348" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c0331190-2ddf-4107-ae39-70fa89c7675b" alt="Captura">
+</p>
+
+Se muestra el presupuesto seleccionado, se ejecuta la opción de copiar y se verifica que el duplicado aparece en la lista en estado Aberto, listo para editar.
+
+---
 
 
 
