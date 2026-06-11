@@ -1498,8 +1498,112 @@ Se muestra el pedido con fecha de entrega pasada y la lista de pedidos atrasados
 
 ---
 
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN03-CP-008** | Verificar que un pedido con entrega hoy aparezca en lista Entrega Hoy | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Pedido aparece en lista Entrega Hoy
+* **Resultado obtenido:** Pedido aparece en lista Entrega Hoy
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/8fd83a73-b2db-46cb-ab4c-1f3521932e11" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/4b962ce9-36be-4a01-8b55-61b097b026c1" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/05d926de-83d7-46d5-8bd5-59c7b0ad4b21" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/21e2fc2d-a0fe-4f6b-aae7-21d5330b916d" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f8b672cf-b621-4cfe-95ab-ff18a38684ef" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c6ab38f9-76bd-45d5-a552-46f4290e01bd" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/4c165cf5-c7a5-447f-87c5-0e471e68573d" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/30937526-7cb0-449e-8757-911225b61062" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/d0962d17-6534-440f-8e8a-17f1f931846f" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/504fdf3f-97d7-4c3d-8ebc-ad71a74791db" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/38e17bcc-45d8-4ac3-a982-fd5c5f3da380" alt="Captura">
+</p>
+
+Se muestra el pedido con fecha de entrega de hoy y la lista “Entrega Hoy”, confirmando que el sistema identifica correctamente los pedidos con entrega en la fecha actual.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN03-CP-009** | Eliminar un pedido de venta de la lista | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Pedido eliminado desaparece de la lista
+* **Resultado obtenido:** Pedido eliminado desaparece de la lista
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/80518daf-3d65-4d0d-905a-17330b9b909c" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/703700dd-84d1-4aaa-8381-ad4b2174e495" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/2c174abf-a2e3-47af-a2cb-34e69db4ac26" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f386dc86-ff33-45e1-89f8-e3eabb66971d" alt="Captura">
+</p>
+
+Se muestra el pedido seleccionado y la acción de eliminación realizada, confirmando que desaparece correctamente de la lista de pedidos.
+
+---
+
+
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN03-CP-010** | Verificar descuento de stock al faturar un pedido con control de inventario | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Al faturar el pedido, disminuye el stock físico del local de origen
+* **Resultado obtenido:** Al faturar el pedido, disminuye el stock físico del local de origen
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/2831e794-4d4c-48ef-86bf-886f82bc5133" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/6d0339f7-9e3d-4f98-a316-0269dcad7d76" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f7b47838-dcec-44c2-803e-a9216a4938e1" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/4219def6-c79c-426b-afc3-eb968cc37abb" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/6fd715f4-4eaa-4632-971b-11a3c7b1dd72" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e65715c9-d3a9-496c-bc6a-71249434a3af" alt="Captura">
+</p>
 
+Se muestra el pedido seleccionado y el proceso de faturación realizado, confirmando que el stock físico del producto controlado se descontó correctamente en el local de origen.
 
+---
 
 
 
@@ -1507,62 +1611,36 @@ Se muestra el pedido con fecha de entrega pasada y la lista de pedidos atrasados
 
 
 
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN03-CP-011** | Generar PDF de un pedido de venta seleccionado | Manual | Exitoso | No se encontraron defectos |
 
+* **Resultado esperado:** Retorna el PDF generado con la información del pedido
+* **Resultado obtenido:** Retorna el PDF generado con la información del pedido
 
+##### Evidencia
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/d449d42d-6aa0-418b-bbcd-f9a1ec22b014" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/77ab9019-f2e5-47d9-8e84-8bda019d2dea" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3c7c66c6-5855-41f3-93bb-f41c3a9bfa3e" alt="Captura">
+</p>
 
+Se muestra el pedido seleccionado y la generación del PDF, confirmando que el archivo contiene correctamente toda la información del pedido.
 
+---
 
+### Casos Cubiertos – Gestión de Pedidos de Venta (RF-VEN-03)
 
+| Total de casos | Ejecutados | Exitosos | No exitosos |
+| :---: | :---: | :---: | :---: |
+| 11 | 11 | 11 | 0 |
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+---
 
 
 
