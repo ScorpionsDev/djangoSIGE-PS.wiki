@@ -763,6 +763,37 @@ Se muestra el presupuesto seleccionado y la acción de eliminación realizada, c
 
 ---
 
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN01-CP-010** | Generar PDF de un presupuesto de venta seleccionado | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Retorna el PDF generado con la información correspondiente
+* **Resultado obtenido:** Retorna el PDF generado con la información correspondiente
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/53508373-ee90-4f87-abc8-4136df060e96" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f0e4788b-70da-44db-95a9-8f585996ca0d" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/43516318-5b93-4594-b774-b4f32ed2639c" alt="Captura">
+</p>
+
+Se muestra el presupuesto seleccionado y la generación del PDF, confirmando que el archivo contiene correctamente toda la información ingresada en la interfaz.
+
+---
+
+
+
+
+
+
+
+
+
 
 
 
