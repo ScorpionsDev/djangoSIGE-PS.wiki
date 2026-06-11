@@ -399,6 +399,111 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 | :---: | :---: | :---: | :---: |
 | 9 | 9 | 9 | 0 |
 
+---
+
+#### 3.1.2. Conversión de Presupuesto a Pedido (RF-COM-02)
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM02-CP-001** | Verificar que al generar pedido desde presupuesto se cree con la referencia correcta. | Manual | Exitos | No se encontraron defectos |
+
+* **Resultado esperado:** “Pedido generado con referencia al ID del presupuesto origen”
+* **Resultado obtenido:** “Pedido generado con referencia al ID del presupuesto origen”
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/b0645c30-63fa-44f7-96ed-32074be73bc5" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/81e5a411-66c9-473e-af77-9622b4e4c658" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se muestra que al momento de darle al botón de generar pedido en el presupuesto de compra el pedido generado contiene la referencia correcta al ID del presupuesto origen.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM02-CP-002** | Verificar que el formulario de pedido se precargue con los datos del presupuesto. | Manual | Exitos | No se encontraron defectos |
+
+* **Resultado esperado:** “Formulario precargado con proveedor, ítems y valor del presupuesto origen”
+* **Resultado obtenido:** “Pedido generado con referencia al ID del presupuesto origen”
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/c1be3152-ed8a-4f89-a929-1265bff37ab5" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/de4062c8-0f10-405b-9737-ec0817a1ce69" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/3bccb3e5-6099-4850-b74d-8a05c94cfc30" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/2e50f586-1089-4438-9d7d-9b067c8507b8" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/18001054-5b0f-4dfd-bbb2-b26c055728fe" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se evidencia que todos los datos del presupuesto original aparecen precargados en el formulario del pedido generado.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **COM02-CP-003** | Verificar que el objeto creado sea un Pedido de Compra. | Manual | Exitos | No se encontraron defectos |
+
+* **Resultado esperado:** “Objeto creado es instancia de PedidoCompra”
+* **Resultado obtenido:** “Objeto creado es instancia de PedidoCompra”
+
+##### Evidencia
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/cd591bf1-351a-4272-923b-5aff53e19167" alt="Captura">
+</p>
+</p>
+
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/c4370d68-2264-49e1-bf03-0ff3757affd3" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se muestra que, al generar el pedido a partir del presupuesto número 11, el nuevo pedido aparece correctamente en la lista de pedidos de compra con el número 14.
+
+---
+
+### Casos cubiertos – Conversión de Presupuesto a Pedido (RF-COM-02)
+
+| Total de casos | Ejecutados | Exitosos | No exitosos |
+| :---: | :---: | :---: | :---: |
+| 3 | 3 | 3 | 0 |
+
+---
+
 ### 3.2. Módulo Ventas
 
 #### 3.2.1. Gestión de Orçamentos de Venda (RF-VEN-01)
