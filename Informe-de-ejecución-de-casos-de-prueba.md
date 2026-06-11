@@ -737,6 +737,31 @@ Se muestra el presupuesto con fecha de vencimiento de hoy y la lista “Vence Ho
 
 ---
 
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN01-CP-009** | Eliminar un presupuesto de venta de la lista | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Presupuesto eliminado desaparece de la lista
+* **Resultado obtenido:** Presupuesto eliminado desaparece de la lista
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/803838b4-a074-4fac-87d9-12b9e9d359f2" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/5ba4f507-ed9f-487b-95d6-14ec6bc5fc34" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/686db4cd-aab2-46b5-9da2-ab752d8d0e45" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/8c8fd41a-efa9-4cbb-900c-85170566ac37" alt="Captura">
+</p>
+
+Se muestra el presupuesto seleccionado y la acción de eliminación realizada, confirmando que desaparece correctamente de la lista de presupuestos.
+
+---
 
 
 
