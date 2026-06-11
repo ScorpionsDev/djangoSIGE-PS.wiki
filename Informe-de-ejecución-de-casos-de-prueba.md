@@ -12,7 +12,7 @@
 * Quispe Marca Edysson Darwin (Test Design)  
 * Portugal Portugal Eduardo Sebastian (Test Design)  
 
-**Fecha:** Junio de 2026  
+**Fecha:** 10 Junio de 2026  
 
 ---
 
