@@ -594,10 +594,10 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **COM03-CP-003** | Verificar que se requiera al menos un ítem de compra. | Manual | Exitos | No se encontraron defectos |
+| **COM03-CP-003** | Verificar que se requiera al menos un ítem de compra al crear un pedido. | Manual | fallido | se crea el pedido de compra sin añadir un producto.|
 
 * **Resultado esperado:** “Error: formulario inválido sin ítems”
-* **Resultado obtenido:** “El sistema resalta con rojo el campo de productos”
+* **Resultado obtenido:** “El sistema crea el pedido de compra de manera exitosa”
 
 ##### Evidencia
 
@@ -609,17 +609,23 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 <p align="center">
 <p align="center">
-<img src="https://github.com/user-attachments/assets/4dfd82df-d9e9-419a-bc1d-917bb7f92360" alt="Captura">
+<img src="https://github.com/user-attachments/assets/f7e6a5ec-35a1-4fca-a374-1921dfb1fdf2" alt="Captura">
 </p>
 </p>
 
 <p align="center">
 <p align="center">
-<img src="https://github.com/user-attachments/assets/a145429b-9361-442e-a5ae-d2d4e50c0bf2" alt="Captura">
+<img src="https://github.com/user-attachments/assets/f7e6a5ec-35a1-4fca-a374-1921dfb1fdf2" alt="Captura">
 </p>
 </p>
 
-**Descripción:** Se muestra que el sistema no permite la creación del pedido de compra porque no se ha añadido ningún producto, y el sistema resalta de color rojo la tabla de productos indicando que falta agregar al menos un ítem de compra.
+<p align="center">
+<p align="center">
+<img src="https://github.com/user-attachments/assets/e5ea6b52-10db-4f8b-bd3d-e361518a0d1f" alt="Captura">
+</p>
+</p>
+
+**Descripción:** Se muestra que el sistema **sí permitió** crear un pedido sin haber seleccionado ningún producto. En la lista de pedidos de compra se visualiza la creación de este pedido, lo que representa un fallo en la validación del requisito.
 
 ---
 
@@ -838,7 +844,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 | Total de casos | Ejecutados | Exitosos | No exitosos |
 | :---: | :---: | :---: | :---: |
-| 10 | 10 | 10 | 0 |
+| 10 | 10 | 9 | 1 |
 
 ### 3.2. Módulo Ventas
 
