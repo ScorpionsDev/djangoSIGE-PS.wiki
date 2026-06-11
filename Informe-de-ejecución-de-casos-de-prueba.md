@@ -795,8 +795,33 @@ Se muestra el presupuesto seleccionado y la generación del PDF, confirmando que
 
 
 
+### 3.2.2. Conversión de Presupuesto a Pedido de Venta (RF-VEN-02)
 
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN02-CP-001** | Generar un pedido de venta desde un presupuesto en estado Aberto | Manual | Exitoso | No se encontraron defectos |
 
+* **Resultado esperado:** Pedido generado con referencia `orcamento_id` correcto
+* **Resultado obtenido:** Pedido generado con referencia `orcamento_id` correcto
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e04480b4-0886-425c-8de5-f73b5a66ba3a" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/89088f22-06d6-4eda-ab06-1ed16f3467a9" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/2fba0414-cc0d-46fb-aeb8-a4b4ab715fa6" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ede1c95b-24b3-4d15-a0a7-93e7bdc92845" alt="Captura">
+</p>
+
+Se muestra el presupuesto en estado Aberto seleccionado y la generación del pedido de venta, confirmando que el pedido mantiene la referencia correcta al presupuesto original.
+
+---
 
 
 
