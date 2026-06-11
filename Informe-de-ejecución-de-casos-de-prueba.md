@@ -847,10 +847,60 @@ Se muestra el presupuesto en estado Aberto seleccionado y la generación del ped
 Se muestra el presupuesto en estado Aberto seleccionado y el formulario del pedido de venta pre-completado, confirmando que todos los datos del presupuesto original se transfieren correctamente.
 
 ---
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN02-CP-003** | Verificar cambio de estado a “Baixado” al generar pedido desde presupuesto | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Estado del presupuesto de origen cambia a Baixado (no editable en estado original)
+* **Resultado obtenido:** Estado del presupuesto de origen cambia a Baixado (no editable en estado original)
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/07cdea23-449c-4903-a5e9-824513a9d338" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/1af3063d-194b-4174-9c94-6cb2fe6e43f8" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/4aff6540-64e8-4ff1-a8c0-e7aa1a4bd8e1" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/979032dd-54aa-44be-95a7-6dd915e498aa" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/71eb5aa5-024b-4268-808a-86bb1f101541" alt="Captura">
+</p>
+
+Se muestra el presupuesto en estado Aberto seleccionado, se genera el pedido de venta, y el presupuesto original aparece en la lista con estado Baixado, confirmando que no se puede editar.
+
+---
 
 
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN02-CP-004** | Validar error al usar ID inexistente para generar pedido | Manual | Exitoso | No se encontraron defectos |
 
+* **Resultado esperado:** Error 404 — recurso no encontrado
+* **Resultado obtenido:** Error 404 — recurso no encontrado
 
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3760f52f-1d7e-4be1-adf6-4acf8f0ddde1" alt="Captura">
+</p>
+
+Se muestra la URL `:8000/vendas/orcamentovenda/editar/99999/` en la interfaz, confirmando que el sistema retorna un error 404 para un ID inexistente.
+
+---
+
+### Casos Cubiertos – Conversión de Presupuesto a Pedido de Venta (RF-VEN-02)
+
+| Total de casos | Ejecutados | Exitosos | No exitosos |
+| :---: | :---: | :---: | :---: |
+| 4 | 4 | 4 | 0 |
+
+---
 
 
 
