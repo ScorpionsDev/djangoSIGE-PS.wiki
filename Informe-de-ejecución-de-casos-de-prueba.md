@@ -1150,7 +1150,7 @@ Se muestra el presupuesto seleccionado y la generación del PDF, confirmando que
 
 | Total de casos | Ejecutados | Exitosos | No exitosos |
 | :---: | :---: | :---: | :---: |
-| 11 | 11 | 11 | 0 |
+| 10 | 10 | 10 | 0 |
 
 ---
 
