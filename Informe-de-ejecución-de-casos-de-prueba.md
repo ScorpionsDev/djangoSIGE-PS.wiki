@@ -795,7 +795,7 @@ Se muestra el presupuesto seleccionado y la generación del PDF, confirmando que
 
 
 
-### 3.2.2. Conversión de Presupuesto a Pedido de Venta (RF-VEN-02)
+#### 3.2.2. Conversión de Presupuesto a Pedido de Venta (RF-VEN-02)
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
@@ -822,8 +822,31 @@ Se muestra el presupuesto seleccionado y la generación del PDF, confirmando que
 Se muestra el presupuesto en estado Aberto seleccionado y la generación del pedido de venta, confirmando que el pedido mantiene la referencia correcta al presupuesto original.
 
 ---
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN02-CP-002** | Verificar pre-completado del formulario al generar pedido desde presupuesto | Manual | Exitoso | No se encontraron defectos |
 
+* **Resultado esperado:** Formulario pre-completado con cliente, ítems, descuento, frete y cuotas del presupuesto original
+* **Resultado obtenido:** Formulario pre-completado con cliente, ítems, descuento, frete y cuotas del presupuesto original
 
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/aca8e638-2ad3-4172-b5e4-a911682c8b1a" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f5f42f62-f5fb-4900-9dd1-16511f55dc20" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b3dfd871-097f-4322-9bfd-3ed56e7f4c29" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/85021166-eadb-4e49-9559-d50ef2c4f0ab" alt="Captura">
+</p>
+
+Se muestra el presupuesto en estado Aberto seleccionado y el formulario del pedido de venta pre-completado, confirmando que todos los datos del presupuesto original se transfieren correctamente.
+
+---
 
 
 
