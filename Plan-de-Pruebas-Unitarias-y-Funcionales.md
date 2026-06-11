@@ -265,9 +265,9 @@ La cobertura general del sistema sobre los módulos evaluados alcanzó un **98.7
 
 | Componente | Cobertura Alcanzada | Estado frente al umbral (85%) |
 |------------|---------------------|-------------------------------|
-| **Módulo de Compras** (Modelos + Formularios) | 96.2% (promedio) | Excede el umbral |
+| **Módulo de Compras** (Modelos + Formularios) | 96.42% (promedio) | Excede el umbral |
 | **Módulo de Ventas** (Modelos + Formularios) | 100% | Excede el umbral |
-| **Módulo de Inventario (Estoque)** | 98.8% | Excede el umbral |
+| **Módulo de Inventario (Estoque)** | 99.49% | Excede el umbral |
 | **Cobertura Total Ponderada** | **98.73%** | Excede el umbral |
 
 ### 9.3 Conclusión
