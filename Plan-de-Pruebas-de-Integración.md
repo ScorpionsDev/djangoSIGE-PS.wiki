@@ -2,11 +2,9 @@
 
 # 1. Introducción
 
-ESe describe la estrategia de pruebas para el sistema ERP DjangoSIGE-PS, enfocándose en los módulos de Compras, Inventario y Ventas. El objetivo es garantizar la calidad del software mediante la ejecución de pruebas unitarias durante el desarrollo y pruebas funcionales en un entorno controlado de aseguramiento de calidad.
+Se describe la estrategia de pruebas para el sistema ERP DjangoSIGE-PS de los módulos de Compras, Inventario y Ventas. El objetivo es garantizar la calidad del software mediante la ejecución de pruebas unitarias durante el desarrollo y pruebas funcionales en un entorno controlado de aseguramiento de calidad.
 
 ## 1.1 Alcance
-
-Las pruebas contempladas en este plan abarcan los siguientes módulos:
 
 ### Módulo Compras
 - Registro de órdenes de compra.
@@ -37,6 +35,7 @@ Las pruebas contempladas en este plan abarcan los siguientes módulos:
 |----------|------------|
 | DEV | Entorno de Desarrollo |
 | QA | Quality Assurance |
+| Integration Testing | Tipo de prueba enfocada en verificar el correcto ensamblaje y comunicación entre múltiples componentes o módulos de software |
 | Caso de Prueba | Conjunto de condiciones para validar una funcionalidad |
 | Cobertura | Porcentaje de código o funcionalidades evaluadas |
 | Defecto | Error identificado durante las pruebas |
@@ -48,7 +47,7 @@ Las pruebas contempladas en este plan abarcan los siguientes módulos:
 
 ## 2.1 Entorno de Desarrollo (DEV)
 
-Entorno utilizado por los desarrolladores para implementar nuevas funcionalidades y ejecutar pruebas unitarias.
+Entornos para implementar nuevas funcionalidades y ejecutar pruebas unitarias.
 
 ### Características
 
