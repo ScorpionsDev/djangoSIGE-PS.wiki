@@ -202,7 +202,7 @@ Se considerará aceptable cuando:
 
 ---
 
-# 5. Estrategia de Pruebas Integrales / Caja Negra (Fase QA)
+# 5. Estrategia de Pruebas Integrales (Fase QA)
 
 ## 5.1 Técnicas Utilizadas
 
