@@ -33,6 +33,11 @@
 
 8. [Registro de Riesgos](#8-registro-de-riesgos)  
 
+9. [Resultados de Cobertura de Pruebas Unitarias](#9-resultados-de-cobertura-de-pruebas-unitarias)  
+   9.1 [Resumen de Cobertura Alcanzada](#91-resumen-de-cobertura-alcanzada)  
+   9.2 [Análisis de los Resultados](#92-análisis-de-los-resultados)  
+   9.3 [Conclusión](#93-conclusión)
+
 ---
 
 ## 1. Introducción
@@ -241,3 +246,30 @@ Las pruebas funcionales se reanudarán una vez que se cumplan las siguientes con
 | 5 | Configuración incorrecta de cobertura | 2 | 3 | 6 | Validar configuración antes de cada ejecución |
 | 6 | Dependencias externas no disponibles | 2 | 5 | 10 | Estrategia de pruebas offline con mocks |
 | 7 | Diferencias entre ambiente local y producción | 4 | 4 | 16 | Documentar limitaciones del ambiente local |
+
+---
+
+## 9. Resultados de Cobertura de Pruebas Unitarias
+
+Una vez ejecutadas las pruebas unitarias sobre los módulos de Compras, Ventas e Inventario, se procedió a medir el porcentaje de cobertura de código utilizando la herramienta `coverage.py`. Los resultados obtenidos superan ampliamente el umbral mínimo establecido en el presente plan (85%), demostrando un alto nivel de madurez y calidad en el desarrollo de los componentes backend.
+
+### 9.1 Resumen de Cobertura Alcanzada
+
+La cobertura general del sistema sobre los módulos evaluados alcanzó un **98.73%**, lo que evidencia una excelente ejecución de casos de prueba unitarios y una baja incidencia de líneas de código no ejercitadas durante las pruebas. A continuación, se presenta el detalle por módulo y componente:
+
+<img width="1317" height="510" alt="cobertura_de_pruebas_unitarias" src="https://github.com/user-attachments/assets/22a76d80-73ae-4f40-9058-5a7daa7c988c" />
+
+*Figura 1: Reporte de cobertura de código emitido por la herramienta `coverage`.*
+
+### 9.2 Análisis de los Resultados
+
+| Componente | Cobertura Alcanzada | Estado frente al umbral (85%) |
+|------------|---------------------|-------------------------------|
+| **Módulo de Compras** (Modelos + Formularios) | 96.2% (promedio) | Excede el umbral |
+| **Módulo de Ventas** (Modelos + Formularios) | 100% | Excede el umbral |
+| **Módulo de Inventario (Estoque)** | 98.8% | Excede el umbral |
+| **Cobertura Total Ponderada** | **98.73%** | Excede el umbral |
+
+### 9.3 Conclusión
+
+Con un **98.73% de cobertura** (muy por encima del 85% exigido), se da por cumplido el objetivo de calidad en la fase de pruebas unitarias.
