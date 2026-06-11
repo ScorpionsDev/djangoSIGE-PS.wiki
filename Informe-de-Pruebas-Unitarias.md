@@ -338,6 +338,33 @@
 
 ---
 
+## Resultados de Cobertura de Pruebas Unitarias
+
+Una vez ejecutadas las pruebas unitarias sobre los módulos de Compras, Ventas e Inventario, se procedió a medir el porcentaje de cobertura de código utilizando la herramienta `coverage.py`. Los resultados obtenidos superan ampliamente el umbral mínimo establecido en el presente plan (85%), demostrando un alto nivel de madurez y calidad en el desarrollo de los componentes backend.
+
+### Resumen de Cobertura Alcanzada
+
+La cobertura general del sistema sobre los módulos evaluados alcanzó un **98.73%**, lo que evidencia una excelente ejecución de casos de prueba unitarios y una baja incidencia de líneas de código no ejercitadas durante las pruebas. A continuación, se presenta el detalle por módulo y componente:
+
+<img width="1317" height="510" alt="cobertura_de_pruebas_unitarias" src="https://github.com/user-attachments/assets/22a76d80-73ae-4f40-9058-5a7daa7c988c" />
+
+*Figura 1: Reporte de cobertura de código emitido por la herramienta `coverage`.*
+
+### Análisis de los Resultados
+
+| Componente | Cobertura Alcanzada | Estado frente al umbral (85%) |
+|------------|---------------------|-------------------------------|
+| **Módulo de Compras** (Modelos + Formularios) | 96.42% (promedio) | Excede el umbral |
+| **Módulo de Ventas** (Modelos + Formularios) | 100% | Excede el umbral |
+| **Módulo de Inventario (Estoque)** | 99.49% | Excede el umbral |
+| **Cobertura Total Ponderada** | **98.73%** | Excede el umbral |
+
+### Conclusión
+
+Con un **98.73% de cobertura** (muy por encima del 85% exigido), se da por cumplido el objetivo de calidad en la fase de pruebas unitarias.
+
+---
+
 ## Notas Tecnicas
 
 1.  **Aislamiento de ForeignKey en modelos:** Las pruebas unitarias que requieren evitar la base de datos inicializan `_state = ModelState()` y escriben directamente en `_state.fields_cache` para inyectar mocks sin pasar por el descriptor del ORM, que exige instancias reales de modelo.
