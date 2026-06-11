@@ -1317,8 +1317,167 @@ Se muestra el formulario del pedido de venta completado con cliente, ítems, fec
 Se muestra el formulario del pedido con el campo cliente vacío y el mensaje de advertencia, confirmando que el sistema valida la obligatoriedad del cliente.
 
 ---
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN03-CP-003** | Validar error al no agregar ítems en pedido de venta | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Error: formulario inválido sin ítems
+* **Resultado obtenido:** Error: formulario inválido sin ítems
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3da0a27d-77db-4f90-804c-bb85b6c46089" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/70df9184-4553-4bc1-93fd-4add6f61b6bf" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/6de26aee-5834-48e2-b8a8-7a9b27bcdaed" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/2deed3b5-7772-4460-a838-c634cedaaa9b" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/68bceb88-ba95-4588-85e7-60b9db0f06f4" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/34cc7586-8935-470b-9cbf-4193dd64aff1" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/335d81d5-65a9-4343-91e6-4520342b1c52" alt="Captura">
+</p>
+
+Se muestra el formulario del pedido sin ítems agregados y el campo de producto resaltado en rojo, confirmando que al menos un ítem es obligatorio para guardar el pedido.
+
+---
 
 
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN03-CP-004** | Editar un pedido de venta y modificar observaciones | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Pedido editado y cambios persistidos
+* **Resultado obtenido:** Pedido editado y cambios persistidos
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/65d5bd8a-4a48-4683-9107-7d1fecedf271" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/78a08579-1dd0-45c4-b576-e1bc2c34f8d8" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3c0f54df-0416-4563-a5cc-16b8e9c028b9" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3c564bf6-b004-4996-a47b-7e7eba5a04bb" alt="Captura">
+</p>
+
+Se muestra el pedido seleccionado, se modificó el campo de observaciones y se confirma que los cambios se reflejan correctamente en la lista de pedidos.
+
+---
+
+
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN03-CP-005** | Copiar un pedido de venta y generar duplicado editable | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Pedido copiado genera duplicado editable en estado Aberto
+* **Resultado obtenido:** Pedido copiado genera duplicado editable en estado Aberto
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0cf55fd2-0a6a-44f7-8d95-c90f7e66ef85" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/336df1d2-6b3e-40ed-900d-350bc4569473" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/17299b49-696e-499b-b631-59c9a45fd9b5" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/28cd77af-9174-42e5-851e-70adb01368b6" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ffa40981-0d13-4f73-ab2d-934f3df1efe0" alt="Captura">
+</p>
+
+Se muestra el pedido seleccionado, se ejecuta la opción de copiar y se verifica que el duplicado aparece en la lista en estado Aberto, listo para editar.
+
+---
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN03-CP-006** | Cancelar un pedido de venta en estado Aberto | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Estado cambia a Cancelado
+* **Resultado obtenido:** Estado cambia a Cancelado
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/a4e8e0fe-5475-4674-ae82-590a4ed7a10d" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/02a3e04b-5acf-4064-aa13-72995bb813ea" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3f32aa9d-eb3c-4f8d-a951-b5dc6151709f" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/dbea1b68-08df-4e6d-a274-b1c0abca3242" alt="Captura">
+</p>
+
+Se muestra el pedido seleccionado en estado Aberto y la acción de cancelar activada; al confirmar, el estado se actualiza a Cancelado en la lista de pedidos.
+
+---
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **VEN03-CP-007** | Verificar que un pedido vencido aparezca en la lista de atrasados | Manual | Exitoso | No se encontraron defectos |
+
+* **Resultado esperado:** Pedido aparece en lista Atrasados
+* **Resultado obtenido:** Pedido aparece en lista Atrasados
+
+##### Evidencia
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/35f10e0c-d110-4205-b30e-39476d204c6b" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0a0ba1a9-c626-4a9e-8649-856e5d00a590" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/48776149-f0ef-4595-bbd0-3356a40d4664" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/1bd45c5f-6751-4bf6-9071-6923b9a8d161" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/742d4926-ba1a-42cc-ba88-a0f53fe14f10" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/77a34a91-46d9-4cc3-99a1-b0989f5f1cf0" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/821af7c0-51ea-42bd-b6ca-23d65328ce4b" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/8b94386a-ed24-4116-bd8c-4485491122c8" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/2cf4ad07-b802-4a7a-a48d-c2e0c51c2159" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/d1c48693-b5a4-4fb2-b10e-dade94e71b21" alt="Captura">
+</p>
+
+Se muestra el pedido con fecha de entrega pasada y la lista de pedidos atrasados, confirmando que el sistema identifica correctamente los pedidos vencidos.
+
+---
 
 
 
