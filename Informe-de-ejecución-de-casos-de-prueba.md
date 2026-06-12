@@ -4,15 +4,7 @@
 **Docente:** Ing. Robert Edison Arisaca Mamani  
 **Proyecto:** Informe de Ejecución de Casos de Pruebas Funcionales - Módulo Estoque  
 **Sistema Evaluado:** DjangoSIGE ERP  
-
-**Integrantes:** 
-* Mamani Anahua Victor Narciso (QA Engineer)  
-* Salas Aguilar Juan Victor (Test Lead)  
-* Quispe Huaman Rodrigo Ferdinand (Test Design)  
-* Quispe Marca Edysson Darwin (Test Design)  
-* Portugal Portugal Eduardo Sebastian (Test Design)  
-
-**Fecha:** 10 Junio de 2026  
+ 
 
 ---
 
