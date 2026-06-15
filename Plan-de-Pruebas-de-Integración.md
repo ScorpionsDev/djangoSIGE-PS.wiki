@@ -53,7 +53,7 @@ Entornos para implementar nuevas funcionalidades y ejecutar pruebas unitarias.
 
 - Python 3.x
 - Django Framework
-- PostgreSQL
+- SQLite
 - Git y GitHub
 - Ejecución local
 
@@ -86,7 +86,7 @@ Validar el comportamiento del sistema desde la perspectiva del usuario final.
 |------------|------------|
 | Backend | Django |
 | Lenguaje | Python |
-| Base de Datos | PostgreSQL |
+| Base de Datos | SQLite |
 | Control de Versiones | Git |
 | Sistema Operativo | Windows / Linux |
 
