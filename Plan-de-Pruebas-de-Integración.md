@@ -1,5 +1,66 @@
 ## DjangoSIGE - Plan de Pruebas de Integración
 
+# Índice
+
+- [1. Introducción](#1-introducción)
+  - [1.1. Alcance](#11-alcance)
+    - [Módulo Compras](#módulo-compras)
+    - [Módulo Inventario](#módulo-inventario)
+    - [Módulo Ventas](#módulo-ventas)
+    - [1.1.1. Fuera del Alcance](#111-fuera-del-alcance)
+  - [1.2. Referencias](#12-referencias)
+  - [1.3. Glosario](#13-glosario)
+
+- [2. Contexto y Arquitectura de Entornos](#2-contexto-y-arquitectura-de-entornos)
+  - [2.1. Entorno de Desarrollo (DEV)](#21-entorno-de-desarrollo-dev)
+    - [Características](#características)
+    - [Objetivo](#objetivo)
+  - [2.2. Entorno de Pruebas (QA Controlado)](#22-entorno-de-pruebas-qa-controlado)
+    - [Características](#características-1)
+    - [Objetivo](#objetivo-1)
+
+- [3. Requisitos del Entorno y Herramientas](#3-requisitos-del-entorno-y-herramientas)
+  - [3.1. Requisitos de Software (Stack Tecnológico)](#31-requisitos-de-software-stack-tecnológico)
+  - [3.2. Requisitos de Hardware y Navegadores](#32-requisitos-de-hardware-y-navegadores)
+  - [3.3. Herramientas de Testing](#33-herramientas-de-testing)
+  - [3.4. Entregables de Prueba](#34-entregables-de-prueba)
+
+- [4. Estrategia de Pruebas Integrales (Fase DEV y QA)](#4-estrategia-de-pruebas-integrales-fase-dev-y-qa)
+  - [4.1. Objetivo de las Pruebas Integrales](#41-objetivo-de-las-pruebas-integrales)
+  - [4.2. Flujos de Negocio Evaluados](#42-flujos-de-negocio-evaluados)
+    - [Flujo 1: Compra → Inventario](#flujo-1-compra--inventario)
+    - [Flujo 2: Inventario → Venta](#flujo-2-inventario--venta)
+    - [Flujo 3: Compra → Inventario → Venta](#flujo-3-compra--inventario--venta)
+  - [4.3. Integraciones a Evaluar](#43-integraciones-a-evaluar)
+  - [4.4. Cobertura de Integración](#44-cobertura-de-integración)
+
+- [5. Estrategia de Pruebas Integrales (Fase QA)](#5-estrategia-de-pruebas-integrales-fase-qa)
+  - [5.1. Enfoques y Técnicas de Integración Utilizadas](#51-enfoques-y-técnicas-de-integración-utilizadas)
+    - [5.1.1. Estrategia de Integración Incremental (Bottom-Up)](#511-estrategia-de-integración-incremental-bottom-up)
+    - [5.1.2. Pruebas de Interfaces y Comunicación (Interface Testing)](#512-pruebas-de-interfaces-y-comunicación-interface-testing)
+    - [5.1.3. Pruebas de Flujo de Datos (Data Flow Testing)](#513-pruebas-de-flujo-de-datos-data-flow-testing)
+    - [5.1.4. Pruebas de Transición de Estado (State Transition Testing)](#514-pruebas-de-transición-de-estado-state-transition-testing)
+    - [5.1.5. Manejo de Errores e Inyección de Fallos en Interfaces](#515-manejo-de-errores-e-inyección-de-fallos-en-interfaces)
+  - [5.2. Escenarios Integrales Evaluados](#52-escenarios-integrales-evaluados)
+    - [PI-01: Integración POST (Compras) a ORM (Inventario)](#pi-01-integración-post-compras-a-orm-inventario)
+    - [PI-02: Integración POST (Ventas) a ORM (Inventario)](#pi-02-integración-post-ventas-a-orm-inventario)
+    - [PI-03: Inyección de Excepciones de Negocio (Venta con Stock Insuficiente)](#pi-03-inyección-de-excepciones-de-negocio-venta-con-stock-insuficiente)
+    - [PI-04: Prueba End-to-End Automatizada de Lógica Secuencial (Compra a Venta)](#pi-04-prueba-end-to-end-automatizada-de-lógica-secuencial-compra-a-venta)
+    - [PI-05: Stress Testing de Interfaces Concurrentes (Múltiples Movimientos Coexistentes)](#pi-05-stress-testing-de-interfaces-concurrentes-múltiples-movimientos-coexistentes)
+    - [PI-06: Verificación de Integridad de Datos e Historial (Trazabilidad Transaccional)](#pi-06-verificación-de-integridad-de-datos-e-historial-trazabilidad-transaccional)
+    - [PI-07: Tolerancia a Fallos y Atomicidad (Rollback ante Fallos en Interfaces)](#pi-07-tolerancia-a-fallos-y-atomicidad-rollback-ante-fallos-en-interfaces)
+
+- [6. Métricas de Calidad y Cobertura](#6-métricas-de-calidad-y-cobertura)
+  - [6.1. Matriz de Trazabilidad de Requisitos (RTM)](#61-matriz-de-trazabilidad-de-requisitos-rtm)
+
+- [7. Gestión de Defectos y Criterios de Suspensión](#7-gestión-de-defectos-y-criterios-de-suspensión)
+  - [7.1. Criterios de Suspensión de Pruebas en QA](#71-criterios-de-suspensión-de-pruebas-en-qa)
+  - [7.2. Criterios de Reanudación](#72-criterios-de-reanudación)
+
+- [8. Registro de Riesgos](#8-registro-de-riesgos)
+
+- [Aprobación del Plan](#aprobación-del-plan)
+
 # 1. Introducción
 
 Se describe la estrategia de pruebas para el sistema ERP DjangoSIGE-PS de los módulos de Compras, Inventario y Ventas. El objetivo es garantizar la calidad del software mediante la ejecución de pruebas unitarias durante el desarrollo y pruebas funcionales en un entorno controlado de aseguramiento de calidad.
@@ -263,10 +324,6 @@ Técnica para evaluar la robustez de la integración. Consiste en simular respue
 - Código HTTP 200/302 en la respuesta de la vista.
 - El ORM devuelve `MovimentoEstoque.objects.filter(produto_id=1).count() == 1`.
 - El campo `saldo_atual` del modelo `Produto` se actualiza a `+20`.
-
-Aquí tienes la reestructuración completa de los escenarios **PI-02 al PI-07** transformados bajo el estándar **ISO/IEC/IEEE 29119** y adaptados rigurosamente a la arquitectura técnica real de Django (vistas de prueba, ORM, HTTP Client y aserciones de backend).
-
-Puedes reemplazar directamente tu sección de escenarios en la Wiki con este bloque de Markdown de nivel técnico:
 
 ---
 
