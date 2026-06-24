@@ -1,37 +1,37 @@
 
 ## Índice
 
-1. [Introducción](#1-introducción)  
-   1.1 [Alcance](#11-alcance)  
-   1.2 [Referencias](#12-referencias)  
-   1.3 [Glosario](#13-glosario)  
+- [1. Introducción](#1-introducción)
+  - [1.1. Alcance](#11-alcance)
+  - [1.2. Referencias](#12-referencias)
+  - [1.3. Glosario](#13-glosario)
 
-2. [Contexto y Arquitectura de Entornos](#2-contexto-y-arquitectura-de-entornos)  
-   2.1 [Entorno de Desarrollo (DEV)](#21-entorno-de-desarrollo-dev)  
-   2.2 [Entorno de Pruebas (QA Controlado)](#22-entorno-de-pruebas-qa-controlado)  
+- [2. Contexto y Arquitectura de Entornos](#2-contexto-y-arquitectura-de-entornos)
+  - [2.1. Entorno de Desarrollo (DEV)](#21-entorno-de-desarrollo-dev)
+  - [2.2. Entorno de Pruebas (QA Controlado)](#22-entorno-de-pruebas-qa-controlado)
 
-3. [Requisitos del Entorno y Herramientas](#3-requisitos-del-entorno-y-herramientas)  
-   3.1 [Requisitos de Software (Stack Tecnológico)](#31-requisitos-de-software-stack-tecnológico)  
-   3.2 [Requisitos de Hardware y Navegadores](#32-requisitos-de-hardware-y-navegadores)  
-   3.3 [Herramientas de Testing](#33-herramientas-de-testing)  
+- [3. Requisitos del Entorno y Herramientas](#3-requisitos-del-entorno-y-herramientas)
+  - [3.1. Requisitos de Software (Stack Tecnológico)](#31-requisitos-de-software-stack-tecnológico)
+  - [3.2. Requisitos de Hardware y Navegadores](#32-requisitos-de-hardware-y-navegadores)
+  - [3.3. Herramientas de Testing](#33-herramientas-de-testing)
 
-4. [Estrategia de Pruebas Unitarias (Fase DEV)](#4-estrategia-de-pruebas-unitarias-fase-dev)  
-   4.1 [Cobertura de Código Mínima](#41-cobertura-de-código-mínima)  
-   4.2 [Elementos a Evaluar a Nivel de Código](#42-elementos-a-evaluar-a-nivel-de-código)  
-   4.3 [Configuración del Framework de Pruebas Unitarias](#43-configuración-del-framework-de-pruebas-unitarias)  
-   4.4 [Configuración de la Herramienta de Cobertura](#44-configuración-de-la-herramienta-de-cobertura)  
+- [4. Estrategia de Pruebas Unitarias (Fase DEV)](#4-estrategia-de-pruebas-unitarias-fase-dev)
+  - [4.1. Cobertura de Código Mínima](#41-cobertura-de-código-mínima)
+  - [4.2. Elementos a Evaluar a Nivel de Código](#42-elementos-a-evaluar-a-nivel-de-código)
+  - [4.3. Configuración del Framework de Pruebas Unitarias](#43-configuración-del-framework-de-pruebas-unitarias)
+  - [4.4. Configuración de la Herramienta de Cobertura](#44-configuración-de-la-herramienta-de-cobertura)
 
-5. [Estrategia de Pruebas Funcionales / Caja Negra (Fase QA)](#5-estrategia-de-pruebas-funcionales--caja-negra-fase-qa)  
-   5.1 [Técnicas de Diseño de Caja Negra](#51-técnicas-de-diseño-de-caja-negra)  
-   5.2 [Escenarios Funcionales por Módulo Evaluado](#52-escenarios-funcionales-por-módulo-evaluado)  
+- [5. Estrategia de Pruebas Funcionales / Caja Negra (Fase QA)](#5-estrategia-de-pruebas-funcionales--caja-negra-fase-qa)
+  - [5.1. Técnicas de Diseño de Caja Negra](#51-técnicas-de-diseño-de-caja-negra)
+  - [5.2. Escenarios Funcionales por Módulo Evaluado](#52-escenarios-funcionales-por-módulo-evaluado)
 
-6. [Métricas de Calidad y Cobertura](#6-métricas-de-calidad-y-cobertura)  
+- [6. Métricas de Calidad y Cobertura](#6-métricas-de-calidad-y-cobertura)
 
-7. [Gestión de Defectos y Criterios de Suspensión](#7-gestión-de-defectos-y-criterios-de-suspensión)  
-   7.1 [Criterios de Suspensión de Pruebas en QA](#71-criterios-de-suspensión-de-pruebas-en-qa)  
-   7.2 [Criterios de Reanudación](#72-criterios-de-reanudación)  
+- [7. Gestión de Defectos y Criterios de Suspensión](#7-gestión-de-defectos-y-criterios-de-suspensión)
+  - [7.1. Criterios de Suspensión de Pruebas en QA](#71-criterios-de-suspensión-de-pruebas-en-qa)
+  - [7.2. Criterios de Reanudación](#72-criterios-de-reanudación)
 
-8. [Registro de Riesgos](#8-registro-de-riesgos)  
+- [8. Registro de Riesgos](#8-registro-de-riesgos)
 
 ---
 
