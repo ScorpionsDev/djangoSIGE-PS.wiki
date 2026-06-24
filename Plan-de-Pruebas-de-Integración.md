@@ -517,6 +517,16 @@ Las pruebas se reanudarán cuando:
 | Inconsistencia de inventario | Media | Alta | Auditoría de movimientos |
 
 ---
+### 📌 Matriz de Pruebas de Integración (AJAX APIs)
+
+| ID Prueba | Módulo | Endpoint (Vista) | Datos de Entrada (Payload) | Resultado Esperado (Validación JSON) |
+| :--- | :--- | :--- | :--- | :--- |
+| **INT-CAD-001** | Registro | `InfoCliente` | `POST` -> `pessoaId` | Retorna HTTP 200 con datos del cliente (CNPJ/CPF, direcciones, contacto) para autocompletar la interfaz. |
+| **INT-CAD-002** | Registro | `InfoFornecedor` | `POST` -> `pessoaId` | Retorna HTTP 200 con información tributaria, legal y de contacto del proveedor seleccionado. |
+| **INT-CAD-003** | Registro | `InfoEmpresa` | `POST` -> `pessoaId` | Retorna HTTP 200 con los datos estrictamente jurídicos (Razón Social, CNPJ) y dirección fiscal. |
+| **INT-CAD-004** | Registro | `InfoTransportadora` | `POST` -> `transportadoraId` | Retorna HTTP 200 con un arreglo (lista) de los vehículos asociados a ese transportista. |
+| **INT-CAD-005** | Registro | `InfoProduto` | `POST` -> `produtoId` | Retorna HTTP 200 con datos de inventario e **impuestos anidados** calculados según el grupo fiscal (ICMS, IPI). |
+| **INT-VEN-001** | Ventas | `InfoVenda` | `POST` -> `vendaId` | Retorna HTTP 200 con un JSON estructurado: 1) Totales del pedido, 2) Array de ítems (con impuestos), 3) Array de cuotas de pago. |
 
 # Aprobación del Plan
 
