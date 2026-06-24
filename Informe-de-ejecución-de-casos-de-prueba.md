@@ -397,7 +397,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **COM02-CP-001** | Verificar que al generar pedido desde presupuesto se cree con la referencia correcta. | Manual | Exitos | No se encontraron defectos |
+| **COM02-CP-001** | Verificar que al generar pedido desde presupuesto se cree con la referencia correcta. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** “Pedido generado con referencia al ID del presupuesto origen”
 * **Resultado obtenido:** “Pedido generado con referencia al ID del presupuesto origen”
@@ -422,7 +422,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **COM02-CP-002** | Verificar que el formulario de pedido se precargue con los datos del presupuesto. | Manual | Exitos | No se encontraron defectos |
+| **COM02-CP-002** | Verificar que el formulario de pedido se precargue con los datos del presupuesto. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** “Formulario precargado con proveedor, ítems y valor del presupuesto origen”
 * **Resultado obtenido:** “Pedido generado con referencia al ID del presupuesto origen”
@@ -465,7 +465,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **COM02-CP-003** | Verificar que el objeto creado sea un Pedido de Compra. | Manual | Exitos | No se encontraron defectos |
+| **COM02-CP-003** | Verificar que el objeto creado sea un Pedido de Compra. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** “Objeto creado es instancia de PedidoCompra”
 * **Resultado obtenido:** “Objeto creado es instancia de PedidoCompra”
@@ -490,7 +490,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **COM02-CP-004** | Verificar error al usar ID de presupuesto inexistente. | Manual | Exitos | No se encontraron defectos |
+| **COM02-CP-004** | Verificar error al usar ID de presupuesto inexistente. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** “Error: 404 recurso no encontrado”
 * **Resultado obtenido:** “Error: 404 Esta página no existe”
@@ -519,7 +519,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **COM03-CP-001** | Verificar creación de pedido de compra con datos válidos. | Manual | Exitos | No se encontraron defectos |
+| **COM03-CP-001** | Verificar creación de pedido de compra con datos válidos. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** “Pedido creado y listado correctamente”
 * **Resultado obtenido:** “Orden de compra añadida correctamente.”
@@ -568,7 +568,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **COM03-CP-002** | Verificar que el campo proveedor no admita valores vacíos. | Manual | Exitos | No se encontraron defectos |
+| **COM03-CP-002** | Verificar que el campo proveedor no admita valores vacíos. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** “Error: campo proveedor obligatorio”
 * **Resultado obtenido:** “Seleccione un elemento de la lista”
@@ -642,7 +642,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **COM03-CP-004** | Verificar edición de pedido existente. | Manual | Exitos | No se encontraron defectos |
+| **COM03-CP-004** | Verificar edición de pedido existente. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** “Pedido editado y cambios persistidos”
 * **Resultado obtenido:** “Pedido de compra editado exitosamente”
@@ -679,7 +679,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **COM03-CP-005** | Verificar que la copia de un pedido de compra sea editable. | Manual | Exitos | No se encontraron defectos |
+| **COM03-CP-005** | Verificar que la copia de un pedido de compra sea editable. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** “Pedido copiado genera duplicado editable”
 * **Resultado obtenido:** “Pedido generado con referencia al ID del presupuesto origen”
@@ -704,7 +704,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **COM03-CP-006** | Verificar que al momento de cancelar el pedido cambie de estado a “cancelado”. | Manual | Exitos | No se encontraron defectos |
+| **COM03-CP-006** | Verificar que al momento de cancelar el pedido cambie de estado a “cancelado”. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** “Estado cambia a Cancelado”
 * **Resultado obtenido:** “Estado cambia a Cancelado”
@@ -729,7 +729,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **COM03-CP-007** | Verificar que el pedido con fecha de entrega vencida aparezca en lista "Atrasados". | Manual | Exitos | No se encontraron defectos |
+| **COM03-CP-007** | Verificar que el pedido con fecha de entrega vencida aparezca en lista "Atrasados". | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** “Pedido aparece en lista Atrasados”
 * **Resultado obtenido:** “Pedido aparece en lista Atrasados”
@@ -760,7 +760,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **COM03-CP-008** | Verificar que pedido con fecha de entrega hoy aparezca en lista "Entrega Hoy". | Manual | Exitos | No se encontraron defectos |
+| **COM03-CP-008** | Verificar que pedido con fecha de entrega hoy aparezca en lista "Entrega Hoy". | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** “El pedido aparece en lista de pedidos de Entrega Hoy”
 * **Resultado obtenido:** “Pedido aparece en lista de pedidos de Entrega Hoy”
@@ -791,7 +791,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **COM03-CP-009** | Verificar la eliminación de un pedido de compra. | Manual | Exitos | No se encontraron defectos |
+| **COM03-CP-009** | Verificar la eliminación de un pedido de compra. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** “Pedido eliminado desaparece de la lista”
 * **Resultado obtenido:** “Pedido eliminado desaparece de la lista”
@@ -816,7 +816,7 @@ Durante la ejecución de las pruebas funcionales del sistema DjangoSIGE se aplic
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **COM03-CP-010** | Verificar que al recibir un pedido sin mover stock, no se genere movimiento de inventario. | Manual | Exitos | No se encontraron defectos |
+| **COM03-CP-010** | Verificar que al recibir un pedido sin mover stock, no se genere movimiento de inventario. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** “Recepción del pedido no genera movimiento de stock”
 * **Resultado obtenido:** “Recepción del pedido no genera movimiento de stock”
