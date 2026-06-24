@@ -182,7 +182,7 @@ Validar el comportamiento del sistema desde la perspectiva del usuario final.
 | unittest | Pruebas unitarias |
 | Django Test Framework | Validación de modelos y vistas |
 | Coverage.py | Medición de cobertura |
-| PostgreSQL | Base de datos de pruebas |
+| SQLite | Base de datos de pruebas |
 | GitHub | Gestión de incidencias |
 
 ## 3.4 Entregables de Prueba
