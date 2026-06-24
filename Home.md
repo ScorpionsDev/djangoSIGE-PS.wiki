@@ -35,7 +35,19 @@ El objetivo principal es aplicar conceptos avanzados de pruebas de software en u
 | **Infraestructura / DevOps** | Docker & Docker Compose (Gunicorn + Nginx) |
 
 
+# Arquitectura del Sistema
+El siguiente diagrama ilustra la arquitectura de despliegue de DjangoSIGE, destacando la interacción entre el cliente, el servidor web (Nginx), el servidor de aplicaciones (Gunicorn) y los servicios de persistencia.
+<p align="center">
+  <img width="698" height="844" alt="diagrama_arqui" src="https://github.com/user-attachments/assets/8f233cd6-24bf-48ce-9a1d-e0de5b0f5f33" />
+</p>
 
+<p align="center">
+  <em>Figura 1. Diagrama de Arquitectura del proyecto DjangoSIGE.</em>
+</p>
+
+* **Frontend/Nginx:** Proxy inverso que sirve contenido estático y gestiona las peticiones.
+* **Backend/Django:** Lógica de negocio y procesamiento de peticiones.
+* **Persistencia:** Base de datos PostgreSQL gestionada vía Docker.
 ---
 
 # Diagrama Entidad–Relación (ER)
@@ -47,11 +59,49 @@ El siguiente diagrama presenta el modelo Entidad–Relación (ER) de la base de 
 </p>
 
 <p align="center">
-  <em>Figura 1. Diagrama Entidad–Relación (ER) de la base de datos de DjangoSIGE.</em>
+  <em>Figura 2. Diagrama Entidad–Relación (ER) de la base de datos de DjangoSIGE.</em>
 </p>
 
 
 ---
+# Alcance: Módulos bajo Pruebas
+Para garantizar la integridad del sistema, los siguientes módulos son objeto de evaluación:
+
+### 1. Módulo de Compras (`apps/compras`)
+* **Presupuestos de Compra (`OrcamentoCompra`):** Creación y flujo de aprobación de cotizaciones con proveedores.
+* **Órdenes de Pedido (`PedidoCompra`):** Transición de presupuestos a órdenes firmes de adquisición de insumos/productos.
+
+### 2. Módulo de Ventas (`apps/vendas`)
+* **Presupuestos de Venta (`OrcamentoVenda`):** Cotizaciones detalladas orientadas a clientes potenciales.
+* **Pedidos de Venta (`PedidoVenda`):** Validación de flujos de salida comercial, asignación de condiciones de pago y cálculo de totales de facturación.
+* **Condiciones de Pago:** Gestión de plazos y cuotas de financiamiento comercial.
+
+### 3. Módulo de Inventario (`apps/estoque`)
+* **Movimientos de Stock (`MovimentoEstoque`):** Registro técnico de Entradas (vía compras), Salidas (vía ventas) y Transferencias entre múltiples almacenes/locales físicos.
+* **Consultas y Alertas:** Control de saldos actuales por producto y validación de existencias mínimas.
+
+---
+<details>
+  <summary><b>🛠️ Hacer clic aquí para ver los endpoints técnicos de integración</b></summary>
+
+Los siguientes endpoints lógicos mapeados en `urls.py` devuelven respuestas de datos (JSON/AJAX) o gestionan operaciones de persistencia asíncronas, siendo prioritarios para las pruebas de integración automática:
+
+### 1. Endpoints de Búsqueda Dinámica y AJAX (`/cadastro/`)
+* `POST /cadastro/infoconvenioajax/` -> Recupera información y metadatos específicos de convenios fiscales para formularios dinámicos.
+* `GET /cadastro/procurarprodutoajax/` -> Endpoint crítico de autocompletado para buscar productos en tiempo real desde los módulos de compras/ventas.
+
+### 2. Endpoints de Transacciones y Cálculo de Impuestos (`/vendas/` y `/compras/`)
+* `POST /vendas/editarpedidovenda/<id>/` -> Endpoint transaccional completo que procesa el envío de formularios y recalcula montos totales.
+* `POST /compras/editarpedidocompra/<id>/` -> Actualización e inserción de ítems dentro de una orden de reabastecimiento de inventario.
+
+### 3. Procesamiento Fiscal Asíncrono (`/fiscal/`)
+* `POST /fiscal/gerarnfce/<id_venda>/` -> Procesa la lógica de negocio subyacente para construir la estructura del documento XML fiscal de la venta.
+* `POST /fiscal/importarnotafiscal/` -> Endpoint de carga de archivos (Multipart/Form-Data) para parsear documentos tributarios XML externos.
+
+### 4. Flujo Financiero y Cuentas (`/financeiro/`)
+* `GET /financeiro/fluxodecaixa/` -> Consume rangos de fechas mediante parámetros query (`?data_inicio`, `?data_fim`) para validar respuestas lógicas consolidadas.
+
+</details>
 
 # Integrantes del Equipo
 
