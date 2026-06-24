@@ -1,6 +1,30 @@
 
 # Informe de Pruebas Unitarias — djangoSIGE
 
+# Índice
+
+- [Resumen General](#resumen-general)
+
+- [Módulo: compras](#módulo-compras)
+  - [Archivo: test_forms.py](#archivo-test_formspy)
+  - [Archivo: test_models.py](#archivo-test_modelspy)
+
+- [Módulo: estoque](#módulo-estoque)
+  - [Archivo: test_forms.py](#archivo-test_formspy-1)
+  - [Archivo: test_models.py](#archivo-test_modelspy-1)
+
+- [Módulo: vendas](#módulo-vendas)
+  - [Archivo: test_forms.py](#archivo-test_formspy-2)
+  - [Archivo: test_models.py](#archivo-test_modelspy-2)
+
+- [Resumen Final por Módulo](#resumen-final-por-módulo)
+
+- [Resultados de Cobertura de Pruebas Unitarias](#resultados-de-cobertura-de-pruebas-unitarias)
+  - [Resumen de Cobertura Alcanzada](#resumen-de-cobertura-alcanzada)
+  - [Análisis de los Resultados](#análisis-de-los-resultados)
+  - [Conclusión](#conclusión)
+
+- [Notas Técnicas](#notas-técnicas)
 ## Resumen General
 
 | Módulo | Archivo de Prueba | Clases de Prueba | Total Pruebas | Resultado |
