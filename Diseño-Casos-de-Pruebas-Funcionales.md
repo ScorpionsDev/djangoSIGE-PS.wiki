@@ -2,31 +2,31 @@
 
 # Índice
 
-1. [Introducción](#1-introducción)
-   1.1. [Propósito](#11-propósito)
-   1.2. [Alcance](#12-alcance)
-   1.3. [Referencias](#13-referencias)
+- [1. Introducción](#1-introducción)
+    - [1.1. Propósito](#11-propósito)
+    - [1.2. Alcance](#12-alcance)
+    - [1.3. Referencias](#13-referencias)
 
-2. [Requisitos Funcionales a cubrir](#2-requisitos-funcionales-a-cubrir)
+- [2. Requisitos Funcionales a cubrir](#2-requisitos-funcionales-a-cubrir)
 
-3. [Metodología de diseño](#3-metodología-de-diseño)
-   3.1. [Técnicas de Caja Negra utilizadas](#31-técnicas-de-caja-negra-utilizadas)
+- [3. Metodología de diseño](#3-metodología-de-diseño)
+    - [3.1. Técnicas de Caja Negra utilizadas](#31-técnicas-de-caja-negra-utilizadas)
 
-4. [Casos de Prueba](#4-casos-de-prueba)
-   4.1. [Estructura de Casos de Prueba](#41-estructura-de-casos-de-prueba)
-   4.2. [Desarrollo de los Casos de Prueba](#42-desarrollo-de-los-casos-de-prueba)
-       - [4.2.1. Gestión de Orçamentos de Compra](#421-gestión-de-orçamentos-de-compra)
-       - [4.2.2. Conversión de Orçamento a Pedido](#422-conversión-de-orçamento-a-pedido)
-       - [4.2.3. Gestión de Pedidos de Compra](#423-gestión-de-pedidos-de-compra)
-       - [4.2.4. Gestión de Orçamentos de Venda](#424-gestión-de-orçamentos-de-venda)
-       - [4.2.5. Conversión de Orçamento a Pedido de Venda](#425-conversión-de-orçamento-a-pedido-de-venda)
-       - [4.2.6. Gestión de Pedidos de Venda](#426-gestión-de-pedidos-de-venda)
-       - [4.2.7. Gestión de Movimientos de Estoque](#427-gestión-de-movimientos-de-estoque)
-       - [4.2.8. Gestión de Locales y Consulta de Estoque](#428-gestión-de-locales-y-consulta-de-estoque)
+- [4. Casos de Prueba](#4-casos-de-prueba)
+    - [4.1. Estructura de Casos de Prueba](#41-estructura-de-casos-de-prueba)
+    - [4.2. Desarrollo de los Casos de Prueba](#42-desarrollo-de-los-casos-de-prueba)
+        - [4.2.1. Gestión de Orçamentos de Compra](#421-gestión-de-orçamentos-de-compra)
+        - [4.2.2. Conversión de Orçamento a Pedido](#422-conversión-de-orçamento-a-pedido)
+        - [4.2.3. Gestión de Pedidos de Compra](#423-gestión-de-pedidos-de-compra)
+        - [4.2.4. Gestión de Orçamentos de Venda](#424-gestión-de-orçamentos-de-venda)
+        - [4.2.5. Conversión de Orçamento a Pedido de Venda](#425-conversión-de-orçamento-a-pedido-de-venda)
+        - [4.2.6. Gestión de Pedidos de Venda](#426-gestión-de-pedidos-de-venda)
+        - [4.2.7. Gestión de Movimientos de Estoque](#427-gestión-de-movimientos-de-estoque)
+        - [4.2.8. Gestión de Locales y Consulta de Estoque](#428-gestión-de-locales-y-consulta-de-estoque)
 
-5. [Matriz de Trazabilidad](#5-matriz-de-trazabilidad)
+- [5. Matriz de Trazabilidad](#5-matriz-de-trazabilidad)
 
-6. [Conclusiones](#6-conclusiones)
+- [6. Conclusiones](#6-conclusiones)
 
 ## 1. Introducción
 
