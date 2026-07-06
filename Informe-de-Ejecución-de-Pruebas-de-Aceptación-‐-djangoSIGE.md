@@ -975,19 +975,23 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 3:** Presionar el botón SALVAR.
   
 <p align="center">
-
+<img alt="COM03-CPA-009-3" src="https://github.com/user-attachments/assets/f60f3d30-2e99-4e17-a13b-74c6bde91c7e" />
 </p>
 
 * **Paso 4:** En el pedido guardado, presionar el botón REALIZAR PEDIDO y posteriormente presionar el botón RECIBIR PEDIDO.
   
 <p align="center">
+<img alt="COM03-CPA-009-4-1" src="https://github.com/user-attachments/assets/9732eaae-0ff1-488e-82c4-9f69dac94fa9" />
+</p>
 
+<p align="center">
+<img alt="COM03-CPA-009-4-2" src="https://github.com/user-attachments/assets/4497e86d-1b05-443b-8ef4-6dbfeafce05f" />
 </p>   
 
 * **Paso 5:** Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar las existencias.
   
 <p align="center">
-
+<img alt="COM03-CPA-009-5" src="https://github.com/user-attachments/assets/ebefc8c6-21f5-4c58-9a40-4b3df10930e6" />
 </p>
 
 
@@ -1005,15 +1009,18 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Pedidos de Compra y abrir el pedido recibido de la prueba anterior.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img alt="COM03-CPA-010-1" src="https://github.com/user-attachments/assets/6e651a23-e78c-43a0-9a39-92ba7c655fd7" />
 </p>
 
 * **Paso 2:** Hacer clic en el botón GENERAR PDF en la cabecera.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img alt="COM03-CPA-010-2-1" src="https://github.com/user-attachments/assets/c410f849-8988-4fee-abf9-336b4cbbc974" />
 </p>
 
+<p align="center">
+<img alt="COM03-CPA-010-2-2" src="https://github.com/user-attachments/assets/70c89892-db26-4778-9291-6b53612a68d0" />
+</p>
 
 ---
 
