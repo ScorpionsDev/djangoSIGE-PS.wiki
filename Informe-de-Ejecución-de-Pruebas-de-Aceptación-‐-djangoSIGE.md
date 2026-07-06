@@ -76,31 +76,31 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Navegar al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="900" alt="COM01-CPA-001-1" src="https://github.com/user-attachments/assets/e7c9ca92-f0ba-45ec-a3c6-3ec9334832fd" />
 </p>
 
 * **Paso 2:** En la pestaña INFORMACIÓN, rellenar los campos de Fecha de emisión y Fecha de vencimiento, y verificar que el campo Estado se encuentre en "Aberto".
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="900" alt="COM01-CPA-001-2" src="https://github.com/user-attachments/assets/9c3df5e9-10b7-4de1-9ef5-cd358f3539d6" />
 </p>
 
 * **Paso 3:** En la pestaña PROVEEDOR, seleccionar el campo Fornecedor ("Proveedor Test 1").
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1836" height="899" alt="COM01-CPA-001-3" src="https://github.com/user-attachments/assets/33296a77-a4ec-4a0c-a167-3188bfc9c42a" />
 </p>
 
 * **Paso 4:** En la pestaña PRODUCTOS, ir a la sección de Itens, seleccionar el Producto ("Produto A"), rellenar Cantidad (10.00) y Vl. Unit. (5.00).
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1846" height="812" alt="COM01-CPA-001-4" src="https://github.com/user-attachments/assets/e9e90964-9d01-4d06-9f86-c752ca8bf072" />
 </p>
 
 * **Paso 5:** Presionar el botón SALVAR y el presupuesto guardado con éxito. Redirección al listado con un banner verde de confirmación.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1862" height="770" alt="COM01-CPA-001-5" src="https://github.com/user-attachments/assets/b913c10f-2501-4387-8532-782aef2df2ae" />
 </p>
 
 
@@ -118,25 +118,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1862" height="770" alt="COM01-CPA-002-1 (COM01-CPA-003-1 )" src="https://github.com/user-attachments/assets/0e33096c-bc8d-4c4f-a01b-019105d0b2e5" />
 </p>
 
 * **Paso 2:** Completar la pestaña INFORMACIÓN y la pestaña PRODUCTOS agregando un ítem válido.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1862" height="798" alt="COM01-CPA-002-2" src="https://github.com/user-attachments/assets/541c3826-20bf-4407-99e0-604c493edf96" />
 </p>
 
 * **Paso 3:** En la pestaña PROVEEDOR, dejar el combo de selección de Fornecedor en blanco.
   
-<p align="center">
-  <img src="" alt="Captura">
+<p align="center"> 
+<img width="1863" height="885" alt="COM01-CPA-002-3" src="https://github.com/user-attachments/assets/575fa365-42d2-4f1d-811c-fcb9613b024a" />
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
-<p align="center">
-  <img src="" alt="Captura">
+<p align="center"> 
+<img width="1863" height="885" alt="COM01-CPA-002-4" src="https://github.com/user-attachments/assets/c423482a-915e-403f-ac96-f88159927c7e" />
 </p>
 
 
@@ -154,25 +154,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1862" height="770" alt="COM01-CPA-002-1 (COM01-CPA-003-1 )" src="https://github.com/user-attachments/assets/51c536d0-8edd-4028-b86c-23de6734c278" />
 </p>
 
 * **Paso 2:** Completar las pestañas INFORMACIÓN y PROVEEDOR seleccionando "Proveedor Test 1".
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1863" height="885" alt="COM01-CPA-003-2" src="https://github.com/user-attachments/assets/0db09b56-065e-422a-b943-a2bf67932f16" />
 </p>
 
 * **Paso 3:** En la pestaña PRODUCTOS, no añadir ningún registro en la tabla de Itens.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1863" height="885" alt="COM01-CPA-003-3" src="https://github.com/user-attachments/assets/70a95a47-1107-4683-a70a-fda084e58b44" />
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1855" height="841" alt="COM01-CPA-003-4" src="https://github.com/user-attachments/assets/cf51edbd-7f31-49cb-a1b6-b88f9fd7cec7" />
 </p>
 
 
@@ -190,19 +190,19 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Presupuestos de compra y abrir el presupuesto creado.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1855" height="841" alt="COM01-CPA-004-1" src="https://github.com/user-attachments/assets/80cd0e82-5cf9-4456-9766-240f71135ba7" />
 </p>
 
 * **Paso 2:** En la pestaña INFORMACIÓN, rellenar el campo de texto libre Observações con los datos de prueba.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1855" height="841" alt="COM01-CPA-004-2" src="https://github.com/user-attachments/assets/11c8512d-655b-4382-a32a-18bd9dc958da" />
 </p>
 
 * **Paso 3:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1855" height="841" alt="COM01-CPA-004-3" src="https://github.com/user-attachments/assets/2c8efaa3-5f2f-40a2-b4b6-ffc74936b63a" />
 </p>
 
 
@@ -220,19 +220,19 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Presupuestos de compra y abrir el presupuesto de prueba.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1876" height="657" alt="COM01-CPA-005-1" src="https://github.com/user-attachments/assets/35b969bb-ab82-4cf2-88c0-e90ed4e3344a" />
 </p>
 
 * **Paso 2:** Hacer clic en el botón GENERAR COPIA DEL PRESUPUESTO situado en la cabecera.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1876" height="657" alt="COM01-CPA-005-2" src="https://github.com/user-attachments/assets/1164a277-ee73-4c3c-8bc1-787a51cafdfc" />
 </p>
 
 * **Paso 3:** Verificar el nuevo formulario autocompletado en estado "Aberto" y presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1876" height="657" alt="COM01-CPA-005-3" src="https://github.com/user-attachments/assets/24ef9512-f4a5-4121-a250-7cb2a043efec" />
 </p>
 
 
@@ -250,13 +250,13 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Presupuestos de compra y abrir el presupuesto de prueba.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1876" height="657" alt="COM01-CPA-006-1" src="https://github.com/user-attachments/assets/e54802f0-bee4-4b6a-a4f8-4df0750182c9" />
 </p>
 
 * **Paso 2:** Hacer clic en el botón CANCELAR situado en el encabezado.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1876" height="657" alt="COM01-CPA-006-2" src="https://github.com/user-attachments/assets/8b2b263c-8267-4145-bda6-d30d6cd4cd5e" />
 </p>
 
 
@@ -274,25 +274,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1876" height="657" alt="COM01-CPA-006-3 - (COM01-CPA-007-1)" src="https://github.com/user-attachments/assets/cda4bc21-39fb-4874-9491-8ad16aa788a9" />
 </p>
 
 * **Paso 2:** En la pestaña INFORMACIÓN, ingresar una fecha de vencimiento pasada ("25/06/2026").
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1864" height="729" alt="COM01-CPA-007-2" src="https://github.com/user-attachments/assets/3ecdd060-8055-46f6-af80-448b21a0c688" />
 </p>
 
 * **Paso 3:** Completar los campos de proveedor y artículos, y presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1859" height="823" alt="COM01-CPA-007-3" src="https://github.com/user-attachments/assets/533c02e9-1209-4b6f-9298-e346da768983" />
 </p>
 
 * **Paso 4:** Consultar el listado general de presupuestos de compra.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1859" height="677" alt="COM01-CPA-007-4" src="https://github.com/user-attachments/assets/d6c0a24a-f390-4af9-bc0f-0a8eb0dbf83c" />
 </p>
 
 
@@ -310,25 +310,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1859" height="677" alt="COM01-CPA-008-1" src="https://github.com/user-attachments/assets/a1f91931-5f14-4308-8e0e-41423d11e4f2" />
 </p>
 
 * **Paso 2:** Completar los datos generales de la pestaña de información y la pestaña de proveedor.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1859" height="677" alt="COM01-CPA-008-2" src="https://github.com/user-attachments/assets/db61cb93-7d55-4aa5-8633-43563f81fbcd" />
 </p>
 
 * **Paso 3:** En la pestaña PRODUCTOS, en el campo Desconto ingresar el valor negativo `-10.00`.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="879" alt="COM01-CPA-008-3" src="https://github.com/user-attachments/assets/cfced0d4-89af-4418-bd69-636e90f10f64" />
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="879" alt="COM01-CPA-008-4" src="https://github.com/user-attachments/assets/e1792490-76fc-44d0-98b5-015e4edb0063" />
 </p>
 
 
@@ -346,37 +346,37 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Navegar al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="879" alt="COM01-CPA-009-1" src="https://github.com/user-attachments/assets/9ae65dab-d253-4b28-99d6-e0b0baf2d5b6" />
 </p>
 
 * **Paso 2:** En la pestaña INFORMACIÓN, rellenar Fecha de emisión y Fecha de vencimiento.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="879" alt="COM01-CPA-009-2" src="https://github.com/user-attachments/assets/4f63904f-3089-4a30-9c57-790137475268" />
 </p>
 
 * **Paso 3:** En la pestaña PROVEEDOR, seleccionar Fornecedor ("Proveedor Test 1").
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="879" alt="COM01-CPA-009-3" src="https://github.com/user-attachments/assets/c99ca823-83e0-4d25-8eb6-94058dc6d3c1" />
 </p>
 
 * **Paso 4:** En la pestaña PRODUCTOS, ir a la sección de Itens, añadir el Producto A con cantidad 10.00 y valor unitario 5.00.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="879" alt="COM01-CPA-009-4" src="https://github.com/user-attachments/assets/1957b45a-176c-49db-97c8-bfbf7ef82ee9" />
 </p>
 
 * **Paso 5:** Presionar el botón AÑADIR en la sección de ítems, añadir el Producto B con cantidad 5.00 y valor unitario 10.00.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="879" alt="COM01-CPA-009-5" src="https://github.com/user-attachments/assets/af62d45f-42f3-4eb6-8be1-0ccbf002141a" />
 </p>
 
 * **Paso 6:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="879" alt="COM01-CPA-009-6" src="https://github.com/user-attachments/assets/66bef119-11b6-4a85-a9e0-842050ec82bd" />
 </p>
 
 
@@ -394,25 +394,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Presupuestos de compra y abrir el presupuesto guardado en la prueba anterior.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="879" alt="COM01-CPA-010-1" src="https://github.com/user-attachments/assets/d51ae1c8-112d-4e7a-aa0d-695a769e81a4" />
 </p>
 
 * **Paso 2:** En la pestaña PRODUCTOS, ir a la sección de Itens y hacer clic en el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="879" alt="COM01-CPA-010-2" src="https://github.com/user-attachments/assets/026a9c6b-f606-4203-be50-98fe30821b18" />
 </p>
 
 * **Paso 3:** Seleccionar el Producto B, rellenar la cantidad (2.00) y el valor unitario (10.00).
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="879" alt="COM01-CPA-010-3" src="https://github.com/user-attachments/assets/3be56478-358b-4ea6-9129-a303f2ad2117" />
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="879" alt="COM01-CPA-010-4" src="https://github.com/user-attachments/assets/afcc506d-77df-467c-8fba-7aa4db3e216f" />
 </p>
 
 
@@ -432,19 +432,19 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Presupuestos de compra y abrir el presupuesto Aberto.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="879" alt="COM02-CPA-001-1" src="https://github.com/user-attachments/assets/d35e3318-3927-438f-ac5d-cb44a68cad19" />
 </p>
 
 * **Paso 2:** Hacer clic en el botón GENERAR PEDIDO situado en la cabecera.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="879" alt="COM02-CPA-001-2" src="https://github.com/user-attachments/assets/d719944f-6568-4028-b888-f0cdbded9c30" />
 </p>
 
 * **Paso 3:** Verificar que el formulario de pedido contenga todos los datos y pulsar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="892" alt="COM02-CPA-001-3" src="https://github.com/user-attachments/assets/77457849-e541-4777-bdb6-283531888c36" />
 </p>
 
 
@@ -462,13 +462,13 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Presupuestos de compra y abrir el presupuesto cancelado.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="892" alt="COM02-CPA-002-1" src="https://github.com/user-attachments/assets/fcacdd24-5c38-4424-ac8e-feed24ad1a75" />
 </p>
 
 * **Paso 2:** Verificar la cabecera para corroborar si el botón GENERAR PEDIDO está ausente.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="892" alt="COM02-CPA-002-2" src="https://github.com/user-attachments/assets/3b61b195-7572-4f3d-a346-eb2020d53dd2" />
 </p>
 
 
@@ -486,19 +486,19 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Presupuestos de compra y abrir el presupuesto de origen.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="892" alt="COM02-CPA-003-1" src="https://github.com/user-attachments/assets/210c0d8d-4756-4183-ad04-263923d656b8" />
 </p>
 
 * **Paso 2:** Hacer clic en el botón GENERAR PEDIDO en el encabezado.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="892" alt="COM02-CPA-003-2" src="https://github.com/user-attachments/assets/425f1c9f-6c17-4c7a-a614-839b70e9da98" />
 </p>
 
 * **Paso 3:** En el formulario de pedido abierto, dirigirse a la pestaña PRODUCTOS y verificar los valores.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="892" alt="COM02-CPA-003-3" src="https://github.com/user-attachments/assets/0a43f67d-e190-4102-9d10-2a8d7dea84a7" />
 </p>
 
 
@@ -516,13 +516,13 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Presupuestos de compra, abrir el presupuesto y pulsar el botón GENERAR PEDIDO.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="606" alt="COM02-CPA-004-1" src="https://github.com/user-attachments/assets/834dc84e-1cd0-4747-82f5-6c9494b38e8a" />
 </p>
 
 * **Paso 2:** Ir a la pestaña PAGO en el formulario del pedido de compra generado.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="606" alt="COM02-CPA-004-2" src="https://github.com/user-attachments/assets/b12dca58-954b-4234-bf89-ec72774588ec" />
 </p>
 
 
@@ -540,7 +540,7 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ingresar en la barra de direcciones del navegador web la URL directa: `http://localhost:8000/compras/orcamento/gerar-pedido/99999/`.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="730" alt="COM02-CPA-005-1" src="https://github.com/user-attachments/assets/03657167-92a3-42d6-ae60-4d17cd1bb1d5" />
 </p>
 
 
@@ -558,19 +558,19 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Abrir el presupuesto Aberto y presionar el botón GENERAR PEDIDO.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="690" alt="COM02-CPA-006-1" src="https://github.com/user-attachments/assets/ab143c41-99d7-40f7-a79a-d8bdaf272ca2" />
 </p>
 
 * **Paso 2:** Presionar el botón SALVAR en el formulario del pedido.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="768" alt="COM02-CPA-006-2" src="https://github.com/user-attachments/assets/54001c9f-46b0-4604-92b3-47ea62713e0d" />
 </p>
 
 * **Paso 3:** Regresar al módulo de Compras, luego ingresar a Presupuestos de compra y buscar el presupuesto original.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="768" alt="COM02-CPA-006-3" src="https://github.com/user-attachments/assets/259cce09-9379-478f-b8dc-02d62dc83b4f" />
 </p>
 
 
@@ -588,25 +588,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Abrir el presupuesto y hacer clic en el botón GENERAR PEDIDO.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="768" alt="COM02-CPA-007-1" src="https://github.com/user-attachments/assets/101933ae-269e-42a4-87eb-520d48899330" />
 </p>
 
 * **Paso 2:** En la pestaña PRODUCTOS del pedido de compra generado, cambiar la cantidad a `12.00`.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="768" alt="COM02-CPA-007-2" src="https://github.com/user-attachments/assets/96734657-5fee-4b3c-b26b-4c9da77a1855" />
 </p>
 
 * **Paso 3:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="768" alt="COM02-CPA-007-3" src="https://github.com/user-attachments/assets/d69e0d3a-0165-4a6f-b6a1-54dc31493c0d" />
 </p>
 
 * **Paso 4:** Regresar a la lista de presupuestos y consultar el presupuesto de origen.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="768" alt="COM02-CPA-007-4" src="https://github.com/user-attachments/assets/d437d145-5d1b-4e7e-972b-1225e742d5ee" />
 </p>
 
 
@@ -624,19 +624,19 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Pedidos de Compra y abrir el pedido de prueba.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="768" alt="COM02-CPA-008-1" src="https://github.com/user-attachments/assets/bfe9906f-dbb0-42a7-8a05-7aedad074f35" />
 </p>
 
 * **Paso 2:** Hacer clic en el botón CANCELAR situado en el encabezado del pedido.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="768" alt="COM02-CPA-008-2" src="https://github.com/user-attachments/assets/23a44c73-4edc-4d11-8f9a-617f2f543b6a" />
 </p>
 
 * **Paso 3:** Ir al módulo de Compras, luego ingresar a Presupuestos de compra y revisar el presupuesto de origen.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="768" alt="COM02-CPA-008-3" src="https://github.com/user-attachments/assets/ce4d870a-e19b-4ca7-af32-83f5402d4023" />
 </p>
 
 
@@ -656,43 +656,48 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Pedidos de Compra y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="609" alt="COM03-CPA-001-1" src="https://github.com/user-attachments/assets/734ec87e-071d-45c2-8506-27d6827a509c" />
+
 </p>
 
 * **Paso 2:** Completar proveedor, seleccionar artículos e ingresar la cantidad de 15.00.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="745" alt="COM03-CPA-001-2" src="https://github.com/user-attachments/assets/c328931a-87be-4600-8c49-4eeef20b7b12" />
 </p>
 
 * **Paso 3:** En la pestaña INVENTARIO, seleccionar el Local de destino ("Almoxarifado Principal") y verificar que la casilla Movimentar estoque esté seleccionada.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="745" alt="COM03-CPA-001-3" src="https://github.com/user-attachments/assets/91da9bb3-63f0-4e8a-83cf-3d246fc0417f" />
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR (se crea en estado Aberto).
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="745" alt="COM03-CPA-001-4" src="https://github.com/user-attachments/assets/34b7a5ad-df57-4fe4-81dd-7e4186032e5b" />
 </p>
 
 * **Paso 5:** En el pedido abierto, presionar el botón REALIZAR PEDIDO (estado cambia a Realizado).
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="745" alt="COM03-CPA-001-5" src="https://github.com/user-attachments/assets/53e4ea07-f1d5-46da-820c-523ec9a03be0" />
+</p>
+
+<p align="center">
+<img width="1865" height="745" alt="COM03-CPA-001-5-2" src="https://github.com/user-attachments/assets/21fd500a-39f1-4e9e-9271-12cfca35b6ea" />
 </p>
 
 * **Paso 6:** Presionar el botón RECIBIR PEDIDO (estado cambia a Recebido).
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="745" alt="COM03-CPA-001-6" src="https://github.com/user-attachments/assets/63a22f17-0d6a-40a4-80ff-1ae96185b7f2" />
 </p>
 
 * **Paso 7:** Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar existencias.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="745" alt="COM03-CPA-001-7" src="https://github.com/user-attachments/assets/56793c73-4de7-4231-be9b-116e35f85bef" />
 </p>
 
 
@@ -710,31 +715,35 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Pedidos de Compra y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="745" alt="COM03-CPA-002-1" src="https://github.com/user-attachments/assets/d05d74e0-10ee-428f-981b-eb3a3bde00e5" />
 </p>
 
 * **Paso 2:** En la pestaña INVENTARIO, desmarcar la casilla de verificación Movimentar estoque.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="745" alt="COM03-CPA-002-2" src="https://github.com/user-attachments/assets/053ed445-f373-4fdc-a294-77318840c775" />
 </p>
 
 * **Paso 3:** Completar los datos del proveedor e ingresar los ítems con cantidad 15.00, y presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="807" alt="COM03-CPA-002-3" src="https://github.com/user-attachments/assets/6e9578f0-d147-4a16-88db-5449c5b0a9a0" />
 </p>
 
 * **Paso 4:** Realizar y recibir el pedido de compra.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="807" alt="COM03-CPA-002-4-1" src="https://github.com/user-attachments/assets/6d9698d8-a31d-474e-8338-42d8382e74fb" />
+</p>
+
+<p align="center">
+<img width="1865" height="807" alt="COM03-CPA-002-4-2" src="https://github.com/user-attachments/assets/00d30852-b06d-4f3f-b52e-1051e425505c" />
 </p>
 
 * **Paso 5:** Ir al módulo de Inventario, luego ingresar a Consultar inventario y buscar el producto.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="807" alt="COM03-CPA-002-5" src="https://github.com/user-attachments/assets/3056e40e-7cdd-47d8-b2b2-040b5118b7b0" />
 </p>
 
 
@@ -752,19 +761,19 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Pedidos de Compra y abrir el pedido de prueba.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="807" alt="COM03-CPA-003-1" src="https://github.com/user-attachments/assets/899ed88f-edc4-405e-8eb5-d5b28b6ee20e" />
 </p>
 
 * **Paso 2:** En la pestaña INFORMACIÓN, rellenar el campo de fecha de entrega ("10/07/2026").
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="807" alt="COM03-CPA-003-2" src="https://github.com/user-attachments/assets/e513fc4d-c4e0-4343-8fed-34ea336ff627" />
 </p>
 
 * **Paso 3:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="807" alt="COM03-CPA-003-3" src="https://github.com/user-attachments/assets/9ef07076-a83a-4609-b24d-632f23ba1197" />
 </p>
 
 
@@ -782,19 +791,19 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Pedidos de Compra y abrir el pedido de prueba.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="807" alt="COM03-CPA-004-1" src="https://github.com/user-attachments/assets/d233086e-ece3-4bd8-8f7f-8115f74188cc" />
 </p>
 
 * **Paso 2:** Hacer clic en el botón CANCELAR situado en la cabecera.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="807" alt="COM03-CPA-004-2" src="https://github.com/user-attachments/assets/0219fec9-67ed-42e8-977a-11c47de8228e" />
 </p>
 
 * **Paso 3:** Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar existencias.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="807" alt="COM03-CPA-004-3" src="https://github.com/user-attachments/assets/f80b8f4f-9902-4a63-be30-7a25c07aa247" />
 </p>
 
 
@@ -812,19 +821,19 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Pedidos de Compra y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="807" alt="COM03-CPA-005-1" src="https://github.com/user-attachments/assets/c5f9bd35-c2c8-47cf-b7d4-1e3c4fdfd9ea" />
 </p>
 
 * **Paso 2:** En la pestaña PRODUCTOS, en la tabla de Itens, agregar un producto e ingresar la cantidad `0.00`.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="807" alt="COM03-CPA-005-2" src="https://github.com/user-attachments/assets/75a55647-f974-42d8-897a-872f58483eb3" />
 </p>
 
 * **Paso 3:** Rellenar proveedor y presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="807" alt="COM03-CPA-005-3" src="https://github.com/user-attachments/assets/479fbe6f-046d-4cf0-bdeb-b3d18caf1467" />
 </p>
 
 
@@ -842,25 +851,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Pedidos de Compra y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="807" alt="COM03-CPA-006-1" src="https://github.com/user-attachments/assets/f0b1840f-59d3-48b8-a124-e3f840d4ff4c" />
 </p>
 
 * **Paso 2:** En la pestaña INFORMACIÓN, rellenar el campo de fecha de entrega con una fecha pasada ("25/06/2026").
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="807" alt="COM03-CPA-006-2" src="https://github.com/user-attachments/assets/3ecc079b-74de-4579-8e08-755e05c7570f" />
 </p>
 
 * **Paso 3:** Completar proveedor, añadir ítems y presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="807" alt="COM03-CPA-006-3" src="https://github.com/user-attachments/assets/d3707d05-f35c-48d8-8068-4244e61151ea" />
 </p>
 
 * **Paso 4:** Regresar al listado general de pedidos de compra.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="807" alt="COM03-CPA-006-4" src="https://github.com/user-attachments/assets/9c16531c-d728-441b-890a-ff05e828fae7" />
 </p>
 
 
@@ -878,25 +887,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Pedidos de Compra y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="807" alt="COM03-CPA-007-1" src="https://github.com/user-attachments/assets/822eed8d-8cc1-4490-81c2-daa136ab4972" />
 </p>
 
 * **Paso 2:** Completar proveedor y seleccionar ítems (valor total del documento de 50.00).
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1865" height="807" alt="COM03-CPA-007-2" src="https://github.com/user-attachments/assets/01b3a515-b422-4213-9818-92590d256c69" />
 </p>
 
 * **Paso 3:** En la pestaña PAGO, seleccionar la condición de pago y hacer clic en el botón Calcular cuotas (id `calcular-parcelas`).
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="596" alt="COM03-CPA-007-3" src="https://github.com/user-attachments/assets/fa182e5e-c806-4f1d-9c3d-294ae04693a4" />
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="683" alt="COM03-CPA-007-4" src="https://github.com/user-attachments/assets/3e57b354-e6da-45f2-b257-63be3d0b4c09" />
 </p>
 
 
@@ -914,25 +923,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Pedidos de Compra.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="683" alt="COM03-CPA-008-1" src="https://github.com/user-attachments/assets/2e3d800e-3d8a-4b88-82db-5a200fab0883" />
 </p>
 
 * **Paso 2:** En el listado general, marcar la casilla de verificación al final de la fila del pedido.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="683" alt="COM03-CPA-008-2" src="https://github.com/user-attachments/assets/824bea1e-8a92-4d89-8920-551daffeeae8" />
 </p>
 
 * **Paso 3:** Hacer clic en el botón de eliminar (icono de papelera roja) situado en la cabecera y confirmar la eliminación.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="683" alt="COM03-CPA-008-3" src="https://github.com/user-attachments/assets/873bf447-09d8-4560-8b38-e4274d57f37f" />
 </p>
 
 * **Paso 4:** Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar las existencias.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="683" alt="COM03-CPA-008-4" src="https://github.com/user-attachments/assets/f0811174-8c73-45d8-ace1-9eeb259b6e4d" />
 </p>
 
 
@@ -950,25 +959,29 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Compras, luego ingresar a Pedidos de Compra y abrir el pedido de prueba.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="683" alt="COM03-CPA-009-1" src="https://github.com/user-attachments/assets/ae0e48d6-36d1-4680-b4c2-a9253256e72e" />
 </p>
 
 * **Paso 2:** En la pestaña PRODUCTOS, cambiar la cantidad del ítem de `15.00` a `8.00`.
   
 <p align="center">
-  <img src="" alt="Captura">
+<img width="1856" height="683" alt="COM03-CPA-009-2-1" src="https://github.com/user-attachments/assets/4e4b3865-fa8c-4be4-893c-343d4d85669c" />
+</p>
+  
+<p align="center">
+<img width="1856" height="683" alt="COM03-CPA-009-2-2" src="https://github.com/user-attachments/assets/82143153-4e1f-49b0-835c-34b94325ec19" />
 </p>
 
 * **Paso 3:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+
 </p>
 
 * **Paso 4:** En el pedido guardado, presionar el botón REALIZAR PEDIDO y posteriormente presionar el botón RECIBIR PEDIDO.
   
 <p align="center">
-  <img src="" alt="Captura">
+
 </p>
 
 * **Paso 5:** Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar las existencias.
