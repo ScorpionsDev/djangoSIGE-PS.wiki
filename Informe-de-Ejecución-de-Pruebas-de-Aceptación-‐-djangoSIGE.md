@@ -1033,33 +1033,32 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Navegar al módulo de Ventas, luego ingresar a Presupuestos de venta y hacer clic en el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/28ab07d0-3dba-42c5-90a3-f2cb49d49bb4" alt="Captura">
 </p>
 
 * **Paso 2:** En la pestaña INFORMACIÓN, rellenar los campos de Fecha de emisión, Fecha de vencimiento y seleccionar el Vendedor.
   
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/28ab07d0-3dba-42c5-90a3-f2cb49d49bb4" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/e2342a2f-6910-437c-8c44-b142c843b497" alt="Captura">
 </p>
 
 * **Paso 3:** En la pestaña CLIENTE, seleccionar el campo Cliente ("Cliente Test 1").
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/3672d908-5fcf-4ee0-907a-60193a575fc5" alt="Captura">
 </p>
 
 * **Paso 4:** En la pestaña PRODUCTOS, ir a Itens, seleccionar el Producto ("Produto A"), rellenar Cantidad (5.00) y Vl. Unit. (10.00).
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/73bd7f72-04a0-47b6-b764-53b49baf41c8" alt="Captura">
 </p>
 
 * **Paso 5:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/54bf86c7-55ad-4b84-8717-3a9e4cdefb00" alt="Captura">
 </p>
-
 
 ---
 
@@ -1075,27 +1074,26 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y hacer clic en AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/c7de493c-7332-45ce-a711-e4261938e3b1" alt="Captura">
 </p>
 
 * **Paso 2:** Completar la pestaña INFORMACIÓN y agregar productos.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/465de166-97e5-4245-bef7-a9081baf3106" alt="Captura">
 </p>
 
 * **Paso 3:** En la pestaña CLIENTE, dejar el campo de selección Cliente vacío.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/a9bc0b66-fafd-40db-bcd6-86852a353d66" alt="Captura">
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/59718baf-a7a0-4e6d-8337-8cf5df8ad13b" alt="Captura">
 </p>
-
 
 ---
 
@@ -1111,25 +1109,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/39a41c91-d682-478e-8d0a-068114636c5d" alt="Captura">
 </p>
 
 * **Paso 2:** Completar las pestañas INFORMACIÓN y CLIENTE seleccionando a "Cliente Test 1".
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/eeff7464-205b-4459-9235-80386aec6923" alt="Captura">
 </p>
 
 * **Paso 3:** En la pestaña PRODUCTOS, no añadir ningún artículo en la lista de Itens.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/7f2d153b-d923-4564-ae7c-ab5783fb8675" alt="Captura">
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/95da9245-dc3c-49be-a23e-b664fda00f6b" alt="Captura">
 </p>
 
 
@@ -1147,27 +1145,26 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y abrir el presupuesto de prueba.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/795d355b-26b6-48ef-b64d-76202ff3a97b" alt="Captura">
 </p>
 
 * **Paso 2:** En la pestaña INFORMACIÓN, ingresar en el campo Observações "Enviar en camión mediano".
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/934f2989-b87c-4c39-92ae-0bfee51b9426" alt="Captura">
 </p>
 
 * **Paso 3:** En la pestaña TRANSPORTE, seleccionar la Transportadora ("Logística Express").
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/b00c3c7c-b3ed-4ddd-a45f-ae49d8a43c0a" alt="Captura">
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/c4e3f717-ecca-41d2-8268-f1ba07073119" alt="Captura">
 </p>
-
 
 ---
 
@@ -1183,19 +1180,22 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y abrir el presupuesto de prueba.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/3a34006c-d1e9-48f5-9bfd-4910e57dbf17" alt="Captura">
 </p>
 
 * **Paso 2:** Hacer clic en el botón GENERAR COPIA DEL PRESUPUESTO en la cabecera.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/16cc2615-e01b-474a-8ada-f26ed25c380a" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b4728f34-81ca-4914-9f0e-f7cf8d19a137" alt="Captura">
 </p>
 
 * **Paso 3:** Verificar el nuevo formulario autocompletado en estado "Aberto" y presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/84034b14-46c1-4ceb-ad0d-a9de480a1d32" alt="Captura">
 </p>
 
 
@@ -1213,15 +1213,21 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y abrir el presupuesto.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/347d38a1-a272-4bf0-af25-f2757e45d723" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/6ea0c522-9fda-4a3f-9d44-2af0660f09b2" alt="Captura">
 </p>
 
 * **Paso 2:** Hacer clic en el botón CANCELAR situado en la cabecera del formulario.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/10bc542f-8256-4605-9e9f-c06d3b622e98" alt="Captura">
 </p>
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/72932d3b-3b37-425a-b142-7e8c81d85044" alt="Captura">
+</p>
 
 ---
 
@@ -1237,25 +1243,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/497ec1c4-cd68-4289-9630-1d4ec93684e1" alt="Captura">
 </p>
 
 * **Paso 2:** En la pestaña INFORMACIÓN, rellenar el campo de fecha de vencimiento con el día de hoy ("29/06/2026").
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/686ddb53-4b38-476e-93f5-258aa3f3d1db" alt="Captura">
 </p>
 
 * **Paso 3:** Completar cliente, productos y presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/66e821c1-382b-4b0f-aba9-a07d9674636e" alt="Captura">
 </p>
 
 * **Paso 4:** Consultar el listado general de presupuestos.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/f2ba7e11-05a7-4f5e-8c3b-dce43c1d3286" alt="Captura">
 </p>
 
 
@@ -1273,25 +1279,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/9d411e9c-de63-4d31-8962-5b47bbd10254" alt="Captura">
 </p>
 
 * **Paso 2:** Completar cliente e ingresar ítems (subtotal de 50.00).
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/4a30aa7f-1f17-40a8-8d3b-599a2c88428f" alt="Captura">
 </p>
 
 * **Paso 3:** En la pestaña PRODUCTOS, en el campo Desconto ingresar el monto `60.00`.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/4058ee51-574b-4790-924a-bf9cc208ee08" alt="Captura">
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/022f9f15-f11e-428b-aa32-3597bc861fdc" alt="Captura">
 </p>
 
 
