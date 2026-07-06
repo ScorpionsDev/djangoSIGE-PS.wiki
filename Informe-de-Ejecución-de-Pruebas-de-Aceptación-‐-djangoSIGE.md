@@ -1039,7 +1039,7 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 2:** En la pestaña INFORMACIÓN, rellenar los campos de Fecha de emisión, Fecha de vencimiento y seleccionar el Vendedor.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/28ab07d0-3dba-42c5-90a3-f2cb49d49bb4" alt="Captura">
 </p>
 
 * **Paso 3:** En la pestaña CLIENTE, seleccionar el campo Cliente ("Cliente Test 1").
