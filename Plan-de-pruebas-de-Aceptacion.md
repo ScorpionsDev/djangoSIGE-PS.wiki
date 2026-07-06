@@ -174,33 +174,33 @@ El ciclo formal de UAT concluyó de forma exitosa obteniendo los siguientes esta
 | Caso | Requisito | Nombre del Caso | Resultado |
 | :--- | :--- | :--- | :--- |
 | `COM01-CPA-001` | RF-COM-01 | Creación con datos válidos | **Exitoso** |
-| `COM01-CPA-002` | RF-COM-01 | Proveedor vacío | **Exitoso** |
-| `COM01-CPA-003` | RF-COM-01 | Sin ítems de compra | **Exitoso** |
+| `COM01-CPA-002` | RF-COM-01 | Rechazo de Presupuesto con Proveedor Vacío. | **Exitoso** |
+| `COM01-CPA-003` | RF-COM-01 | Rechazo de Presupuesto de Compra Sin Ítems. | **Fallido** |
 | `COM01-CPA-004` | RF-COM-01 | Edición de observaciones | **Exitoso** |
 | `COM01-CPA-005` | RF-COM-01 | Copiar presupuesto | **Exitoso** |
 | `COM01-CPA-006` | RF-COM-01 | Cancelación del presupuesto | **Exitoso** |
 | `COM01-CPA-007` | RF-COM-01 | Control de vencimientos | **Exitoso** |
-| `COM01-CPA-008` | RF-COM-01 | Validación descuento negativo | **Exitoso** |
+| `COM01-CPA-008` | RF-COM-01 | Validación de Descuento Negativo. | **Exitoso** |
 | `COM01-CPA-009` | RF-COM-01 | Creación con múltiples artículos | **Exitoso** |
 | `COM01-CPA-010` | RF-COM-01 | Edición para añadir nuevos artículos | **Exitoso** |
 | `COM02-CPA-001` | RF-COM-02 | Conversión presupuesto Aberto | **Exitoso** |
 | `COM02-CPA-002` | RF-COM-02 | Conversión presupuesto Cancelado | **Exitoso** |
 | `COM02-CPA-003` | RF-COM-02 | Herencia de descuento y flete | **Exitoso** |
 | `COM02-CPA-004` | RF-COM-02 | Herencia de parcelas de pago | **Exitoso** |
-| `COM02-CPA-005` | RF-COM-02 | Conversión ID inexistente (404) | **Exitoso** |
+| `COM02-CPA-005` | RF-COM-02 | Conversión con ID Inexistente (404). | **Fallido** |
 | `COM02-CPA-006` | RF-COM-02 | Cambio de estado de presupuesto | **Exitoso** |
 | `COM02-CPA-007` | RF-COM-02 | Modificación ítems en pedido generado | **Exitoso** |
 | `COM02-CPA-008` | RF-COM-02 | Cancelar pedido generado sin alterar presupuesto | **Exitoso** |
-| `COM03-CPA-001` | RF-COM-03 | Pedido directo con impacto en stock | **Exitoso** |
+| `COM03-CPA-001` | RF-COM-03 | Pedido Directo con Impacto en Stock. | **Exitoso** |
 | `COM03-CPA-002` | RF-COM-03 | Pedido directo sin impacto en stock | **Exitoso** |
 | `COM03-CPA-003` | RF-COM-03 | Edición de fecha de entrega | **Exitoso** |
 | `COM03-CPA-004` | RF-COM-03 | Cancelación de pedido en estado Aberto | **Exitoso** |
-| `COM03-CPA-005` | RF-COM-03 | Ítem con cantidad cero | **Exitoso** |
+| `COM03-CPA-005` | RF-COM-03 | Ítem con Cantidad Cero. | **Fallido** |
 | `COM03-CPA-006` | RF-COM-03 | Control de pedidos atrasados | **Exitoso** |
-| `COM03-CPA-007` | RF-COM-03 | Registro de parcelas de pago | **Exitoso** |
-| `COM03-CPA-008` | RF-COM-03 | Eliminación de pedido Aberto y reversión | **Exitoso** |
+| `COM03-CPA-007` | RF-COM-03 | Registro de Parcelas de Pago del Pedido. | **Exitoso** |
+| `COM03-CPA-008` | RF-COM-03 | Eliminación de Pedido Recibido y Reversión. | **Fallido** |
 | `COM03-CPA-009` | RF-COM-03 | Recepción parcial de pedido | **Exitoso** |
-| `COM03-CPA-010` | RF-COM-03 | Generación de PDF de pedido recibido | **Exitoso** |
+| `COM03-CPA-010` | RF-COM-03 | Generación de PDF de Pedido de Compra Recibido. | **Exitoso** |
 | `VEN01-CPA-001` | RF-VEN-01 | Creación con datos válidos | **Exitoso** |
 | `VEN01-CPA-002` | RF-VEN-01 | Cliente vacío | **Exitoso** |
 | `VEN01-CPA-003` | RF-VEN-01 | Sin ítems de venta | **Exitoso** |
@@ -253,8 +253,8 @@ Las métricas arrojadas tras consolidar los reportes del plan de pruebas muestra
 | Métrica | Definición / Fórmula | Valor Esperado | Valor Obtenido | Porcentaje |
 | :--- | :--- | :--- | :--- | :--- |
 | **Cobertura de Casos** | (Casos Ejecutados / Casos Planificados) * 100 | 100.0% | 72 / 72 | 100.0% |
-| **Tasa de Aprobación** | (Casos Exitosos / Casos Ejecutados) * 100 | 100.0% | 72 / 72 | 100.0% |
-| **Tasa de Fallo** | (Casos Fallidos / Casos Ejecutados) * 100 | 0.0% | 0 / 72 | 0.0% |
+| **Tasa de Aprobación** | (Casos Exitosos / Casos Ejecutados) * 100 | 100.0% | 68 / 72 | 94.4% |
+| **Tasa de Fallo** | (Casos Fallidos / Casos Ejecutados) * 100 | 0.0% | 4 / 72 | 5.6% |
 | **Defectos Críticos Abiertos** | Cantidad de incidencias críticas sin resolver | 0 | 0 | 100.0% (Éxito) |
 
 ---
