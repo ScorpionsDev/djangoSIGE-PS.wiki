@@ -29,27 +29,27 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 
 ---
 
-#### COM01-CPA-002: Rechazo de Presupuesto con Proveedor Vacío
+#### COM01-CPA-002: Rechazo de Presupuesto con Proveedor Vacío.
 
 | Campo | Especificación |
 | :--- | :--- |
 | **ID** | `COM01-CPA-002` |
-| **Descripción** | Validar que el sistema impida guardar un presupuesto sin especificar el proveedor. |
+| **Descripción** | Rechazo de Presupuesto con Proveedor Vacío. |
 | **Requisito Asociado** | `RF-COM-01` |
 | **Prioridad** | Alta |
 | **Precondiciones** | Usuario autenticado. |
 | **Datos de Prueba** | `Fornecedor`: [Vacío]. |
 | **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.<br>2. Completar la pestaña INFORMACIÓN y la pestaña PRODUCTOS agregando un ítem válido.<br>3. En la pestaña PROVEEDOR, dejar el combo de selección de Fornecedor en blanco.<br>4. Presionar el botón SALVAR. |
-| **Resultado Esperado** | El sistema bloquea el envío y resalta en rojo el campo de proveedor con un error indicando que es obligatorio. |
+| **Resultado Esperado** | El sistema bloquea el envío y emite un mensaje en el campo de proveedor con un error indicando que es obligatorio. |
 
 ---
 
-#### COM01-CPA-003: Rechazo de Presupuesto de Compra Sin Ítems
+#### COM01-CPA-003: Rechazo de Presupuesto de Compra Sin Ítems.
 
 | Campo | Especificación |
 | :--- | :--- |
 | **ID** | `COM01-CPA-003` |
-| **Descripción** | Verificar que el sistema bloquee el registro de un presupuesto vacío (sin líneas de artículos). |
+| **Descripción** | Rechazo de Presupuesto de Compra Sin Ítems. |
 | **Requisito Asociado** | `RF-COM-01` |
 | **Prioridad** | Alta |
 | **Precondiciones** | Usuario autenticado. |
@@ -119,18 +119,18 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 
 ---
 
-#### COM01-CPA-008: Validación de Descuento Negativo
+#### COM01-CPA-008: Validación de Descuento Negativo.
 
 | Campo | Especificación |
 | :--- | :--- |
 | **ID** | `COM01-CPA-008` |
-| **Descripción** | Validar que el sistema bloquee el ingreso de montos de descuento negativos. |
+| **Descripción** | Validación de Descuento Negativo. |
 | **Requisito Asociado** | `RF-COM-01` |
 | **Prioridad** | Media |
 | **Precondiciones** | Formulario de presupuesto de compra abierto. |
 | **Datos de Prueba** | `Desconto`: `-10.00`. |
 | **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.<br>2. Completar los datos generales de la pestaña de información y la pestaña de proveedor.<br>3. En la pestaña PRODUCTOS, en el campo Desconto ingresar el valor negativo `-10.00`.<br>4. Presionar el botón SALVAR. |
-| **Resultado Esperado** | El sistema detiene la transacción arrojando un error de validación en el campo de descuento. |
+| **Resultado Esperado** | El sistema no permite el ingreso de cantidad negativas en el campo desconto ya que no acepta el negativo poniendo solo el valor positivamente. |
 
 ---
 
@@ -226,18 +226,18 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 
 ---
 
-#### COM02-CPA-005: Conversión con ID Inexistente (404)
+#### COM02-CPA-005: Conversión con ID Inexistente (404).
 
 | Campo | Especificación |
 | :--- | :--- |
 | **ID** | `COM02-CPA-005` |
-| **Descripción** | Comprobar la respuesta del sistema al invocar la URL de conversión con una clave primaria inválida. |
+| **Descripción** | Conversión con ID Inexistente (404). |
 | **Requisito Asociado** | `RF-COM-02` |
 | **Prioridad** | Baja |
 | **Precondiciones** | ID `99999` no está registrado en la base de datos. |
 | **Datos de Prueba** | `pk`: `99999`. |
 | **Procedimiento** | 1. Ingresar en la barra de direcciones del navegador web la URL directa: `http://localhost:8000/compras/orcamento/gerar-pedido/99999/`. |
-| **Resultado Esperado** | El servidor intercepta la petición y responde con un error HTTP 404 de recurso no encontrado. |
+| **Resultado Esperado** | El servidor intercepta la petición y responde con un error 404 de recurso no encontrado en la pagina web adeucado con un boton para volver. |
 
 ---
 
@@ -288,12 +288,12 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 
 ### 2.3. Requisito RF-COM-03: Gestión de Pedidos de Compra
 
-#### COM03-CPA-001: Pedido Directo con Impacto en Stock
+#### COM03-CPA-001: Pedido Directo con Impacto en Stock.
 
 | Campo | Especificación |
 | :--- | :--- |
 | **ID** | `COM03-CPA-001` |
-| **Descripción** | Verificar que un pedido con la opción de mover stock activa actualice el inventario físico al ser recibido. |
+| **Descripción** | Pedido Directo con Impacto en Stock. |
 | **Requisito Asociado** | `RF-COM-03` |
 | **Prioridad** | Alta |
 | **Precondiciones** | Producto con stock disponible inicial de `10.00` unidades en "Almoxarifado Principal". |
@@ -348,12 +348,12 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 
 ---
 
-#### COM03-CPA-005: Ítem con Cantidad Cero
+#### COM03-CPA-005: Ítem con Cantidad Cero.
 
 | Campo | Especificación |
 | :--- | :--- |
 | **ID** | `COM03-CPA-005` |
-| **Descripción** | Comprobar que el sistema rechace un pedido que incluya un ítem con cantidad igual a cero. |
+| **Descripción** | Ítem con Cantidad Cero. |
 | **Requisito Asociado** | `RF-COM-03` |
 | **Prioridad** | Alta |
 | **Precondiciones** | Formulario de adición de pedido abierto. |
@@ -378,27 +378,27 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 
 ---
 
-#### COM03-CPA-007: Registro de Parcelas de Pago del Pedido
+#### COM03-CPA-007: Registro de Parcelas de Pago del Pedido.
 
 | Campo | Especificación |
 | :--- | :--- |
 | **ID** | `COM03-CPA-007` |
-| **Descripción** | Verificar la adición de cuotas o plazos de pago vinculados al pedido. |
+| **Descripción** | Registro de Parcelas de Pago del Pedido. |
 | **Requisito Asociado** | `RF-COM-03` |
 | **Prioridad** | Media |
 | **Precondiciones** | Formulario de pedido de compra abierto. |
 | **Datos de Prueba** | 1 cuota de `50.00` con vencimiento a 30 días. |
 | **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Pedidos de Compra y presionar el botón AÑADIR.<br>2. Completar proveedor y seleccionar ítems (valor total del documento de 50.00).<br>3. En la pestaña PAGO, seleccionar la condición de pago y hacer clic en el botón Calcular cuotas (id `calcular-parcelas`).<br>4. Presionar el botón SALVAR. |
-| **Resultado Esperado** | El pedido se almacena junto con el plan financiero y vencimientos en la base de datos. |
+| **Resultado Esperado** | El pedido se almacena junto con el plan financiero y vencimientos. |
 
 ---
 
-#### COM03-CPA-008: Eliminación de Pedido Aberto y Reversión
+#### COM03-CPA-008: Eliminación de Pedido Recibido y Reversión.
 
 | Campo | Especificación |
 | :--- | :--- |
 | **ID** | `COM03-CPA-008` |
-| **Descripción** | Comprobar la eliminación de un pedido de compra recibido y la reversión automática de su stock. |
+| **Descripción** | Eliminación de Pedido Recibido y Reversión. |
 | **Requisito Asociado** | `RF-COM-03` |
 | **Prioridad** | Alta |
 | **Precondiciones** | Existe un pedido en estado "Recebido" que incrementó existencias a `25.00`. Stock inicial de referencia era `10.00`. |
@@ -423,18 +423,18 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 
 ---
 
-#### COM03-CPA-010: Generación de PDF de Pedido de Compra Recibido
+#### COM03-CPA-010: Generación de PDF de Pedido de Compra Recibido.
 
 | Campo | Especificación |
 | :--- | :--- |
 | **ID** | `COM03-CPA-010` |
-| **Descripción** | Verificar que el sistema permita generar el reporte formal en PDF de un pedido que ya ha sido recibido. |
+| **Descripción** | Generación de PDF de Pedido de Compra Recibido. |
 | **Requisito Asociado** | `RF-COM-03` |
 | **Prioridad** | Alta |
 | **Precondiciones** | Pedido de compra en estado "Recebido". |
 | **Datos de Prueba** | ID del pedido de compra recibido. |
 | **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Pedidos de Compra y abrir el pedido recibido de la prueba anterior.<br>2. Hacer clic en el botón GENERAR PDF en la cabecera. |
-| **Resultado Esperado** | Descarga del archivo PDF del pedido de compra conteniendo la leyenda del estado "Recebido" y los importes correspondientes. |
+| **Resultado Esperado** | Descarga del archivo PDF del pedido de compra conteniendo los importes correspondientes. |
 
 ---
 
