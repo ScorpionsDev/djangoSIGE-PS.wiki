@@ -1693,8 +1693,8 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 | :--- | :--- | :--- | :--- | :--- |
 | **VEN03-CPA-005** | Pedido con Flete y Seguro Calculados. | Manual | Exitoso | No se encontraron defectos |
 
-* **Resultado esperado:** El total del documento guardado calcula y refleja exactamente un importe de `120.00`.
-* **Resultado obtenido:** El total del documento guardado calcula y refleja exactamente un importe de `120.00`.
+* **Resultado esperado:** En el subtotal del pedido se añadio la cantidad del flete y seguro de manera correcta.
+* **Resultado obtenido:** En el subtotal del pedido se añadio la cantidad del flete y seguro de manera correcta.
 ##### Evidencia
 
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Pedidos de venta y presionar el botón AÑADIR.
