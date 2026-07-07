@@ -1324,19 +1324,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y abrir el presupuesto Aberto.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/512a38e1-4b40-4179-aa44-2ff4a322d21c" alt="Captura">
 </p>
+
 
 * **Paso 2:** Hacer clic en el botón GENERAR PEDIDO situado en la cabecera.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/700e7e12-db06-4504-b497-e7e813d13b8f" alt="Captura">
 </p>
+
 
 * **Paso 3:** En el formulario del pedido de venta generado, presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/6509f277-b1c5-4316-96b8-26b40caac113" alt="Captura">
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/31945332-bc6e-4221-beeb-17d95b1504d6" alt="Captura">
 </p>
 
 
@@ -1352,15 +1358,15 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 ##### Evidencia
 
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y abrir el presupuesto cancelado.
-  
+
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/d5ccf9c1-8558-45c5-9d3a-873cbf1c4905" alt="Captura">
 </p>
 
 * **Paso 2:** Verificar si el botón GENERAR PEDIDO está disponible en el encabezado.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/043b8789-88bf-4be9-83e3-a257277b6fa8" alt="Captura">
 </p>
 
 
@@ -1371,20 +1377,24 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 | :--- | :--- | :--- | :--- | :--- |
 | **VEN02-CPA-003** | Herencia de Datos de Transporte y Flete. | Manual | Exitoso | No se encontraron defectos |
 
-* **Resultado esperado:** La transportadora figura como "Logística Express" y el flete muestra `20.00` de forma exacta.
-* **Resultado obtenido:** La transportadora figura como "Logística Express" y el flete muestra `20.00` de forma exacta.
+* **Resultado esperado:** La transportadora figura como "Azevedo Freitas S/A" y en modalidad de flete muestra "sin flete".
+* **Resultado obtenido:** La transportadora figura como "Azevedo Freitas S/A" y en modalidad de flete muestra "sin flete".
 ##### Evidencia
 
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Presupuestos de venta, abrir el presupuesto y pulsar el botón GENERAR PEDIDO.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/3f33dd38-0777-4c98-ac3d-1b7ed0f950c3" alt="Captura">
 </p>
 
 * **Paso 2:** En el pedido abierto, dirigirse a las pestañas TRANSPORTE y PRODUCTOS.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/a2f32a51-f0e7-43a2-b87a-59073d259447" alt="Captura">
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/a3719055-f71e-498b-a6dc-c5277302b11f" alt="Captura">
 </p>
 
 
@@ -1402,13 +1412,13 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Abrir el presupuesto de venta correspondiente y pulsar el botón GENERAR PEDIDO.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/6761f7dd-595d-427b-9b94-88aec88785ff" alt="Captura">
 </p>
 
 * **Paso 2:** Ir a la pestaña PAGO del formulario de pedido de venta abierto.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/644fe299-b524-49a7-9ab5-7b09d4f4b8b8" alt="Captura">
 </p>
 
 
@@ -1419,32 +1429,32 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 | :--- | :--- | :--- | :--- | :--- |
 | **VEN02-CPA-005** | Modificación de Cantidades en Pedido Generado. | Manual | Exitoso | No se encontraron defectos |
 
-* **Resultado esperado:** El pedido se guarda con `8.00` unidades y el presupuesto de origen conserva las `5.00` iniciales.
-* **Resultado obtenido:** El pedido se guarda con `8.00` unidades y el presupuesto de origen conserva las `5.00` iniciales.
+* **Resultado esperado:** El pedido se guarda con `8.00` unidades y el presupuesto de origen conserva las `1.00` iniciales.
+* **Resultado obtenido:** El pedido se guarda con `8.00` unidades y el presupuesto de origen conserva las `1.00` iniciales.
 ##### Evidencia
 
 * **Paso 1:** Abrir el presupuesto de venta y hacer clic en el botón GENERAR PEDIDO.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/e366ba8d-41d8-4429-8d2e-c81903264421" alt="Captura">
 </p>
 
 * **Paso 2:** En la pestaña PRODUCTOS, cambiar la cantidad del artículo a `8.00`.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/ccb2e640-432d-4df2-8a21-1ff28884d38e" alt="Captura">
 </p>
 
 * **Paso 3:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/e3acdc67-88ac-4de9-83d6-8c63c301d965" alt="Captura">
 </p>
 
 * **Paso 4:** Regresar a la lista de presupuestos y reabrir el presupuesto origen.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/37a7c068-f7e6-4b9c-b655-812da04545fb" alt="Captura">
 </p>
 
 
@@ -1462,13 +1472,14 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Convertir el presupuesto de venta en pedido y presionar el botón SALVAR en el pedido generado.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/1c3e9b2d-25c1-4103-ac39-98a2f199ddd8" alt="Captura">
 </p>
+
 
 * **Paso 2:** Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y verificar el estado del presupuesto origen.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/62cef98e-edcc-47b6-bdcb-b0b69a16b4dd" alt="Captura">
 </p>
 
 
@@ -1486,45 +1497,53 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Pedidos de venta y abrir el pedido de prueba.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/bd183434-7571-43e6-9da4-cadbb8e2492c" alt="Captura">
 </p>
 
 * **Paso 2:** Hacer clic en el botón CANCELAR situado en la cabecera.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/e1658ed4-5e4a-4466-a5a7-753e1fed1bd2" alt="Captura">
 </p>
 
 * **Paso 3:** Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y revisar la cotización origen.
-  
+
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/dff3d7d4-abba-4e64-9174-00aa939a0da1" alt="Captura">
 </p>
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7fb0fce4-9f51-457c-9c83-7fd60d6b9a4b" alt="Captura">
+</p>
 
 ---
 
 ##### VEN02-CPA-008
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **VEN02-CPA-008** | Conversión con Cliente Inactivo. | Manual | Exitoso | No se encontraron defectos |
+| **VEN02-CPA-008** | Conversión con Cliente Eliminado. | Manual | Exitoso | No se encontraron defectos |
 
-* **Resultado esperado:** El sistema bloquea el flujo o muestra un mensaje de advertencia impidiendo facturar a un cliente inactivo.
-* **Resultado obtenido:** El sistema bloquea el flujo impidiendo facturar a un cliente inactivo.
+* **Resultado esperado:** El sistema elimina el los presupuestos y pedidos de venta que esten relacionados al cliente eliminado.
+* **Resultado obtenido:** El sistema elimina el los presupuestos y pedidos de venta que esten relacionados al cliente eliminado.
 ##### Evidencia
 
-* **Paso 1:** Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y abrir el presupuesto de prueba.
+* **Paso 1:** Ir al módulo de Ventas, luego ingresar a Presupuestos de venta.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/efc5f8b5-1732-4004-8344-24aafbc230ca" alt="Captura">
 </p>
 
-* **Paso 2:** Hacer clic en el botón GENERAR PEDIDO.
+* **Paso 2:** Eliminar un cliente activo de la lista de clientes registrados.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/f4f303fd-9dc5-4c3e-8604-dc10ee023c7e" alt="Captura">
 </p>
 
+* **Paso 3:** verificar que los presupuestos y pedidos de venta que esten relacionados al cliente eliminado no se visualicen.
+  
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/3ba6364b-4f9f-4df5-aece-c7be094d9520" alt="Captura">
+</p>
 
 ---
 
