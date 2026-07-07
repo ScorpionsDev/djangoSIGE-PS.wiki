@@ -1729,25 +1729,37 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Pedidos de venta y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/39e54777-e933-408f-a02a-3dfcd9022186" alt="Captura">
 </p>
 
 * **Paso 2:** Completar cliente. En la pestaña INVENTARIO, seleccionar el Local de origem ("Almoxarifado Principal") y marcar la casilla Movimentar estoque.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/afc29b45-5976-4746-bf69-55513e9e5bf6" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/52f1c05b-e4cd-4da5-b489-ae169128816e" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/60a1c20f-ab36-4429-9547-5aaea3bdc2d1" alt="Captura">
 </p>
 
 * **Paso 3:** En la pestaña PRODUCTOS, agregar un producto e ingresar la cantidad `20.00`.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/b817bfa3-da2e-4660-a2cc-767c5586e7d1" alt="Captura">
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR y luego hacer clic en FFACTURAR PEDIDO.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/950d9ba5-8573-49f1-b564-9c284ebbba35" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/df8ea870-72c3-488b-9488-fb6c639d8d66" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/96d79bf7-5445-45be-b54a-db67a43f2441" alt="Captura">
 </p>
 
 
@@ -1765,19 +1777,19 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Pedidos de venta y abrir el pedido Aberto de prueba.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/5d981098-f54c-4712-91b9-52d0f1f9b6aa" alt="Captura">
 </p>
 
 * **Paso 2:** En la pestaña TRANSPORTE, seleccionar la Transportadora ("Logística Express") y el campo Mod. Frete ("FOB").
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/4ea74752-c286-4974-b6eb-fa9c03ca42ce" alt="Captura">
 </p>
 
 * **Paso 3:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/4d5ad037-5913-41b5-9813-5c00daaede3c" alt="Captura">
 </p>
 
 
@@ -1795,25 +1807,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Pedidos de venta y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/47ac8dc9-497e-407f-ad44-f6e7d6d6624f" alt="Captura">
 </p>
 
 * **Paso 2:** Completar cliente e ingresar ítems (subtotal de 50.00).
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/8dc49b39-6652-43fc-9dcb-f3d3ae07e05d" alt="Captura">
 </p>
 
 * **Paso 3:** En la pestaña PAGO, seleccionar la condición de pago y hacer clic en el botón Calcular cuotas (id `calcular-parcelas`).
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/7cf218e7-7dfb-49ca-a8fd-106f36056d71" alt="Captura">
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/9d2eb5e3-a489-4231-8a16-9fab8cd2ba1a" alt="Captura">
 </p>
 
 
@@ -1831,13 +1843,16 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Pedidos de venta y abrir el pedido cancelado.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/8ff7ea3f-5d3e-479e-a9c6-af3af503afde" alt="Captura">
 </p>
 
 * **Paso 2:** Hacer clic en el botón GENERAR PDF en la cabecera.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/c4370e7f-d025-4058-85f3-2b3d4bd5a5dd" alt="Captura">
+</p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ef2495a2-6f54-49e9-98e4-66a349e27c04" alt="Captura">
 </p>
 
 
@@ -1855,27 +1870,26 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Pedidos de venta y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/27cfc739-1179-44ca-899e-9292ee02bbcb" alt="Captura">
 </p>
 
 * **Paso 2:** Completar cliente e ingresar ítems (subtotal de 100.00).
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/4a8f36bd-efba-4c33-9c28-2dc6edf83269" alt="Captura">
 </p>
 
 * **Paso 3:** En la pestaña PRODUCTOS, rellenar el campo de descuento con el equivalente de `10.00` y seleccionar la modalidad correspondiente.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/72ca1e38-aeb6-4008-b93b-467edf063a27" alt="Captura">
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/049a8bdc-aca7-4017-a243-5968124f23b1" alt="Captura">
 </p>
-
 
 ---
 
