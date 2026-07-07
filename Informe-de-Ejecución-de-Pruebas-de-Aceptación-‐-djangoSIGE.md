@@ -1554,46 +1554,54 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 | :--- | :--- | :--- | :--- | :--- |
 | **VEN03-CPA-001** | Pedido Directo con Impacto en Stock. | Manual | Exitoso | No se encontraron defectos |
 
-* **Resultado esperado:** El pedido cambia a Faturado y las existencias físicas en el local disminuyen de `25.00` a `22.00` unidades.
-* **Resultado obtenido:** El pedido cambia a Faturado y las existencias físicas en el local disminuyen de `25.00` a `22.00` unidades.
+* **Resultado esperado:** El pedido cambia a Faturado y las existencias físicas en el local disminuyen de `20.00` a `17.00` unidades.
+* **Resultado obtenido:** El pedido cambia a Faturado y las existencias físicas en el local disminuyen de `20.00` a `17.00` unidades.
 ##### Evidencia
 
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Pedidos de venta y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/f902fb4c-d6b6-453e-b569-06303403d8ba" alt="Captura">
 </p>
 
 * **Paso 2:** Completar cliente e ingresar ítems (cantidad 3.00).
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/7c88ed1d-8543-4895-9efc-f0746bad58fe" alt="Captura">
 </p>
 
-* **Paso 3:** En la pestaña INVENTARIO, seleccionar Local de origem ("Almoxarifado Principal") y marcar la casilla Movimentar estoque.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ed5ff27b-1d38-41ed-b601-afeb7b7b6b83" alt="Captura">
+</p>
+
+
+* **Paso 3:** En la pestaña INVENTARIO, seleccionar Local de origem ("Estoque Padrao") y marcar la casilla Movimentar estoque.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/2aa1e123-31df-4bc6-a759-5f87ce5835ad" alt="Captura">
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR (se crea en estado Aberto).
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/7a6aab4b-4840-4a10-82c4-d45ed543b507" alt="Captura">
 </p>
 
 * **Paso 5:** En la cabecera del pedido de venta, hacer clic en el botón FFACTURAR PEDIDO.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/b41a448f-b3ee-4f4c-8ea3-7cabb299d1af" alt="Captura">
+</p>
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/4c1b6c97-30cb-48b8-8cea-7c0859123cb7" alt="Captura">
 </p>
 
 * **Paso 6:** Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar las existencias.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/4a5b0f8b-73d3-4d76-a945-d64d63087e80" alt="Captura">
 </p>
-
 
 ---
 
@@ -1609,19 +1617,23 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Pedidos de venta y abrir el pedido Aberto.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/7b08e14c-dd42-48b1-b2a6-7bad3393cbff" alt="Captura">
 </p>
 
 * **Paso 2:** Hacer clic en el botón FFACTURAR PEDIDO situado en la cabecera.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/1b61429d-2483-4744-af50-9a970c54d51f" alt="Captura">
 </p>
 
-* **Paso 3:** Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar existencias.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/a3906b67-b13f-43e3-a93e-490e31ec71ce" alt="Captura">
+</p>
+
+* **Paso 3:** Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar que se halla disminuido el producto.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/5ab63d6c-944f-44c5-ab00-e568445954c8" alt="Captura">
 </p>
 
 
@@ -1639,43 +1651,38 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Pedidos de venta y abrir el pedido.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/200f02f7-11bb-400d-bc6a-eab6f468f8e3" alt="Captura">
 </p>
+
 
 * **Paso 2:** Hacer clic en el botón GENERAR PDF situado en la cabecera.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/bdaa2026-f203-4de9-b224-a78e27c4774e" alt="Captura">
 </p>
-
 
 ---
 
 ##### VEN03-CPA-004
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **VEN03-CPA-004** | Cancelar Pedido Facturado y Reversión. | Manual | Exitoso | No se encontraron defectos |
+| **VEN03-CPA-004** | Cancelar Pedido Facturado y Reversión. | Manual | Fallido| No se encontraron defectos |
 
 * **Resultado esperado:** El estado del pedido cambia a "Cancelado" y el stock en el almacén de origen aumenta a `23.00` unidades automáticamente.
-* **Resultado obtenido:** El estado del pedido cambia a "Cancelado" y el stock en el almacén de origen aumenta a `23.00` unidades automáticamente.
+* **Resultado obtenido:** No se encontro el boton de cancelar al momento de ingresar al pedido facturado.
 ##### Evidencia
 
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Pedidos de venta y abrir el pedido facturado.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/7e7eefb8-777b-4585-95d8-3f6b3a554060" alt="Captura">
 </p>
+
 
 * **Paso 2:** Hacer clic en el botón CANCELAR situado en el encabezado.
   
 <p align="center">
-  <img src="" alt="Captura">
-</p>
-
-* **Paso 3:** Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar las existencias.
-  
-<p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/6a92f9c2-a13e-4311-b5a2-765ba965d710" alt="Captura">
 </p>
 
 
@@ -1693,25 +1700,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Ventas, luego ingresar a Pedidos de venta y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/860e7d63-01d0-4567-b8ce-1b2dd35f72a9" alt="Captura">
 </p>
 
 * **Paso 2:** En la pestaña PRODUCTOS, agregar ítems (total de 100.00) e ingresar Frete (15.00) y Seguro (5.00).
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/4c41a921-96ea-4d3c-ad53-f76b5b7970d2" alt="Captura">
 </p>
 
 * **Paso 3:** Hacer clic en el botón Ratear valores situado junto al campo de flete.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/a93f140d-9582-4191-a26c-f43becc20425" alt="Captura">
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/a4b04b56-9749-467c-bf49-e645154492bf" alt="Captura">
 </p>
 
 
