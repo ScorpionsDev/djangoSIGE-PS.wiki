@@ -255,7 +255,7 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 | **PS-COM-05** | Copiar un pedido de compra cancelado o realizado y verificar que el nuevo pedido hereda todos los ítems y datos base, con el campo `orcamento` vacío y estado "Aberto". | Manual | Fallido | No se heredan los campos: ítems (producto, cantidad, precio unitario, descuento) y parcelas de pago |
 
 * **Resultado esperado:** Nuevo pedido en "Aberto", con ítems y datos idénticos al original. El campo `orcamento` aparece sin valor.
-* **Resultado obtenido:** Nuevo pedido en "Aberto", no cuenta con ítems y datos idénticos al original. En cambio, el campo `orcamento` aparece sin valor.
+* **Resultado obtenido:** Nuevo pedido en "Aberto", el campo `orcamento` aparece sin valor. Pero no cuenta con ítems (producto, cantidad, precio unitario, descuento) y parcelas de pago, idénticos al original. 
 
 ##### Evidencia
 
@@ -320,10 +320,10 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-VEN-02** | Copiar un presupuesto de venta cancelado o realizado y verificar herencia completa: ítems, cliente, transportadora, modalidad de frete, descuento, condición de pago y parcelas de cobro. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-VEN-02** | Copiar un presupuesto de venta cancelado o realizado y verificar herencia completa: ítems, cliente, transportadora, modalidad de frete, descuento, condición de pago y parcelas de cobro. | Manual | Fallido | No se heredan los campos: ítems (producto, cantidad, precio unitario, descuento) y parcelas de pago |
 
 * **Resultado esperado:** Nuevo presupuesto en "Aberto" con todos los campos del original heredados y correctos.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** Nuevo presupuesto en "Aberto". No con todos los campos son heredados correctamente. Los campos: ítems (producto, cantidad, precio unitario, descuento) y parcelas de pago no aparecen en el nuevo presupuesto.
 
 ##### Evidencia
 
@@ -346,19 +346,29 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-VEN-03** | Generar el PDF de un **presupuesto** de venta y verificar que contiene: cliente, fecha de emisión, fecha de vencimiento, ítems con precios e impuestos, y total general. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-VEN-03** | Generar el PDF de un **presupuesto** de venta y verificar que contiene: cliente, fecha de emisión, fecha de vencimiento, ítems con precios e impuestos, y total general. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** PDF descargado con todos los datos del presupuesto de venta. Totales coinciden con la pantalla.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** PDF descargado con todos los datos del presupuesto de venta. Totales coinciden con la pantalla.
 
 ##### Evidencia
 
 * **Paso 1:** Abrir un presupuesto de venta con al menos 2 ítems cargados.
+
+<img alt="image" src="https://github.com/user-attachments/assets/9cc8afe5-efff-435d-b0f3-7f3bd022db28" />
+
 * **Paso 2:** Ejecutar la acción "Gerar PDF".
+
+<img alt="image" src="https://github.com/user-attachments/assets/86eab35d-51a9-4f2f-a209-631e459177b4" />
+
 * **Paso 3:** Abrir el PDF y verificar: nombre del cliente, fechas, ítems con impuestos (ICMS/IPI si aplican).
+
+<img alt="image" src="https://github.com/user-attachments/assets/0cb68ac9-75a3-465e-8d2b-de52cc61ac6f" />
+
 * **Paso 4:** Comparar el total del PDF con el total mostrado en pantalla.
 
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/8f683fb3-b714-42ea-ba50-483d2305c9b8" />
+<img alt="image" src="https://github.com/user-attachments/assets/0277c904-d271-447a-a9f0-d13eab4370b0" />
 
 ---
 
@@ -366,20 +376,32 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-VEN-04** | Crear una condición de pago con `n_parcelas = 3`, `parcela_inicial = 30` días y `dias_recorrencia = 30`; asociarla a un presupuesto de venta y verificar que el sistema genera automáticamente las 3 cuotas con fechas y montos correctos en el formset de pagamento. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-VEN-04** | Crear una condición de pago con `n_parcelas = 3`, `parcela_inicial = 30` días y `dias_recorrencia = 30`; asociarla a un presupuesto de venta y verificar que el sistema genera automáticamente las 3 cuotas con fechas y montos correctos en el formset de pagamento. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** El formset muestra exactamente 3 cuotas. Las fechas son: `fecha_emision + 30`, `+ 60`, `+ 90` días. La suma de las 3 cuotas equivale al valor total del presupuesto.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** El formset muestra exactamente 3 cuotas. Las fechas son: `fecha_emision + 30`, `+ 60`, `+ 90` días. La suma de las 3 cuotas equivale al valor total del presupuesto.
 
 ##### Evidencia
 
 * **Paso 1:** Crear una condición de pago (Ventas → Condiciones de Pago → Adicionar) con: Forma "Outros", Nº Parcelas = 3, 1ª parcela en 30 días, Recorrencia = 30 días.
+
+<img alt="image" src="https://github.com/user-attachments/assets/c409ead4-fb50-408a-8240-d43460bfd082" />
+
 * **Paso 2:** Abrir un presupuesto de venta con valor total definido y seleccionar la condición de pago recién creada.
+
+<img alt="image" src="https://github.com/user-attachments/assets/dd1e9324-e7b1-4bd7-95ea-7468557c319d" />
+
 * **Paso 3:** Guardar el presupuesto y reabrir para verificar la sección de parcelas.
+
+<img alt="image" src="https://github.com/user-attachments/assets/8577eaa9-c1bf-4dad-a5a6-e9b4c619fed5" />
+
 * **Paso 4:** Verificar que aparecen exactamente 3 cuotas, con las fechas y montos correspondientes.
+
+<img alt="image" src="https://github.com/user-attachments/assets/ebb5b019-779d-4aac-b98e-f5214b8a921e" />
+
 * **Paso 5:** Sumar los montos de las 3 cuotas y verificar que coinciden con el total del presupuesto.
 
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/bda231cb-77e9-492e-9501-528021179e4f" />
 
 ---
 
@@ -387,18 +409,25 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-VEN-05** | Marcar `ind_final = True` ("Consumidor Final") en un presupuesto de venta, guardar, reabrir y verificar que el indicador sigue marcado. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-VEN-05** | Marcar `ind_final = True` ("Consumidor Final") en un presupuesto de venta, guardar, reabrir y verificar que el indicador sigue marcado. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** El campo "Consumidor Final" aparece marcado al reabrir el presupuesto.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** El campo "Consumidor Final" aparece marcado al reabrir el presupuesto.
 
 ##### Evidencia
 
 * **Paso 1:** Abrir o crear un presupuesto de venta.
+
+<img alt="image" src="https://github.com/user-attachments/assets/62ff8293-07a4-430c-8681-10858419df97" />
+
 * **Paso 2:** Marcar el checkbox "Consumidor final?" y hacer clic en SALVAR.
+
+<img alt="image" src="https://github.com/user-attachments/assets/c0957750-b064-479a-870a-73d738f48905" />
+<img alt="image" src="https://github.com/user-attachments/assets/2a1e0715-b642-4609-b3de-85a0522d5fbf" />
+
 * **Paso 3:** Reabrir el presupuesto y verificar que el checkbox sigue marcado.
 
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/123c07bd-ae7f-46fe-8299-12b23ab9e5a0" />
 
 ---
 
@@ -410,19 +439,29 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-VEN-06** | Copiar un pedido de venta cancelado o realizado y verificar que el nuevo pedido hereda todos los ítems y datos base en estado "Aberto". | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-VEN-06** | Copiar un pedido de venta cancelado o realizado y verificar que el nuevo pedido hereda todos los ítems y datos base en estado "Aberto". | Manual | Fallido | No se heredan los campos: ítems (producto, cantidad, precio unitario, descuento) y parcelas de pago |
 
 * **Resultado esperado:** Nuevo pedido en "Aberto" con ítems y datos idénticos al original.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** Nuevo pedido en "Aberto", no cuenta con ítems (producto, cantidad, precio unitario, descuento) y parcelas de pago, idénticos al original.
 
 ##### Evidencia
 
 * **Paso 1:** Abrir un pedido de venta en estado "Cancelado" o "Realizado".
+
+<img alt="image" src="https://github.com/user-attachments/assets/336f5225-4618-42fd-a2d9-dead6a264ee1" />
+
 * **Paso 2:** Ejecutar la acción "Copiar Pedido".
+
+<img alt="image" src="https://github.com/user-attachments/assets/e057b3ad-9cc7-40a7-a8bf-82f932c0a774" />
+
 * **Paso 3:** Abrir el nuevo pedido y verificar estado "Aberto".
+
+<img alt="image" src="https://github.com/user-attachments/assets/76bff757-bce1-4e58-b605-2ba12f4efc79" />
+
 * **Paso 4:** Verificar que los ítems (producto, cantidad, precio, impuestos) son idénticos al original.
 
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/7574c67a-b0f0-4699-981a-a93594fb51bb" />
+<img alt="image" src="https://github.com/user-attachments/assets/b58708b6-59af-484c-9aca-fbffe0089438" />
 
 ---
 
@@ -436,20 +475,34 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-EST-01** | Registrar una entrada de estoque del tipo "Entrada por pedido de compra" vinculada a un pedido existente y verificar que el detalle de la entrada muestra correctamente el número del pedido de compra y el nombre del fornecedor. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-EST-01** | Registrar una entrada de estoque del tipo "Entrada por pedido de compra" vinculada a un pedido existente y verificar que el detalle de la entrada muestra correctamente el número del pedido de compra y el nombre del fornecedor. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** El detalle de la `EntradaEstoque` muestra el número del pedido de compra y el nombre del fornecedor enlazados y legibles.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** El detalle de la `EntradaEstoque` muestra el número del pedido de compra y el nombre del fornecedor enlazados y legibles.
 
 ##### Evidencia
 
 * **Paso 1:** Navegar a Estoque → Movimentos → Adicionar Entrada.
+
+<img alt="image" src="https://github.com/user-attachments/assets/e8398e8c-199d-449f-8219-edeef46ec3b1" />
+
 * **Paso 2:** Seleccionar tipo de movimiento "Entrada por pedido de compra" y seleccionar el pedido de compra de referencia.
+
+<img alt="image" src="https://github.com/user-attachments/assets/6c4be9c3-61e6-4b2a-a3f1-0e105a4124e5" />
+
 * **Paso 3:** Completar fornecedor, local de destino e ítems, y hacer clic en SALVAR.
+
+<img alt="image" src="https://github.com/user-attachments/assets/442cebe7-69ab-4d2e-9c18-7e85c2f54d8d" />
+<img alt="image" src="https://github.com/user-attachments/assets/fe3ee8d5-2943-4ea9-9b0e-d202f9f1455f" />
+<img alt="image" src="https://github.com/user-attachments/assets/a580f846-1389-453a-ade4-04ed658c1925" />
+
 * **Paso 4:** Abrir el detalle de la entrada recién creada.
+
+<img alt="image" src="https://github.com/user-attachments/assets/96cd5306-84dc-4eff-b45d-ee0823eeb6a5" />
+
 * **Paso 5:** Verificar que el campo "Pedido de Compra" muestra el número del pedido seleccionado y que el fornecedor es visible y correcto.
 
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/43b187d5-e904-4ea9-b0cb-1cae351ee084" />
 
 ---
 
@@ -457,20 +510,33 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-EST-02** | Registrar una salida de estoque vinculada a un pedido de venta existente y verificar que el detalle de la salida muestra el número del pedido de venta correctamente. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-EST-02** | Registrar una salida de estoque vinculada a un pedido de venta existente y verificar que el detalle de la salida muestra el número del pedido de venta correctamente. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** El detalle de la `SaidaEstoque` muestra el número del pedido de venta enlazado y legible.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** El detalle de la `SaidaEstoque` muestra el número del pedido de venta enlazado y legible.
 
 ##### Evidencia
 
 * **Paso 1:** Navegar a Estoque → Movimentos → Adicionar Saída.
+
+<img alt="image" src="https://github.com/user-attachments/assets/a400af3b-a385-428e-9588-07f23e9d5de8" />
+
 * **Paso 2:** Seleccionar tipo de movimiento "Saída por pedido de venda" y seleccionar el pedido de venta de referencia.
+
+<img alt="image" src="https://github.com/user-attachments/assets/fa570f7d-0814-493b-bedf-0c5e06bc3a2b" />
+
 * **Paso 3:** Completar local de origen e ítems, y hacer clic en SALVAR.
+
+<img alt="image" src="https://github.com/user-attachments/assets/31f7ca50-8e62-40e0-81e4-acb7492c79da" />
+<img alt="image" src="https://github.com/user-attachments/assets/673299cd-3205-4546-948e-370422f20a03" />
+
 * **Paso 4:** Abrir el detalle de la salida recién creada.
+
+<img alt="image" src="https://github.com/user-attachments/assets/ebd1758e-29e1-4799-815c-3102c4401e5c" />
+
 * **Paso 5:** Verificar que el campo "Pedido de Venda" muestra el número del pedido seleccionado.
 
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/01e62ec1-0d15-401c-bc66-f80bf9d95a03" />
 
 ---
 
@@ -478,20 +544,29 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-EST-03** | Intentar registrar una transferencia de estoque seleccionando el **mismo local** como origen y destino. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-EST-03** | Intentar registrar una transferencia de estoque seleccionando el **mismo local** como origen y destino. | Manual | Fallido | El sistema no impide la operación, ni muestra un mensaje de error |
 
 * **Resultado esperado:** El sistema impide la operación o muestra un mensaje de error claro antes de guardar. Si no existe validación, documentar como defecto de prioridad media.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
-* **⚠ Nota:** Este caso corresponde al **Riesgo #4** del plan. Si el sistema permite guardar la transferencia sin error, reportar como **DEF-001**.
+* **Resultado obtenido:** El sistema no impide la operación, ni muestra un mensaje de error claro antes de guardar.
+* **Nota: DEF-001 (Prioridad Media – Riesgo #4)** Este caso corresponde al **Riesgo #4** del plan. El sistema permite guardar la transferencia sin error, reportar como **DEF-001**.
 
 ##### Evidencia
 
 * **Paso 1:** Navegar a Estoque → Movimentos → Adicionar Transferência.
+
+<img alt="image" src="https://github.com/user-attachments/assets/a9944821-14fd-4880-a5d6-dcc2ffa69c34" />
+
 * **Paso 2:** Seleccionar el **mismo local** tanto en "Local de Origen" como en "Local de Destino".
+
+<img alt="image" src="https://github.com/user-attachments/assets/82c6f976-a711-4080-97ef-c09b6f157871" />
+
 * **Paso 3:** Completar un ítem con cantidad válida y hacer clic en SALVAR.
+
+<img alt="image" src="https://github.com/user-attachments/assets/33afecff-34c9-4bef-80de-74fde332327b" />
+
 * **Paso 4:** Registrar si el sistema emite un error, muestra advertencia o guarda el movimiento.
 
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/606a7a47-384c-47b3-a824-fd6a98be2da5" />
 
 ---
 
@@ -508,8 +583,18 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 ##### Evidencia
 
 * **Paso 1:** Identificar o crear una entrada de estoque que contenga al menos un producto con `controlar_estoque = False` (producto sin control de inventario).
+
+<img alt="image" src="https://github.com/user-attachments/assets/765dcd65-f0dc-4d60-841f-0091c1a35b3e" />
+
 * **Paso 2:** Abrir el detalle de esa entrada en Estoque → Movimentos → Entradas.
+
+<img alt="image" src="https://github.com/user-attachments/assets/a8a6e0cc-e977-44d3-b96e-5c11350b946a" />
+
 * **Paso 3:** Ejecutar la eliminación del movimiento.
+
+<img width="925" height="417" alt="image" src="https://github.com/user-attachments/assets/3b013479-ed09-45a6-ac2c-9b1f6edf2085" />
+
+
 * **Paso 4:** Verificar que no aparece ningún error HTTP en la pantalla del navegador.
 * **Paso 5:** Verificar en el log del servidor (o en la consola de Docker) que no se generó una excepción no controlada.
 
