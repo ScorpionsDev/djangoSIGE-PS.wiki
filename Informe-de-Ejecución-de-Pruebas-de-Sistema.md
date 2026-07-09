@@ -1,0 +1,1116 @@
+# Informe de Ejecución de Pruebas de Sistema — djangoSIGE
+
+---
+
+## 1. Portada
+
+<p align="center">
+  <b>UNIVERSIDAD NACIONAL DE SAN AGUSTÍN</b><br>
+  <b>FACULTAD DE INGENIERÍA DE PRODUCCIÓN Y SERVICIOS</b><br>
+  <b>ESCUELA PROFESIONAL DE INGENIERÍA DE SISTEMAS</b>
+</p>
+
+<p align="center">
+  <img src="https://www.unsa.edu.pe/wp-content/uploads/sites/3/2018/05/Logo-UNSA.png" alt="Logo UNSA" width="180" />
+</p>
+
+**Curso:** Pruebas de Software  
+**Docente:** Ing. Robert Edison Arisaca Mamani  
+**Semestre:** VII  
+**Proyecto:** Sistema ERP djangoSIGE — Informe de Ejecución de Pruebas de Sistema para los Módulos de Compras, Ventas e Inventario (Estoque)  
+**Fecha de Elaboración:** 08 de julio de 2026  
+**Arequipa — Perú**
+
+---
+
+## 2. Control de Versiones
+
+| Versión | Autor(es) | Descripción del Cambio | Fecha |
+| :--- | :--- | :--- | :--- |
+| 1.0 | Equipo QA | Creación del informe de ejecución de pruebas de sistema sobre los módulos de Compras, Ventas e Inventario, basado en el Plan de Pruebas de Sistema v3.0. | 08/07/2026 |
+
+---
+
+## 3. Introducción
+
+### 3.1. Propósito
+
+El presente informe documenta formalmente la ejecución de las **Pruebas de Sistema** para el ERP djangoSIGE. Su propósito es registrar los resultados reales obtenidos al ejecutar los 39 casos de prueba definidos en el Plan de Pruebas de Sistema v3.0, verificar el comportamiento observable del sistema completo desde la perspectiva del usuario final en un entorno réplica de producción, e identificar defectos que solo se manifiestan a este nivel de integración total.
+
+Las pruebas de sistema se ejecutan **después** de las pruebas de integración (13 casos, todos exitosos) y **antes** de las pruebas de aceptación (72 casos UAT). Los casos de este informe cubren únicamente los escenarios que ningún otro nivel de prueba puede abordar: comportamientos observables en la interfaz de usuario que requieren el sistema completo desplegado y funcionando.
+
+### 3.2. Alcance
+
+Este informe detalla los resultados de **39 casos de prueba** organizados en cinco categorías:
+
+| Categoría | Rango de IDs | Total |
+| :--- | :--- | :---: |
+| Compras — Ciclos de vida de presupuestos y pedidos | PS-COM-01 a PS-COM-05 | 5 |
+| Ventas — Ciclos de vida de presupuestos, condición de pago e `ind_final` | PS-VEN-01 a PS-VEN-06 | 6 |
+| Estoque — Asociaciones cruzadas, validaciones de riesgo y edge cases | PS-EST-01 a PS-EST-04 | 4 |
+| Flujos de negocio completos entre módulos | PS-INT-01, PS-INT-03, PS-INT-04, PS-INT-05 | 4 |
+| No funcionales: Rendimiento, Volumen, Seguridad, Usabilidad, Confiabilidad, Compatibilidad | PS-REN, PS-VOL, PS-SEG, PS-USA, PS-CON, PS-CFG | 20 |
+| **Total** | | **39** |
+
+> **Nota sobre los conteos:** El plan v3.0 eliminó 17 casos de la versión anterior (v2.0) por solapamiento con el Plan de Pruebas de Aceptación (UAT), donde ya fueron ejecutados y validados. La tabla de resumen al final de este informe refleja los 39 casos reales de este nivel.
+
+### 3.3. Referencias
+
+- Plan de Pruebas de Sistema — Módulos Compras, Ventas y Estoque, v3.0 (08/07/2026).
+- Informe de Pruebas Unitarias y Funcionales — djangoSIGE (cobertura 98.73%).
+- Informe de Pruebas de Integración — djangoSIGE (13/13 casos exitosos).
+- Informe de Pruebas de Aceptación — djangoSIGE (68/72 casos exitosos).
+- Estándar ISO/IEC/IEEE 29119 para documentación de pruebas de software.
+- Repositorio fuente del proyecto: `https://github.com/thiagopena/djangoSIGE.git`
+
+---
+
+## 4. Entorno de Pruebas
+
+### 4.1. Configuración
+
+| Componente | Configuración utilizada |
+| :--- | :--- |
+| **Orquestador** | Docker Engine + Docker Compose v2.0+ |
+| **Backend** | Django 5.2, Python 3.12 |
+| **Base de datos** | PostgreSQL 18 (contenedor aislado, independiente de producción) |
+| **Generación de PDF** | WeasyPrint con paquete `shared-mime-info` instalado en la imagen del contenedor |
+| **Locale del servidor** | `[COMPLETAR: indicar configuración de locale aplicada]` |
+| **Navegadores** | Google Chrome 120+, Mozilla Firefox 122+, Microsoft Edge 120+ |
+| **Sistema operativo del cliente** | `[COMPLETAR]` |
+| **Resolución de pantalla** | Mínimo 1366×768 px |
+| **URL del entorno de pruebas** | `[COMPLETAR]` |
+| **Herramientas de medición (rendimiento)** | DevTools del navegador — pestaña Network |
+| **Datos de prueba** | Maestros precargados: fornecedores, clientes, productos (con y sin `controlar_estoque`), ≥ 2 locales de estoque, condiciones de pago variadas; fixtures de volumen: 50 productos, 200 movimientos |
+| **Usuarios de prueba** | (1) Administrador con todos los permisos; (2) Sin `faturar_pedidocompra`; (3) Sin `consultar_estoque`; (4) Solo lectura |
+
+### 4.2. Limitaciones
+
+- Las pruebas cubren únicamente los módulos de Compras, Ventas e Inventario. Los módulos Financiero, Fiscal y de Facturación Electrónica (NF-e/SEFAZ) están excluidos.
+- Las pruebas no funcionales de rendimiento emplean medición manual vía DevTools; no se usa un profiler o herramienta de carga automatizada.
+- No se realizaron pruebas de seguridad ofensiva (penetración); el Plan de Pruebas de Seguridad está pendiente de desarrollo.
+- Las correcciones de defectos identificados no forman parte del alcance del equipo de pruebas.
+
+---
+
+## 5. Estrategia de Pruebas Aplicada
+
+Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusivamente a través de la interfaz web del sistema desplegado en Docker. Las técnicas aplicadas fueron:
+
+- **Pruebas basadas en transición de estados:** se verificó que cancelar presupuestos y pedidos produce el estado correcto en la UI y que las acciones posteriores (conversión) quedan correctamente bloqueadas o deshabilitadas.
+- **Casos de uso / flujos de negocio completos:** se ejecutaron flujos end-to-end operados como un usuario real (presupuesto → cancelar/copiar/PDF; flujo compra → recepción → reversión; flujos combinados de movimientos de estoque).
+- **Caja negra:** el evaluador interactúa únicamente con la UI; no tiene acceso al código ni a la base de datos durante la ejecución.
+- **Análisis de valores límite:** para los casos de volumen (30 ítems exactos, 50 movimientos, 200 registros) y los umbrales de rendimiento (tiempos en segundos).
+- **Partición de equivalencia:** para los casos de seguridad (usuario con permiso vs. sin permiso; autenticado vs. no autenticado).
+- **Observación de comportamiento de sistema:** para los casos de usabilidad y confiabilidad, el evaluador registra la claridad de mensajes de error, la recuperación ante sesiones expiradas y la consistencia inmediata del estado del inventario.
+
+---
+
+## 6. Resultados de Ejecución
+
+### 6.1. Módulo Compras
+
+#### RF-COM-01 — Gestión de Presupuesto de Compra
+
+---
+
+##### PS-COM-01
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-COM-01** | Cancelar un presupuesto de compra en "Aberto" y verificar que la opción "Gerar Pedido de Compra" desaparece o está deshabilitada en la UI del detalle. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** Estado del presupuesto pasa a "Cancelado". La acción de conversión no está disponible en la interfaz.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Navegar a Compras → Presupuestos de Compra y abrir un presupuesto en estado "Aberto".
+* **Paso 2:** Ejecutar la acción "Cancelar Presupuesto" y confirmar.
+* **Paso 3:** Verificar el estado mostrado en el detalle del presupuesto.
+* **Paso 4:** Verificar que la opción "Gerar Pedido" no está disponible o está deshabilitada en la UI.
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+##### PS-COM-02
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-COM-02** | Copiar un presupuesto cancelado o realizado y verificar que el nuevo documento hereda **todos** los campos: ítems con cantidades/precios, fornecedor, modalidad de frete, descuento y tipo de descuento, condición de pago, observaciones y parcelas de pago. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** Nuevo presupuesto en "Aberto". Todos los campos heredados son idénticos al original. Las parcelas de pago del original aparecen en el nuevo documento.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Abrir un presupuesto en estado "Cancelado" o "Realizado".
+* **Paso 2:** Ejecutar la acción "Copiar Presupuesto".
+* **Paso 3:** Abrir el nuevo presupuesto generado.
+* **Paso 4:** Verificar campo por campo: fornecedor, ítems (producto, cantidad, precio unitario, descuento), modalidad de frete, descuento general, condición de pago, observaciones y parcelas de pago.
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+##### PS-COM-03
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-COM-03** | Generar el PDF de un **presupuesto** de compra y verificar que contiene: nombre del fornecedor, fecha de emisión, fecha de vencimiento, ítems con descripción/cantidad/precio unitario/subtotal, y el total general. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** PDF descargado con todos los datos del presupuesto. Los totales coinciden con los mostrados en pantalla.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Abrir un presupuesto de compra con al menos 2 ítems cargados.
+* **Paso 2:** Ejecutar la acción "Gerar PDF".
+* **Paso 3:** Abrir el PDF descargado y verificar: nombre del fornecedor, fechas de emisión y vencimiento.
+* **Paso 4:** Verificar que cada ítem muestra descripción, cantidad, precio unitario y subtotal correcto.
+* **Paso 5:** Comparar el total del PDF con el total mostrado en pantalla.
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+##### PS-COM-04
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-COM-04** | Agregar parcelas de pago a un presupuesto de compra mediante el formset, guardar, reabrir y verificar que persisten; luego eliminar una parcela, guardar y verificar que desaparece. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** Las parcelas se guardan y persisten al reabrir el presupuesto. La parcela eliminada no aparece en la siguiente apertura.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Abrir un presupuesto de compra existente e ir a la sección de Parcelas de Pago.
+* **Paso 2:** Agregar 2 parcelas con vencimiento y valor, y hacer clic en SALVAR.
+* **Paso 3:** Reabrir el presupuesto y verificar que las 2 parcelas siguen visibles.
+* **Paso 4:** Marcar una parcela para eliminar (checkbox de eliminación del formset) y hacer clic en SALVAR.
+* **Paso 5:** Reabrir el presupuesto y verificar que solo queda la parcela no eliminada.
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+#### RF-COM-03 — Gestión de Pedidos de Compra
+
+---
+
+##### PS-COM-05
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-COM-05** | Copiar un pedido de compra cancelado o realizado y verificar que el nuevo pedido hereda todos los ítems y datos base, con el campo `orcamento` vacío y estado "Aberto". | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** Nuevo pedido en "Aberto", con ítems y datos idénticos al original. El campo `orcamento` aparece sin valor.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Abrir un pedido de compra en estado "Cancelado" o "Realizado".
+* **Paso 2:** Ejecutar la acción "Copiar Pedido".
+* **Paso 3:** Abrir el nuevo pedido generado y verificar estado "Aberto".
+* **Paso 4:** Verificar que los ítems (producto, cantidad, precio) son idénticos al original.
+* **Paso 5:** Verificar que el campo "Orçamento" aparece vacío.
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+### 6.2. Módulo Ventas
+
+#### RF-VEN-01 — Gestión de Presupuesto de Venta
+
+---
+
+##### PS-VEN-01
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-VEN-01** | Cancelar un presupuesto de venta en "Aberto" y verificar que la opción "Gerar Pedido de Venda" desaparece o está deshabilitada en la UI. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** Estado pasa a "Cancelado". La acción de conversión no está disponible en la interfaz.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Navegar a Ventas → Presupuestos de Venta y abrir un presupuesto en "Aberto".
+* **Paso 2:** Ejecutar la acción "Cancelar Presupuesto" y confirmar.
+* **Paso 3:** Verificar el estado mostrado en el detalle.
+* **Paso 4:** Verificar que la opción "Gerar Pedido" no está disponible en la UI.
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+##### PS-VEN-02
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-VEN-02** | Copiar un presupuesto de venta cancelado o realizado y verificar herencia completa: ítems, cliente, transportadora, modalidad de frete, descuento, condición de pago y parcelas de cobro. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** Nuevo presupuesto en "Aberto" con todos los campos del original heredados y correctos.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Abrir un presupuesto de venta en estado "Cancelado" o "Realizado".
+* **Paso 2:** Ejecutar la acción "Copiar Presupuesto".
+* **Paso 3:** Abrir el nuevo presupuesto y verificar campo por campo: cliente, transportadora, modalidad de frete, ítems, descuento general, condición de pago y parcelas de cobro.
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+##### PS-VEN-03
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-VEN-03** | Generar el PDF de un **presupuesto** de venta y verificar que contiene: cliente, fecha de emisión, fecha de vencimiento, ítems con precios e impuestos, y total general. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** PDF descargado con todos los datos del presupuesto de venta. Totales coinciden con la pantalla.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Abrir un presupuesto de venta con al menos 2 ítems cargados.
+* **Paso 2:** Ejecutar la acción "Gerar PDF".
+* **Paso 3:** Abrir el PDF y verificar: nombre del cliente, fechas, ítems con impuestos (ICMS/IPI si aplican).
+* **Paso 4:** Comparar el total del PDF con el total mostrado en pantalla.
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+##### PS-VEN-04
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-VEN-04** | Crear una condición de pago con `n_parcelas = 3`, `parcela_inicial = 30` días y `dias_recorrencia = 30`; asociarla a un presupuesto de venta y verificar que el sistema genera automáticamente las 3 cuotas con fechas y montos correctos en el formset de pagamento. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El formset muestra exactamente 3 cuotas. Las fechas son: `fecha_emision + 30`, `+ 60`, `+ 90` días. La suma de las 3 cuotas equivale al valor total del presupuesto.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Crear una condición de pago (Ventas → Condiciones de Pago → Adicionar) con: Forma "Outros", Nº Parcelas = 3, 1ª parcela en 30 días, Recorrencia = 30 días.
+* **Paso 2:** Abrir un presupuesto de venta con valor total definido y seleccionar la condición de pago recién creada.
+* **Paso 3:** Guardar el presupuesto y reabrir para verificar la sección de parcelas.
+* **Paso 4:** Verificar que aparecen exactamente 3 cuotas, con las fechas y montos correspondientes.
+* **Paso 5:** Sumar los montos de las 3 cuotas y verificar que coinciden con el total del presupuesto.
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+##### PS-VEN-05
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-VEN-05** | Marcar `ind_final = True` ("Consumidor Final") en un presupuesto de venta, guardar, reabrir y verificar que el indicador sigue marcado. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El campo "Consumidor Final" aparece marcado al reabrir el presupuesto.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Abrir o crear un presupuesto de venta.
+* **Paso 2:** Marcar el checkbox "Consumidor final?" y hacer clic en SALVAR.
+* **Paso 3:** Reabrir el presupuesto y verificar que el checkbox sigue marcado.
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+#### RF-VEN-03 — Gestión de Pedidos de Venta
+
+---
+
+##### PS-VEN-06
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-VEN-06** | Copiar un pedido de venta cancelado o realizado y verificar que el nuevo pedido hereda todos los ítems y datos base en estado "Aberto". | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** Nuevo pedido en "Aberto" con ítems y datos idénticos al original.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Abrir un pedido de venta en estado "Cancelado" o "Realizado".
+* **Paso 2:** Ejecutar la acción "Copiar Pedido".
+* **Paso 3:** Abrir el nuevo pedido y verificar estado "Aberto".
+* **Paso 4:** Verificar que los ítems (producto, cantidad, precio, impuestos) son idénticos al original.
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+### 6.3. Módulo Estoque
+
+#### RF-EST-01 — Gestión de Movimientos de Estoque
+
+---
+
+##### PS-EST-01
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-EST-01** | Registrar una entrada de estoque del tipo "Entrada por pedido de compra" vinculada a un pedido existente y verificar que el detalle de la entrada muestra correctamente el número del pedido de compra y el nombre del fornecedor. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El detalle de la `EntradaEstoque` muestra el número del pedido de compra y el nombre del fornecedor enlazados y legibles.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Navegar a Estoque → Movimentos → Adicionar Entrada.
+* **Paso 2:** Seleccionar tipo de movimiento "Entrada por pedido de compra" y seleccionar el pedido de compra de referencia.
+* **Paso 3:** Completar fornecedor, local de destino e ítems, y hacer clic en SALVAR.
+* **Paso 4:** Abrir el detalle de la entrada recién creada.
+* **Paso 5:** Verificar que el campo "Pedido de Compra" muestra el número del pedido seleccionado y que el fornecedor es visible y correcto.
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+##### PS-EST-02
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-EST-02** | Registrar una salida de estoque vinculada a un pedido de venta existente y verificar que el detalle de la salida muestra el número del pedido de venta correctamente. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El detalle de la `SaidaEstoque` muestra el número del pedido de venta enlazado y legible.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Navegar a Estoque → Movimentos → Adicionar Saída.
+* **Paso 2:** Seleccionar tipo de movimiento "Saída por pedido de venda" y seleccionar el pedido de venta de referencia.
+* **Paso 3:** Completar local de origen e ítems, y hacer clic en SALVAR.
+* **Paso 4:** Abrir el detalle de la salida recién creada.
+* **Paso 5:** Verificar que el campo "Pedido de Venda" muestra el número del pedido seleccionado.
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+##### PS-EST-03
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-EST-03** | Intentar registrar una transferencia de estoque seleccionando el **mismo local** como origen y destino. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El sistema impide la operación o muestra un mensaje de error claro antes de guardar. Si no existe validación, documentar como defecto de prioridad media.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **⚠ Nota:** Este caso corresponde al **Riesgo #4** del plan. Si el sistema permite guardar la transferencia sin error, reportar como **DEF-001**.
+
+##### Evidencia
+
+* **Paso 1:** Navegar a Estoque → Movimentos → Adicionar Transferência.
+* **Paso 2:** Seleccionar el **mismo local** tanto en "Local de Origen" como en "Local de Destino".
+* **Paso 3:** Completar un ítem con cantidad válida y hacer clic en SALVAR.
+* **Paso 4:** Registrar si el sistema emite un error, muestra advertencia o guarda el movimiento.
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+##### PS-EST-04
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-EST-04** | Eliminar un movimiento de estoque (entrada o salida) que incluye al menos un ítem de un producto con `controlar_estoque = False` y verificar que el sistema no genera un error HTTP 500 visible para el usuario. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El movimiento se elimina sin error visible. El log del servidor no muestra excepción no controlada. Los productos con control de estoque revierten correctamente.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **⚠ Nota:** Este caso corresponde al **Riesgo #2** del plan (edge case de `estoque_atual = None`). Si el sistema muestra error HTTP 500, reportar como **DEF-002**.
+
+##### Evidencia
+
+* **Paso 1:** Identificar o crear una entrada de estoque que contenga al menos un producto con `controlar_estoque = False` (producto sin control de inventario).
+* **Paso 2:** Abrir el detalle de esa entrada en Estoque → Movimentos → Entradas.
+* **Paso 3:** Ejecutar la eliminación del movimiento.
+* **Paso 4:** Verificar que no aparece ningún error HTTP en la pantalla del navegador.
+* **Paso 5:** Verificar en el log del servidor (o en la consola de Docker) que no se generó una excepción no controlada.
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+### 6.4. Pruebas de Flujos de Negocio Completos entre Módulos
+
+---
+
+##### PS-INT-01
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-INT-01** | Flujo completo desde la UI: crear presupuesto de compra → convertir a pedido → recibir pedido (`movimentar_estoque = True`) → verificar saldo en `consultaestoque` → eliminar la entrada de estoque generada → verificar que el saldo regresó al valor previo a la recepción. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** Cada paso muestra el estado correcto en pantalla. El saldo en `consultaestoque` tras la eliminación es idéntico al saldo previo a la recepción.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **⚠ Nota:** Este caso está relacionado con el **Riesgo #7** (COM03-CPA-008 **falló** en UAT — "Eliminación de Pedido Recibido y Reversión"). Ejecutar con especial atención.
+
+##### Evidencia
+
+* **Paso 1:** Registrar el saldo actual de un producto en Estoque → Consulta de Estoque. Anotar el valor.
+* **Paso 2:** Crear un presupuesto de compra con ese producto (ej. cantidad = 15 unidades).
+* **Paso 3:** Convertir el presupuesto en pedido de compra (acción "Gerar Pedido").
+* **Paso 4:** Recibir el pedido con `movimentar_estoque = True` (acción "Receber Pedido").
+* **Paso 5:** Volver a Consulta de Estoque y verificar que el saldo aumentó en 15 unidades.
+* **Paso 6:** Navegar a Estoque → Movimentos → Entradas y localizar la entrada generada automáticamente.
+* **Paso 7:** Eliminar esa entrada de estoque.
+* **Paso 8:** Volver a Consulta de Estoque y verificar que el saldo regresó al valor anotado en el Paso 1.
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+##### PS-INT-03
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-INT-03** | Desde la UI: registrar una entrada manual (+30 unidades) + una salida manual (−10 unidades) + una transferencia entre locales (−5 unidades del Local A, +5 del Local B) sobre el mismo producto; verificar en `consultaestoque` que los saldos cumplen: `Local A = inicial + 30 − 10 − 5`, `Local B = inicial + 5`. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** Los saldos en `consultaestoque` filtrados por local y producto cumplen exactamente la ecuación definida.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Registrar el saldo inicial del producto en el Local A y en el Local B (desde Consulta de Estoque). Anotar ambos valores.
+* **Paso 2:** Registrar una Entrada de Estoque (tipo Ajuste, +30 unidades) en el Local A para ese producto. Guardar.
+* **Paso 3:** Registrar una Salida de Estoque (tipo Ajuste, −10 unidades) desde el Local A. Guardar.
+* **Paso 4:** Registrar una Transferencia de Estoque: 5 unidades desde el Local A hacia el Local B. Guardar.
+* **Paso 5:** Ir a Consulta de Estoque, filtrar por producto y Local A. Verificar: `saldo = inicial_A + 30 − 10 − 5`.
+* **Paso 6:** Filtrar por producto y Local B. Verificar: `saldo = inicial_B + 5`.
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+##### PS-INT-04
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-INT-04** | Intentar cancelar, desde la UI, un pedido de compra que ya está en estado "Recebido". | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El sistema bloquea la cancelación mostrando un mensaje claro, **o** si la permite, el saldo en `consultaestoque` se revierte correctamente. Si ninguna de las dos ocurre de forma controlada, documentar como defecto.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **⚠ Nota:** Este caso está relacionado con el **Riesgo #7** del plan. Prestar especial atención al comportamiento del inventario.
+
+##### Evidencia
+
+* **Paso 1:** Localizar un pedido de compra en estado "Recebido" y anotar el saldo actual del producto en `consultaestoque`.
+* **Paso 2:** Abrir el detalle del pedido e intentar ejecutar la acción de cancelación.
+* **Paso 3 (Si el sistema bloquea):** Capturar el mensaje de error o advertencia mostrado al usuario.
+* **Paso 4 (Si el sistema permite):** Verificar en `consultaestoque` que el saldo se redujo correctamente (reversión de la entrada que generó la recepción).
+* **Paso 5 (Si no ocurre ninguna de las dos):** Capturar el estado del pedido y el saldo del inventario como evidencia del defecto.
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+##### PS-INT-05
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-INT-05** | Asociar una `CondicaoPagamento` creada en el módulo Ventas a una Compra; luego editar la descripción de esa condición desde Ventas y verificar que la Compra no muestra datos inconsistentes; finalmente intentar eliminar la condición y verificar que la Compra queda con el campo en `NULL` y no con un error. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** La compra muestra la condición actualizada tras la edición. Tras la eliminación, el campo aparece vacío sin mensajes de error. La compra sigue siendo accesible y editable.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **⚠ Nota:** Este caso corresponde al **Riesgo #6** del plan (acoplamiento cruzado `Compra.cond_pagamento → vendas.CondicaoPagamento` con `SET_NULL`).
+
+##### Evidencia
+
+* **Paso 1:** Crear una condición de pago en Ventas → Condiciones de Pago → Adicionar (ej. "Condición Test Sistema").
+* **Paso 2:** Editar una Compra y asignarle esa condición de pago. Guardar.
+* **Paso 3:** Volver a Ventas → Condiciones de Pago y editar la descripción de "Condición Test Sistema".
+* **Paso 4:** Abrir la Compra que tiene esa condición y verificar que no muestra errores ni datos inconsistentes.
+* **Paso 5:** Volver a Ventas → Condiciones de Pago y eliminar "Condición Test Sistema".
+* **Paso 6:** Abrir la Compra nuevamente y verificar que el campo de condición de pago aparece vacío (no un error).
+
+<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+
+---
+
+### 6.5. Pruebas No Funcionales
+
+#### RNF-REN — Rendimiento
+
+---
+
+##### PS-REN-01
+
+| ID | Descripción | Tipo | Estado | Tiempo medido | Umbral |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **PS-REN-01** | Generar el PDF de un pedido de compra con 10 ítems; medir desde el clic en "Gerar PDF" hasta que el archivo está disponible para descarga. | Manual | PENDIENTE | `[COMPLETAR]` ms | ≤ 5 000 ms |
+
+* **Resultado esperado:** El PDF se genera y descarga dentro de los 5 segundos. Si supera 5s, documentar el tiempo real.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Herramienta:** DevTools del navegador → pestaña Network → columna "Time" de la respuesta al endpoint de generación de PDF.
+
+##### Evidencia
+
+* **Paso 1:** Abrir DevTools (F12) → pestaña Network, activar captura.
+* **Paso 2:** Abrir un pedido de compra con exactamente 10 ítems cargados.
+* **Paso 3:** Hacer clic en "Gerar PDF".
+* **Paso 4:** Registrar el tiempo de respuesta de la solicitud en DevTools.
+* **Paso 5:** Verificar que el PDF está disponible y contiene los 10 ítems.
+
+<!-- INSERTAR CAPTURA DE DEVTOOLS Y DEL PDF AQUÍ -->
+
+---
+
+##### PS-REN-02
+
+| ID | Descripción | Tipo | Estado | Tiempo medido | Umbral |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **PS-REN-02** | Cargar la pantalla `consultaestoque` con 50 productos en base de datos; medir el tiempo de renderizado completo. | Manual | PENDIENTE | `[COMPLETAR]` ms | ≤ 3 000 ms |
+
+* **Resultado esperado:** La pantalla carga completamente dentro de los 3 segundos.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Verificar con fixtures que hay al menos 50 productos con `controlar_estoque = True` en la base de datos.
+* **Paso 2:** Abrir DevTools → Network y limpiar registros.
+* **Paso 3:** Navegar a Estoque → Consulta de Estoque y hacer clic en BUSCAR (sin filtros).
+* **Paso 4:** Registrar el tiempo de la respuesta del servidor.
+
+<!-- INSERTAR CAPTURA DE DEVTOOLS AQUÍ -->
+
+---
+
+##### PS-REN-03
+
+| ID | Descripción | Tipo | Estado | Tiempo medido | Umbral |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **PS-REN-03** | Cargar el listado de pedidos de compra con 100 registros en base de datos; medir el tiempo de carga de la página. | Manual | PENDIENTE | `[COMPLETAR]` ms | ≤ 3 000 ms |
+
+* **Resultado esperado:** El listado se renderiza dentro de los 3 segundos.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Verificar con fixtures que hay al menos 100 pedidos de compra en la base de datos.
+* **Paso 2:** Abrir DevTools → Network y limpiar registros.
+* **Paso 3:** Navegar a Compras → Pedidos de Compra → Lista.
+* **Paso 4:** Registrar el tiempo de carga de la página.
+
+<!-- INSERTAR CAPTURA DE DEVTOOLS AQUÍ -->
+
+---
+
+##### PS-REN-04
+
+| ID | Descripción | Tipo | Estado | Tiempo medido | Umbral |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **PS-REN-04** | Guardar un pedido de venta con 20 ítems (con campos de impuestos completos); medir el tiempo de respuesta del servidor hasta la redirección. | Manual | PENDIENTE | `[COMPLETAR]` ms | ≤ 4 000 ms |
+
+* **Resultado esperado:** La redirección ocurre dentro de los 4 segundos.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Crear un pedido de venta y agregar exactamente 20 ítems con campos de impuestos completos.
+* **Paso 2:** Abrir DevTools → Network y limpiar registros.
+* **Paso 3:** Hacer clic en SALVAR.
+* **Paso 4:** Registrar el tiempo de la solicitud POST hasta la redirección.
+
+<!-- INSERTAR CAPTURA DE DEVTOOLS AQUÍ -->
+
+---
+
+#### RNF-VOL — Volumen
+
+---
+
+##### PS-VOL-01
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-VOL-01** | Crear un pedido de compra con exactamente **30 ítems** de productos distintos y guardarlo. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El sistema guarda el pedido sin errores. Todos los ítems aparecen en el detalle y en el PDF generado.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Abrir Compras → Adicionar Pedido de Compra.
+* **Paso 2:** Agregar exactamente 30 ítems con productos distintos, cantidades y precios.
+* **Paso 3:** Hacer clic en SALVAR y verificar que no hay errores.
+* **Paso 4:** Contar los ítems en el detalle del pedido guardado.
+* **Paso 5:** Generar el PDF y verificar que aparecen los 30 ítems.
+
+<!-- INSERTAR CAPTURAS AQUÍ -->
+
+---
+
+##### PS-VOL-02
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-VOL-02** | Crear un pedido de venta con exactamente **30 ítems** (con campos de impuestos completos en cada uno) y guardarlo. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El sistema guarda el pedido sin errores ni truncamiento de datos. El total calculado es la suma correcta de todos los ítems.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Abrir Ventas → Adicionar Pedido de Venda.
+* **Paso 2:** Agregar exactamente 30 ítems con productos distintos y campos de impuestos (ICMS/IPI si aplican).
+* **Paso 3:** Hacer clic en SALVAR y verificar que no hay errores.
+* **Paso 4:** Verificar que el total mostrado en el detalle es la suma correcta de todos los subtotales.
+
+<!-- INSERTAR CAPTURAS AQUÍ -->
+
+---
+
+##### PS-VOL-03
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-VOL-03** | Sobre un mismo producto, registrar **50 movimientos de entrada** (vía fixtures) y consultar su saldo en `consultaestoque`. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El saldo mostrado es la sumatoria exacta de todos los movimientos. La pantalla carga sin error ni timeout.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Cargar los 50 movimientos de entrada mediante fixture o script de seed.
+* **Paso 2:** Navegar a Estoque → Consulta de Estoque y filtrar por el producto usado.
+* **Paso 3:** Verificar que el saldo mostrado es la suma correcta de todas las entradas.
+* **Paso 4:** Capturar el tiempo de carga de la pantalla.
+
+<!-- INSERTAR CAPTURAS AQUÍ -->
+
+---
+
+##### PS-VOL-04
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-VOL-04** | Cargar el listado de movimientos de estoque con **200 registros** en base de datos. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El listado se renderiza correctamente. La paginación funciona si está implementada; de lo contrario, documentar el tiempo de carga.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Verificar con fixtures que hay al menos 200 movimientos de estoque registrados.
+* **Paso 2:** Navegar a Estoque → Movimentos (listado general).
+* **Paso 3:** Verificar que la página carga correctamente y todos los movimientos son accesibles.
+* **Paso 4:** Si hay paginación, verificar que funciona correctamente entre páginas.
+
+<!-- INSERTAR CAPTURAS AQUÍ -->
+
+---
+
+#### RNF-SEG — Seguridad
+
+---
+
+##### PS-SEG-01
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-SEG-01** | Acceder directamente a `/compras/receberpedidocompra/<id>/` con un usuario **sin** el permiso `faturar_pedidocompra`. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El sistema devuelve HTTP 403 o redirige al login. La recepción no se ejecuta.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Iniciar sesión con el usuario de prueba **sin** el permiso `faturar_pedidocompra`.
+* **Paso 2:** Intentar acceder directamente a la URL `/compras/receberpedidocompra/<id>/` (con un ID de pedido válido).
+* **Paso 3:** Registrar el código HTTP de respuesta y la pantalla mostrada.
+* **Paso 4:** Verificar en la base de datos (o en `consultaestoque`) que el pedido no fue marcado como "Recebido".
+
+<!-- INSERTAR CAPTURAS AQUÍ -->
+
+---
+
+##### PS-SEG-02
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-SEG-02** | Acceder directamente a `/estoque/consultaestoque/` con un usuario **sin** el permiso `consultar_estoque`. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El sistema devuelve HTTP 403 o redirige al login. No se muestran datos de inventario.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Iniciar sesión con el usuario de prueba **sin** el permiso `consultar_estoque`.
+* **Paso 2:** Intentar acceder directamente a `/estoque/consultaestoque/`.
+* **Paso 3:** Registrar el código HTTP de respuesta y la pantalla mostrada.
+
+<!-- INSERTAR CAPTURAS AQUÍ -->
+
+---
+
+##### PS-SEG-03
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-SEG-03** | Sin iniciar sesión, acceder directamente a `/compras/orcamentocompra/listaorcamentocompra/`. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El sistema redirige al login. Ningún dato de la aplicación es visible sin autenticación.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Cerrar sesión o usar una ventana de incógnito sin cookies activas.
+* **Paso 2:** Ingresar directamente la URL `/compras/orcamentocompra/listaorcamentocompra/` en el navegador.
+* **Paso 3:** Registrar la respuesta: ¿redirige al login? ¿muestra datos?
+
+<!-- INSERTAR CAPTURA AQUÍ -->
+
+---
+
+##### PS-SEG-04
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-SEG-04** | Sin iniciar sesión, acceder directamente a `/estoque/movimentos/`. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El sistema redirige al login. Ningún movimiento de inventario es visible.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Cerrar sesión o usar una ventana de incógnito.
+* **Paso 2:** Ingresar directamente la URL `/estoque/movimentos/`.
+* **Paso 3:** Registrar la respuesta del sistema.
+
+<!-- INSERTAR CAPTURA AQUÍ -->
+
+---
+
+##### PS-SEG-05
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-SEG-05** | Con un usuario de solo lectura (sin permisos de escritura), intentar guardar un nuevo pedido de compra desde la UI. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El sistema rechaza el POST (403) o el formulario no procesa la operación. No se crea el pedido.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Iniciar sesión con el usuario de solo lectura.
+* **Paso 2:** Navegar a Compras → Adicionar Pedido de Compra y completar el formulario.
+* **Paso 3:** Hacer clic en SALVAR.
+* **Paso 4:** Registrar la respuesta del sistema y verificar que no se creó ningún pedido nuevo.
+
+<!-- INSERTAR CAPTURAS AQUÍ -->
+
+---
+
+#### RNF-USA — Usabilidad
+
+---
+
+##### PS-USA-01
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-USA-01** | Guardar un presupuesto de compra sin seleccionar fornecedor; verificar que el mensaje de error sea claro y esté ubicado próximo al campo que lo causa. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El mensaje identifica el campo "Fornecedor" como obligatorio, en lenguaje comprensible. No se muestra un traceback técnico.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Abrir Compras → Adicionar Presupuesto de Compra.
+* **Paso 2:** Completar todos los campos excepto el fornecedor.
+* **Paso 3:** Hacer clic en SALVAR.
+* **Paso 4:** Capturar el mensaje de error mostrado: ¿es claro? ¿está junto al campo? ¿hay traceback?
+
+<!-- INSERTAR CAPTURA AQUÍ -->
+
+---
+
+##### PS-USA-02
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-USA-02** | Cancelar un presupuesto de compra exitosamente; verificar que el sistema muestra feedback positivo visible (banner/toast/alerta) antes de redirigir. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El usuario recibe un mensaje o banner de confirmación de la operación. No hay redirección silenciosa.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Abrir un presupuesto en estado "Aberto".
+* **Paso 2:** Ejecutar la acción de cancelación.
+* **Paso 3:** Capturar la pantalla resultante: ¿aparece banner de confirmación? ¿de qué color y texto?
+
+<!-- INSERTAR CAPTURA AQUÍ -->
+
+---
+
+##### PS-USA-03
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-USA-03** | Navegar desde el listado de pedidos de compra al detalle de uno de ellos y volver al listado; verificar consistencia del estado de la UI. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El listado no pierde el estado de navegación. Los estados de los pedidos son consistentes entre vistas.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Navegar a Compras → Lista de Pedidos de Compra.
+* **Paso 2:** Hacer clic en el detalle de un pedido.
+* **Paso 3:** Volver al listado (botón atrás o enlace).
+* **Paso 4:** Verificar que el listado muestra los mismos pedidos con los mismos estados.
+
+<!-- INSERTAR CAPTURAS AQUÍ -->
+
+---
+
+##### PS-USA-04
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-USA-04** | Intentar eliminar un local de estoque en uso y verificar el mensaje de error mostrado al usuario. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El mensaje es claro y en lenguaje de negocio (no un error HTTP técnico o traceback de Django). El local no es eliminado.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Identificar un local de estoque que tenga movimientos o compras asociados.
+* **Paso 2:** Intentar eliminarlo desde Estoque → Locais de Estoque.
+* **Paso 3:** Capturar el mensaje mostrado al usuario.
+* **Paso 4:** Verificar que el local sigue existiendo en el listado.
+
+<!-- INSERTAR CAPTURAS AQUÍ -->
+
+---
+
+#### RNF-CON — Confiabilidad
+
+---
+
+##### PS-CON-01
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-CON-01** | Con la sesión activa, forzar su expiración e intentar guardar un formulario de pedido de compra que estaba abierto. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El sistema redirige al login sin guardar datos parciales ni generar registros corruptos.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Abrir el formulario de un nuevo pedido de compra y completarlo.
+* **Paso 2:** Forzar la expiración de sesión (cerrar sesión desde otra pestaña, o modificar el tiempo de sesión en la configuración de Django).
+* **Paso 3:** Hacer clic en SALVAR desde la pestaña con el formulario abierto.
+* **Paso 4:** Verificar la respuesta del sistema. Verificar que no se creó ningún pedido incompleto en la base de datos.
+
+<!-- INSERTAR CAPTURAS AQUÍ -->
+
+---
+
+##### PS-CON-02
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-CON-02** | Abrir el formulario de un presupuesto de compra en dos pestañas simultáneamente; editar y guardar en la primera; luego guardar en la segunda. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El sistema no genera registros duplicados. La segunda operación no sobrescribe silenciosamente la primera, o muestra un aviso de conflicto.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Abrir el mismo presupuesto de compra en dos pestañas del navegador.
+* **Paso 2:** En la primera pestaña, modificar el descuento y guardar.
+* **Paso 3:** En la segunda pestaña (que tiene el dato original), guardar sin modificar.
+* **Paso 4:** Verificar el estado final del presupuesto en el listado. ¿Hubo sobreescritura? ¿Advertencia?
+
+<!-- INSERTAR CAPTURAS AQUÍ -->
+
+---
+
+##### PS-CON-03
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-CON-03** | Verificar el saldo en `consultaestoque` inmediatamente después de que la recepción de un pedido genere una entrada de estoque. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** El saldo es consistente desde la primera carga de la pantalla, sin necesidad de recargar manualmente.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Registrar el saldo actual del producto en `consultaestoque`.
+* **Paso 2:** Recibir un pedido de compra (`movimentar_estoque = True`) con ese producto.
+* **Paso 3:** Navegar inmediatamente a Estoque → Consulta de Estoque (sin recargar manualmente antes).
+* **Paso 4:** Verificar que el nuevo saldo ya refleja el incremento de la recepción.
+
+<!-- INSERTAR CAPTURAS AQUÍ -->
+
+---
+
+#### RNF-CFG — Compatibilidad de Navegadores
+
+---
+
+##### PS-CFG-01
+
+| ID | Descripción | Navegador | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-CFG-01** | Crear y guardar un presupuesto de compra completo (con datepicker y máscaras decimales activas) en **Google Chrome 120+**. | Chrome 120+ | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** Todos los controles funcionan. El datepicker muestra el calendario. Las máscaras decimales aceptan el formato correcto. El formulario se guarda sin errores.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Abrir Chrome y navegar a Compras → Adicionar Presupuesto de Compra.
+* **Paso 2:** Completar el campo de fecha usando el datepicker. Capturar que el calendario aparece.
+* **Paso 3:** Completar campos decimales (descuento, flete) con valores decimales. Verificar la máscara.
+* **Paso 4:** Guardar y verificar el banner de confirmación.
+
+<!-- INSERTAR CAPTURAS AQUÍ -->
+
+---
+
+##### PS-CFG-02
+
+| ID | Descripción | Navegador | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-CFG-02** | Mismo flujo de PS-CFG-01 en **Mozilla Firefox 122+**. | Firefox 122+ | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** Mismo resultado que en Chrome. Los controles de fecha y la máscara decimal son funcionales.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+<!-- INSERTAR CAPTURAS AQUÍ (mismos pasos que PS-CFG-01) -->
+
+---
+
+##### PS-CFG-03
+
+| ID | Descripción | Navegador | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-CFG-03** | Mismo flujo de PS-CFG-01 en **Microsoft Edge 120+**. | Edge 120+ | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** Mismo resultado que en Chrome y Firefox.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+<!-- INSERTAR CAPTURAS AQUÍ (mismos pasos que PS-CFG-01) -->
+
+---
+
+##### PS-CFG-04
+
+| ID | Descripción | Tipo | Estado | Defectos |
+| :--- | :--- | :--- | :--- | :--- |
+| **PS-CFG-04** | Verificar el formulario de presupuesto de compra y el listado de pedidos en resolución **1366×768 px**. | Manual | PENDIENTE | No se encontraron defectos |
+
+* **Resultado esperado:** Sin desbordamiento horizontal de contenido. Todos los campos y botones son accesibles sin scroll horizontal.
+* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+
+##### Evidencia
+
+* **Paso 1:** Ajustar la ventana del navegador a exactamente 1366×768 px (usar DevTools → dispositivo personalizado).
+* **Paso 2:** Navegar al formulario de Adicionar Presupuesto de Compra y verificar que no hay scroll horizontal.
+* **Paso 3:** Navegar al listado de Pedidos de Compra y verificar lo mismo.
+
+<!-- INSERTAR CAPTURAS AQUÍ -->
+
+---
+
+## 7. Resumen de Cobertura
+
+### 7.1. Resumen general
+
+| Módulo / Tipo | Casos diseñados | Ejecutados | Exitosos | Fallidos | Cobertura (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Compras (PS-COM) | 5 | 0 | 0 | 0 | 0% |
+| Ventas (PS-VEN) | 6 | 0 | 0 | 0 | 0% |
+| Estoque (PS-EST) | 4 | 0 | 0 | 0 | 0% |
+| Integración (PS-INT) | 4 | 0 | 0 | 0 | 0% |
+| Rendimiento (PS-REN) | 4 | 0 | 0 | 0 | 0% |
+| Volumen (PS-VOL) | 4 | 0 | 0 | 0 | 0% |
+| Seguridad (PS-SEG) | 5 | 0 | 0 | 0 | 0% |
+| Usabilidad (PS-USA) | 4 | 0 | 0 | 0 | 0% |
+| Confiabilidad (PS-CON) | 3 | 0 | 0 | 0 | 0% |
+| Compatibilidad (PS-CFG) | 4 | 0 | 0 | 0 | 0% |
+| **Total** | **39** | **0** | **0** | **0** | **0%** |
+
+> **Nota sobre el conteo total:** El plan v3.0 tiene 39 casos (no 58) porque 17 casos funcionales fueron eliminados por solapamiento con los 72 casos UAT del Plan de Aceptación, y 2 casos adicionales por solapamiento con el Plan de Integración. La tabla anterior refleja los casos reales de este nivel de prueba.
+
+### 7.2. Resumen por requisito funcional
+
+| Código RF | Requisito | Casos en este plan | Ejecutados | Exitosos | Estado del RF |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| RF-COM-01 | Gestión de Presupuesto de Compra | 4 | 0 | 0 | Pendiente |
+| RF-COM-02 | Conversión de Presupuesto a Pedido | 0 | — | — | Cubierto en Aceptación |
+| RF-COM-03 | Gestión de Pedidos de Compra | 1 | 0 | 0 | Pendiente |
+| RF-VEN-01 | Gestión de Presupuesto de Venta | 5 | 0 | 0 | Pendiente |
+| RF-VEN-02 | Conversión de Presupuesto a Pedido de Venta | 0 | — | — | Cubierto en Aceptación |
+| RF-VEN-03 | Gestión de Pedidos de Venta | 1 | 0 | 0 | Pendiente |
+| RF-EST-01 | Gestión de Movimientos de Estoque | 4 | 0 | 0 | Pendiente |
+| RF-EST-02 | Gestión de Locales y Consulta de Estoque | 0 | — | — | Cubierto en Aceptación |
+
+---
+
+## 8. Defectos Encontrados
+
+| ID Defecto | Caso relacionado | Módulo | Descripción | Severidad | Prioridad | Estado |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| DEF-001 | PS-EST-03 | Estoque | `[COMPLETAR si el sistema permite transferencia con mismo local origen/destino sin validación]` | Media | Media | Pendiente |
+| DEF-002 | PS-EST-04 | Estoque | `[COMPLETAR si el sistema genera HTTP 500 al eliminar movimiento con producto sin control de estoque]` | Alta | Alta | Pendiente |
+| DEF-003 | PS-INT-01 / PS-INT-04 | Compras / Estoque | `[COMPLETAR si se confirma el comportamiento incorrecto relacionado con COM03-CPA-008 (eliminar pedido recibido)]` | Alta | Alta | Pendiente |
+| `[DEF-XXX]` | `[ID de caso]` | `[Módulo]` | `[COMPLETAR con la descripción del defecto encontrado]` | `[Crítica / Alta / Media / Baja]` | `[Alta / Media / Baja]` | Pendiente |
+
+> Los defectos DEF-001, DEF-002 y DEF-003 están **pre-identificados como probables** a partir de los riesgos del plan. Si los casos correspondientes no presentan el comportamiento anómalo, estos registros deben cerrarse como "No reproducido".
+
+---
+
+## 9. Riesgos Confirmados
+
+| # | Riesgo (del Plan v3.0) | ¿Se confirmó? | Defecto asociado | Observaciones |
+| :- | :--- | :---: | :--- | :--- |
+| 1 | Señal `pre_delete` no revierte `TransferenciaEstoque` al eliminar | `[COMPLETAR: Sí / No]` | `[DEF-XXX o N/A]` | Probabilidad actualizada a **Baja** por el resultado exitoso de EST01-CPA-006 en UAT. |
+| 2 | Señal de reversión falla con `estoque_atual = None` → HTTP 500 | `[COMPLETAR: Sí / No]` | DEF-002 | Verificar con PS-EST-04. |
+| 3 | Locale del servidor no configurado → fallo al importar módulos | `[COMPLETAR: Sí / No]` | `[DEF-XXX o N/A]` | Debe validarse como criterio de entrada antes de iniciar. |
+| 4 | Falta de validación de transferencia con mismo local origen/destino | `[COMPLETAR: Sí / No]` | DEF-001 | Verificar con PS-EST-03. |
+| 5 | Herencia multi-tabla (`Compra.get_child()`) genera registros huérfanos | `[COMPLETAR: Sí / No]` | `[DEF-XXX o N/A]` | Observar durante PS-COM-02, PS-VEN-02, PS-COM-05, PS-VEN-06. |
+| 6 | Eliminación de `CondicaoPagamento` desde Ventas afecta datos de Compras | `[COMPLETAR: Sí / No]` | `[DEF-XXX o N/A]` | Verificar con PS-INT-05. |
+| 7 | COM03-CPA-008 **falló** en UAT (eliminar pedido recibido + reversión) | `[COMPLETAR: Sí / No]` | DEF-003 | Verificar con PS-INT-01 y PS-INT-04. **Prioridad Alta.** |
+| 8 | Diferencias de configuración entre Docker de sistema y entorno de desarrollo | `[COMPLETAR: Sí / No]` | `[DEF-XXX o N/A]` | Validar criterios de entrada antes de la primera prueba. |
+
+---
+
+## 10. Conclusiones
+
+`[COMPLETAR CON LAS CONCLUSIONES TRAS LA EJECUCIÓN. Se sugiere cubrir:]`
+
+- Nivel general de calidad observado en los módulos de Compras, Ventas y Estoque a nivel de sistema.
+- Cumplimiento o no de los criterios de salida definidos en el Plan v3.0 (100% de casos Alta ejecutados, 0 defectos críticos abiertos, umbrales de rendimiento dentro de rango).
+- Resultado de los riesgos identificados como de alta prioridad (Riesgo #7 — COM03-CPA-008; Riesgo #2 — `estoque_atual = None`).
+- Indicación explícita de **Go / No-Go** o **Go condicionado** para el avance del ciclo de pruebas.
+
+---
+
+## 11. Recomendaciones
+
+`[COMPLETAR CON LAS RECOMENDACIONES TRAS LA EJECUCIÓN. Líneas sugeridas:]`
+
+- Acciones correctivas sobre los defectos críticos confirmados (DEF-002, DEF-003) antes de retomar las pruebas de aceptación.
+- Recomendación sobre la incorporación de la validación de transferencia con mismo local (DEF-001) como mejora de regla de negocio.
+- Recomendación sobre la implementación del Plan de Pruebas de Seguridad (actualmente vacío), especialmente para los endpoints protegidos por permisos.
+- Evaluación de automatizar los casos de rendimiento (PS-REN) con una herramienta de medición formal (por ejemplo, Locust o k6) en ciclos futuros.
+
