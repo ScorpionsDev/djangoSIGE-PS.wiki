@@ -1,43 +1,13 @@
-# Plan de Pruebas de Sistema — Mejorado
+# Plan de Pruebas de Sistema
 ## Módulos: Compras, Ventas y Estoque (Inventario) — Sistema djangosige
 
 | | |
 |---|---|
 | **Proyecto** | djangosige (Sistema de Gestión Empresarial) |
-| **Versión del documento** | 3.0 |
+| **Versión del documento** | 1.0 |
 | **Fecha de elaboración** | 08/07/2026 |
 | **Estado** | Revisión |
 | **Módulos evaluados** | Compras, Ventas (Vendas), Estoque (Inventario) |
-
-> **Nota sobre esta versión:** Este plan es la tercera iteración del Plan de Pruebas de Sistema. Respecto a la versión anterior (v2.0), se realizó un cruce adicional contra el **Plan de Pruebas de Aceptación** y el **Plan de Pruebas de Seguridad**. El Plan de Seguridad está actualmente vacío, por lo que no generó exclusiones. Del Plan de Aceptación se identificaron **17 casos funcionales** que ya estaban cubiertos en los 72 casos de UAT ejecutados, y se eliminaron. El plan de sistema queda así concentrado en los escenarios que ningún otro nivel de prueba aborda: comportamientos observables únicamente en el sistema completo desplegado, que los planes de nivel inferior (Unitario/Funcional, Integración) y superior (Aceptación) no verifican.
-
----
-
-## Tabla de trazabilidad de exclusiones
-
-La siguiente tabla documenta los 17 casos eliminados en esta versión por solapamiento con el Plan de Aceptación, para mantener la trazabilidad de decisiones entre iteraciones del plan.
-
-| Caso eliminado | Descripción | Cubierto en Aceptación por | Estado en UAT |
-| :--- | :--- | :--- | :--- |
-| PS-COM-05 | Convertir presupuesto vigente en pedido + herencia + estados | COM02-CPA-001, 003, 004, 006 | Exitoso |
-| PS-COM-06 | Intentar convertir presupuesto cancelado | COM02-CPA-002 | Exitoso |
-| PS-COM-07 | Generar PDF de pedido de compra | COM03-CPA-010 | Exitoso |
-| PS-COM-08 | Cancelar pedido de compra | COM03-CPA-004 | Exitoso |
-| PS-COM-10 | Recibir pedido con `movimentar_estoque = True` + impacto en stock | COM03-CPA-001 | Exitoso |
-| PS-COM-11 | Recibir pedido con `movimentar_estoque = False` | COM03-CPA-002 | Exitoso |
-| PS-VEN-06 | Convertir presupuesto venta en pedido + herencia + estados | VEN02-CPA-001, 003, 004, 006 | Exitoso |
-| PS-VEN-07 | Intentar convertir presupuesto venta cancelado | VEN02-CPA-002 | Exitoso |
-| PS-VEN-08 | Generar PDF de pedido de venta | VEN03-CPA-003 | Exitoso |
-| PS-VEN-09 | Cancelar pedido de venta | VEN02-CPA-007, VEN03-CPA-004 | Exitoso |
-| PS-EST-02 | Eliminar entrada de estoque + verificar reversión en `consultaestoque` | EST01-CPA-004 | Exitoso |
-| PS-EST-04 | Eliminar salida de estoque + verificar reversión | EST01-CPA-005 | Exitoso |
-| PS-EST-05 | Registrar transferencia entre locales + impacto en `consultaestoque` | EST01-CPA-003 | Exitoso |
-| PS-EST-06 | Eliminar transferencia + verificar reversión en ambos locales *(Riesgo #1)* | EST01-CPA-006 | **Exitoso** *(ver nota en sección 10)* |
-| PS-EST-09 | Consultar estoque con filtros combinados | EST02-CPA-005, 006, 007 | Exitoso |
-| PS-EST-10 | Eliminar local de estoque en uso (`PROTECT`) + mensaje al usuario | EST02-CPA-008 | Exitoso |
-| PS-INT-02 | Flujo completo presupuesto venta → pedido → salida de estoque | VEN03-CPA-001, 002 | Exitoso |
-
-> **Nota sobre PS-EST-06 (Riesgo #1):** El Plan de Aceptación ejecutó EST01-CPA-006 con resultado **Exitoso**, lo que indica que la reversión de stock al eliminar una transferencia funciona correctamente en la práctica. Esto reduce la probabilidad de este riesgo de "Media" a "Baja". Ver actualización en la sección 10.
 
 ---
 
@@ -184,7 +154,7 @@ Tipos de prueba aplicados en este nivel:
 
 ## 7. Casos de prueba
 
-El catálogo quedó en **39 casos** tras la depuración de tres niveles de solapamiento (Unitario/Funcional, Integración y Aceptación): 19 funcionales + 20 no funcionales. Cada caso incluye una columna que explica por qué es exclusivo de este nivel de prueba.
+El catálogo consta de **39 casos** (19 funcionales + 20 no funcionales), diseñados para verificar exclusivamente comportamientos observables a nivel de sistema completo que no son responsabilidad de los planes de Pruebas Unitarias/Funcionales, de Integración ni de Aceptación. Cada caso incluye una columna que explica por qué es exclusivo de este nivel de prueba.
 
 ### 7.1 Módulo Compras — Flujos de sistema
 
@@ -371,10 +341,10 @@ Los umbrales son de referencia. Si el sistema supera un umbral, el evaluador doc
 
 ## 10. Riesgos
 
-| # | Riesgo | Probabilidad actualizada | Impacto | Mitigación | Notas de actualización |
+| # | Riesgo | Probabilidad | Impacto | Mitigación | Notas |
 | :- | :--- | :--- | :--- | :--- | :--- |
-| 1 | ~~Señal `pre_delete` no revierte `TransferenciaEstoque` al eliminar~~ | **Baja** *(actualizado)* | Alto | PS-EST-04 eliminado por solapamiento | El Plan de Aceptación ejecutó EST01-CPA-006 "Eliminación de Transferencia y reversión" con resultado **Exitoso**, lo que indica que la señal sí maneja transferencias correctamente. Riesgo reducido de Media a Baja. |
-| 2 | Señal de reversión falla con `estoque_atual = None` en productos sin control → posible HTTP 500 | **Media** | Medio | Ejecutar PS-EST-04 dirigido a este escenario | No existe caso equivalente en ningún plan anterior. Sigue siendo un riesgo activo. |
+| 1 | Señal `pre_delete` no revierte correctamente `TransferenciaEstoque` al eliminar una transferencia de estoque | **Baja** | Alto | Ejecutar una prueba exploratoria dirigida: eliminar una transferencia y verificar la reversión del saldo en ambos locales (origen y destino) | El Plan de Aceptación ejecutó un caso equivalente ("Eliminación de Transferencia y reversión") con resultado **Exitoso**, lo que indica que la señal maneja correctamente las transferencias en la práctica. |
+| 2 | Señal de reversión falla con `estoque_atual = None` en productos sin control → posible HTTP 500 | **Media** | Medio | Ejecutar PS-EST-04 dirigido a este escenario | Riesgo activo; no hay evidencia previa de que este edge case esté cubierto en otros niveles de prueba. |
 | 3 | Locale del servidor no configurado → fallo al importar los módulos | **Baja-Media** | Alto | Criterio de entrada obligatorio | Validar antes de iniciar el ciclo. Si falla, suspender hasta resolución. |
 | 4 | Falta de validación para transferencia con mismo local origen/destino | **Media** | Medio | Ejecutar PS-EST-03 | No hay evidencia de validación cruzada en el formulario. Si no existe, reportar como defecto de prioridad media. |
 | 5 | Herencia multi-tabla (`Compra.get_child()`) puede generar registros huérfanos ante operaciones de copia interrumpidas | **Baja** | Medio | Observar durante PS-COM-02, PS-VEN-02 | Verificar que los listados y detalles de documentos copiados no generen errores. |
@@ -391,12 +361,11 @@ Esta tabla muestra exactamente qué aspecto de cada requisito es verificado en c
 | Requisito | Plan Unitario / Funcional | Plan Integración | Plan Aceptación | **Plan Sistema (este plan)** |
 | :--- | :--- | :--- | :--- | :--- |
 | RF-COM-01 | Fórmulas, validaciones de campo, CRUD básico, filtros de listado | — | COM01-CPA-001 al 010 (cancelar, copiar, vencimientos, descuento negativo) | Verificar que la opción de conversión desaparece en UI post-cancelación; herencia exhaustiva de campos al copiar; PDF de presupuesto (no pedido); persistencia del formset de pagamento |
-| RF-COM-02 | — | Interfaces ORM/signals de conversión | COM02-CPA-001 al 008 (conversión, herencia, estados) ✅ **completamente cubierto** | — *(sin casos en este plan)* |
+| RF-COM-02 | — | Interfaces ORM/signals de conversión | COM02-CPA-001 al 008 (conversión, herencia, estados) **completamente cubierto** | — *(sin casos en este plan)* |
 | RF-COM-03 | CRUD pedido, campos disabled, filtros | Flujo Compra→Inventario (ORM) | COM03-CPA-001 al 010 (recibir con/sin stock, PDF, cancelar, parcelas, atrasados) | Copiar pedido; flujo completo UI con reversión (PS-INT-01); cancelar pedido recibido (PS-INT-04); **+ volumen, rendimiento, seguridad** |
 | RF-VEN-01 | Fórmulas ICMS/IPI/rateo, validaciones | — | VEN01-CPA-001 al 008 (cancelar, copiar, vencimientos, descuento) | Verificar bloqueo conversión en UI; herencia exhaustiva; PDF de presupuesto venta; generación de cuotas automáticas; ind_final; **+ volumen, usabilidad** |
-| RF-VEN-02 | — | — | VEN02-CPA-001 al 008 (conversión, herencia, estados, cliente inactivo) ✅ **completamente cubierto** | — *(sin casos en este plan)* |
+| RF-VEN-02 | — | — | VEN02-CPA-001 al 008 (conversión, herencia, estados, cliente inactivo) **completamente cubierto** | — *(sin casos en este plan)* |
 | RF-VEN-03 | CRUD pedido, campos disabled, filtros | Flujo Ventas→Inventario (ORM), AJAX | VEN03-CPA-001 al 010 (con/sin stock, PDF, cancelar, flete, parcelas) | Copiar pedido venta; flujo PS-INT-05 (CondicaoPagamento cruzado); **+ rendimiento, seguridad** |
 | RF-EST-01 | Señal `pre_delete` (lógica de código) | Interfaces concurrentes, rollback, trazabilidad (PI-05, PI-06, PI-07) | EST01-CPA-001 al 010 (entradas/salidas/transferencias, reversiones, cantidad cero) | Asociación entrada→pedido compra visible en UI; asociación salida→pedido venta en UI; transferencia mismo local (riesgo); eliminar movimiento con producto sin control (riesgo); flujos combinados; **+ volumen** |
-| RF-EST-02 | — | Integridad referencial a nivel BD | EST02-CPA-001 al 008 (CRUD locales, consultas filtradas, eliminar local en uso) ✅ **completamente cubierto** | Mensaje de error claro al usuario al eliminar local en uso (ángulo de usabilidad); **+ usabilidad** |
-
+| RF-EST-02 | — | Integridad referencial a nivel BD | EST02-CPA-001 al 008 (CRUD locales, consultas filtradas, eliminar local en uso) **completamente cubierto** | Mensaje de error claro al usuario al eliminar local en uso (ángulo de usabilidad); **+ usabilidad** |
 
