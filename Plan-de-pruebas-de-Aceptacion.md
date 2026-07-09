@@ -220,7 +220,7 @@ El ciclo formal de UAT concluyó de forma exitosa obteniendo los siguientes esta
 | `VEN03-CPA-001` | RF-VEN-03 | Pedido directo con impacto en stock | **Exitoso** |
 | `VEN03-CPA-002` | RF-VEN-03 | Facturación de pedido y descuento de stock | **Exitoso** |
 | `VEN03-CPA-003` | RF-VEN-03 | Generación de comprobante en PDF | **Exitoso** |
-| `VEN03-CPA-004` | RF-VEN-03 | Cancelar pedido facturado y reversión | **Exitoso** |
+| `VEN03-CPA-004` | RF-VEN-03 | Cancelar pedido facturado y reversión | **Fallido** |
 | `VEN03-CPA-005` | RF-VEN-03 | Pedido con flete y seguro calculados | **Exitoso** |
 | `VEN03-CPA-006` | RF-VEN-03 | Venta con cantidad superior al stock local | **Exitoso** |
 | `VEN03-CPA-007` | RF-VEN-03 | Edición de datos de entrega del pedido | **Exitoso** |
@@ -253,8 +253,8 @@ Las métricas arrojadas tras consolidar los reportes del plan de pruebas muestra
 | Métrica | Definición / Fórmula | Valor Esperado | Valor Obtenido | Porcentaje |
 | :--- | :--- | :--- | :--- | :--- |
 | **Cobertura de Casos** | (Casos Ejecutados / Casos Planificados) * 100 | 100.0% | 72 / 72 | 100.0% |
-| **Tasa de Aprobación** | (Casos Exitosos / Casos Ejecutados) * 100 | 100.0% | 68 / 72 | 94.4% |
-| **Tasa de Fallo** | (Casos Fallidos / Casos Ejecutados) * 100 | 0.0% | 4 / 72 | 5.6% |
+| **Tasa de Aprobación** | (Casos Exitosos / Casos Ejecutados) * 100 | 100.0% | 67 / 72 | 93.1% |
+| **Tasa de Fallo** | (Casos Fallidos / Casos Ejecutados) * 100 | 0.0% | 5 / 72 | 6.9% |
 | **Defectos Críticos Abiertos** | Cantidad de incidencias críticas sin resolver | 0 | 0 | 100.0% (Éxito) |
 
 ---
