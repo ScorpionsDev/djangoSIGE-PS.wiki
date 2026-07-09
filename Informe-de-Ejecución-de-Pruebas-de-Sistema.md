@@ -27,7 +27,7 @@
 
 | Versión | Autor(es) | Descripción del Cambio | Fecha |
 | :--- | :--- | :--- | :--- |
-| 1.0 | Equipo QA | Creación del informe de ejecución de pruebas de sistema sobre los módulos de Compras, Ventas e Inventario, basado en el Plan de Pruebas de Sistema v3.0. | 08/07/2026 |
+| 1.0 | Equipo QA | Creación del informe de ejecución de pruebas de sistema sobre los módulos de Compras, Ventas e Inventario, basado en el Plan de Pruebas de Sistema v1.0. | 08/07/2026 |
 
 ---
 
@@ -35,7 +35,7 @@
 
 ### 3.1. Propósito
 
-El presente informe documenta formalmente la ejecución de las **Pruebas de Sistema** para el ERP djangoSIGE. Su propósito es registrar los resultados reales obtenidos al ejecutar los 39 casos de prueba definidos en el Plan de Pruebas de Sistema v3.0, verificar el comportamiento observable del sistema completo desde la perspectiva del usuario final en un entorno réplica de producción, e identificar defectos que solo se manifiestan a este nivel de integración total.
+El presente informe documenta formalmente la ejecución de las **Pruebas de Sistema** para el ERP djangoSIGE. Su propósito es registrar los resultados reales obtenidos al ejecutar los 39 casos de prueba definidos en el Plan de Pruebas de Sistema, verificar el comportamiento observable del sistema completo desde la perspectiva del usuario final en un entorno réplica de producción, e identificar defectos que solo se manifiestan a este nivel de integración total.
 
 Las pruebas de sistema se ejecutan **después** de las pruebas de integración (13 casos, todos exitosos) y **antes** de las pruebas de aceptación (72 casos UAT). Los casos de este informe cubren únicamente los escenarios que ningún otro nivel de prueba puede abordar: comportamientos observables en la interfaz de usuario que requieren el sistema completo desplegado y funcionando.
 
@@ -52,11 +52,9 @@ Este informe detalla los resultados de **39 casos de prueba** organizados en cin
 | No funcionales: Rendimiento, Volumen, Seguridad, Usabilidad, Confiabilidad, Compatibilidad | PS-REN, PS-VOL, PS-SEG, PS-USA, PS-CON, PS-CFG | 20 |
 | **Total** | | **39** |
 
-> **Nota sobre los conteos:** El plan v3.0 eliminó 17 casos de la versión anterior (v2.0) por solapamiento con el Plan de Pruebas de Aceptación (UAT), donde ya fueron ejecutados y validados. La tabla de resumen al final de este informe refleja los 39 casos reales de este nivel.
-
 ### 3.3. Referencias
 
-- Plan de Pruebas de Sistema — Módulos Compras, Ventas y Estoque, v3.0 (08/07/2026).
+- Plan de Pruebas de Sistema — Módulos Compras, Ventas y Estoque, v1.0 (08/07/2026).
 - Informe de Pruebas Unitarias y Funcionales — djangoSIGE (cobertura 98.73%).
 - Informe de Pruebas de Integración — djangoSIGE (13/13 casos exitosos).
 - Informe de Pruebas de Aceptación — djangoSIGE (68/72 casos exitosos).
@@ -1049,8 +1047,6 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 | Compatibilidad (PS-CFG) | 4 | 0 | 0 | 0 | 0% |
 | **Total** | **39** | **0** | **0** | **0** | **0%** |
 
-> **Nota sobre el conteo total:** El plan v3.0 tiene 39 casos (no 58) porque 17 casos funcionales fueron eliminados por solapamiento con los 72 casos UAT del Plan de Aceptación, y 2 casos adicionales por solapamiento con el Plan de Integración. La tabla anterior refleja los casos reales de este nivel de prueba.
-
 ### 7.2. Resumen por requisito funcional
 
 | Código RF | Requisito | Casos en este plan | Ejecutados | Exitosos | Estado del RF |
@@ -1081,9 +1077,9 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 ## 9. Riesgos Confirmados
 
-| # | Riesgo (del Plan v3.0) | ¿Se confirmó? | Defecto asociado | Observaciones |
+| # | Riesgo (del Plan de Pruebas de Sistema) | ¿Se confirmó? | Defecto asociado | Observaciones |
 | :- | :--- | :---: | :--- | :--- |
-| 1 | Señal `pre_delete` no revierte `TransferenciaEstoque` al eliminar | `[COMPLETAR: Sí / No]` | `[DEF-XXX o N/A]` | Probabilidad actualizada a **Baja** por el resultado exitoso de EST01-CPA-006 en UAT. |
+| 1 | Señal `pre_delete` no revierte `TransferenciaEstoque` al eliminar | `[COMPLETAR: Sí / No]` | `[DEF-XXX o N/A]` | Probabilidad estimada como **Baja**, dado el resultado exitoso de EST01-CPA-006 en UAT. |
 | 2 | Señal de reversión falla con `estoque_atual = None` → HTTP 500 | `[COMPLETAR: Sí / No]` | DEF-002 | Verificar con PS-EST-04. |
 | 3 | Locale del servidor no configurado → fallo al importar módulos | `[COMPLETAR: Sí / No]` | `[DEF-XXX o N/A]` | Debe validarse como criterio de entrada antes de iniciar. |
 | 4 | Falta de validación de transferencia con mismo local origen/destino | `[COMPLETAR: Sí / No]` | DEF-001 | Verificar con PS-EST-03. |
@@ -1099,7 +1095,7 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 `[COMPLETAR CON LAS CONCLUSIONES TRAS LA EJECUCIÓN. Se sugiere cubrir:]`
 
 - Nivel general de calidad observado en los módulos de Compras, Ventas y Estoque a nivel de sistema.
-- Cumplimiento o no de los criterios de salida definidos en el Plan v3.0 (100% de casos Alta ejecutados, 0 defectos críticos abiertos, umbrales de rendimiento dentro de rango).
+- Cumplimiento o no de los criterios de salida definidos en el Plan de Pruebas de Sistema (100% de casos Alta ejecutados, 0 defectos críticos abiertos, umbrales de rendimiento dentro de rango).
 - Resultado de los riesgos identificados como de alta prioridad (Riesgo #7 — COM03-CPA-008; Riesgo #2 — `estoque_atual = None`).
 - Indicación explícita de **Go / No-Go** o **Go condicionado** para el avance del ciclo de pruebas.
 
