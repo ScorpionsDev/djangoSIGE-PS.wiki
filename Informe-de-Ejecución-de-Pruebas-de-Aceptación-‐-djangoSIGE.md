@@ -812,7 +812,7 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 ##### COM03-CPA-005
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **COM03-CPA-005** | Ítem con Cantidad Cero. | Manual | Fallida | El sistema no bloquea el envío |
+| **COM03-CPA-005** | Ítem con Cantidad Cero. | Manual | Fallido | El sistema no bloquea el envío |
 
 * **Resultado esperado:** El sistema bloquea el envío y alerta que la cantidad del ítem debe ser mayor que cero.
 * **Resultado obtenido:** El sistema no bloquea el envío y no alerta que la cantidad del ítem debe ser mayor que cero.
