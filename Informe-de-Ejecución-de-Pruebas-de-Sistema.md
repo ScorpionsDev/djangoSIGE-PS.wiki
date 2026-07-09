@@ -221,6 +221,10 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 ##### Evidencia
 
 * **Paso 1:** Abrir un presupuesto de compra existente e ir a la sección de Parcelas de Pago.
+
+<img alt="image" src="https://github.com/user-attachments/assets/e94e647d-d1e8-4bdc-af0b-1c3ff11e8439" />
+
+
 * **Paso 2:** Agregar 2 parcelas con vencimiento y valor, y hacer clic en SALVAR.
 * **Paso 3:** Reabrir el presupuesto y verificar que las 2 parcelas siguen visibles.
 * **Paso 4:** Marcar una parcela para eliminar (checkbox de eliminación del formset) y hacer clic en SALVAR.
