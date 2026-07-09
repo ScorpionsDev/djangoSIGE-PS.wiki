@@ -1916,31 +1916,31 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Navegar al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Entradas y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/3b46ab38-db8d-4345-a869-be72b60efc49" alt="Captura">
 </p>
 
 * **Paso 2:** En la pestaña DATOS GENERALES, ingresar la fecha del movimiento y seleccionar el Local de destino ("Almoxarifado Principal").
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/f0e6b90f-5c37-4990-9fea-b0b077b06ccf" alt="Captura">
 </p>
 
 * **Paso 3:** En la pestaña ARTICULOS, en la tabla de Itens movimentados, seleccionar el Producto ("Produto A") e ingresar la Cantidad (10.00).
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/06a15f51-3b5c-452e-9359-4f22dbbbdc8b" alt="Captura">
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/3746b749-ccaf-45b9-b151-68fea29e654f" alt="Captura">
 </p>
 
 * **Paso 5:** Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar existencias.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/3df87203-bcc4-4719-a9dd-88dcf0b543c8" alt="Captura">
 </p>
 
 
@@ -1958,31 +1958,31 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Navegar al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Salidas y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/9f2fe78f-b302-40c5-b355-b545f9358bd1" alt="Captura">
 </p>
 
 * **Paso 2:** En la pestaña DATOS GENERALES, ingresar la fecha y seleccionar el Local de origen ("Almoxarifado Principal").
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/c5e32d6f-7e39-4dfa-b032-7e23a1df72cc" alt="Captura">
 </p>
 
 * **Paso 3:** En la pestaña ARTICULOS, en la tabla de Itens movimentados, seleccionar el Producto ("Produto A") e ingresar la Cantidad (5.00).
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/5ab23c9a-1fa6-418e-87f8-d7d5d36191f4" alt="Captura">
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/8a42f9b6-fc20-44cc-a0c2-5d9aafcc46aa" alt="Captura">
 </p>
 
 * **Paso 5:** Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar existencias.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/96d24c40-4118-4cda-970f-921ed72a623a" alt="Captura">
 </p>
 
 
@@ -2000,31 +2000,31 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Navegar al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Transferencias y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/bdf65a4a-4fd3-45c3-998d-b32782fa092c" alt="Captura">
 </p>
 
 * **Paso 2:** En la pestaña DATOS GENERALES, ingresar la fecha, seleccionar el Local de origen ("Almoxarifado Principal") e ingresar el Local de destino ("Depósito Secundario").
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/27e71cc6-afd2-4465-ae56-0b97bccc0e22" alt="Captura">
 </p>
 
 * **Paso 3:** En la pestaña ARTICULOS, seleccionar el Producto ("Produto A") e ingresar la Cantidad (3.00).
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/27a1e1da-844d-423e-a2e4-d34d831d9efb" alt="Captura">
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/7aac6a22-b2e8-412a-aee4-31be0c53edb0" alt="Captura">
 </p>
 
 * **Paso 5:** Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar los saldos en ambos almacenes.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/45f0cdfe-a9bb-4909-8f15-d5cd1b69be00" alt="Captura">
 </p>
 
 
@@ -2042,25 +2042,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Entradas.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/d7832253-a3e5-436b-882d-84cd1a020534" alt="Captura">
 </p>
 
 * **Paso 2:** En el listado general, marcar la casilla de verificación al final de la fila de la entrada correspondiente.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/b146f051-9d92-4618-8e33-7410434de4d7" alt="Captura">
 </p>
 
 * **Paso 3:** Hacer clic en el botón de eliminar (icono de papelera roja) en la cabecera y confirmar la eliminación.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/fac2c2ad-6f44-4843-bbb4-16dfddd4275a" alt="Captura">
 </p>
 
 * **Paso 4:** Ir al módulo de Inventario, luego ingresar a Consultar inventario y buscar el producto.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/3826e208-e1b6-4b17-ae28-dde374facc54" alt="Captura">
 </p>
 
 
@@ -2078,25 +2078,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Salidas.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/654296a5-d4eb-4aec-bf85-8df3dd6570b3" alt="Captura">
 </p>
 
 * **Paso 2:** En el listado general, marcar la casilla de verificación del movimiento.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/1d33a3a0-a3b1-4723-8473-7ee06a7a4a51" alt="Captura">
 </p>
 
 * **Paso 3:** Hacer clic en el botón de eliminar (icono de papelera roja) de la cabecera y confirmar la eliminación.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/db600d20-9e9a-411e-b2d9-694a4c7114c6" alt="Captura">
 </p>
 
 * **Paso 4:** Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar las existencias.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/4ad57055-f2d8-4859-8b42-a072dc400771" alt="Captura">
 </p>
 
 
@@ -2114,25 +2114,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Transferencias.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/fb2dbb5d-573f-406f-8abf-55bc500041b5" alt="Captura">
 </p>
 
 * **Paso 2:** Marcar la casilla de verificación al final de la fila correspondiente a la transferencia.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/7b3886fa-ca64-48fd-9e77-93b0a3bc9892" alt="Captura">
 </p>
 
 * **Paso 3:** Hacer clic en el botón de eliminar (icono de papelera de color rojo) en la cabecera y confirmar.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/d65f3e49-3a7b-4ac6-a70c-57a8b8aa99ba" alt="Captura">
 </p>
 
 * **Paso 4:** Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar saldos en ambos depósitos.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/75eeaaf5-b714-415f-838d-62ad7840bd62" alt="Captura">
 </p>
 
 
