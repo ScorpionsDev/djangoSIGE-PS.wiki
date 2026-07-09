@@ -137,11 +137,11 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 * **Paso 3:** Verificar el estado mostrado en el detalle del presupuesto.
 
-<img width="1913" height="813" alt="image" src="https://github.com/user-attachments/assets/f926e7b6-d601-45b2-8791-8db82012f0b9" />
+<img alt="image" src="https://github.com/user-attachments/assets/f926e7b6-d601-45b2-8791-8db82012f0b9" />
 
 * **Paso 4:** Verificar que la opción "Gerar Pedido" no está disponible o está deshabilitada en la UI.
 
-<img width="1915" height="811" alt="image" src="https://github.com/user-attachments/assets/9258bfcd-f03e-4b4c-9b8c-75e26f29bd76" />
+<img alt="image" src="https://github.com/user-attachments/assets/9258bfcd-f03e-4b4c-9b8c-75e26f29bd76" />
 
 ---
 
@@ -149,7 +149,7 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-COM-02** | Copiar un presupuesto cancelado o realizado y verificar que el nuevo documento hereda **todos** los campos: ítems con cantidades/precios, fornecedor, modalidad de frete, descuento y tipo de descuento, condición de pago, observaciones y parcelas de pago. | Manual | Fallido | Defecto: No se heredan los campos: ítems (producto, cantidad, precio unitario, descuento) y parcelas de pago |
+| **PS-COM-02** | Copiar un presupuesto cancelado o realizado y verificar que el nuevo documento hereda **todos** los campos: ítems con cantidades/precios, fornecedor, modalidad de frete, descuento y tipo de descuento, condición de pago, observaciones y parcelas de pago. | Manual | Fallido | No se heredan los campos: ítems (producto, cantidad, precio unitario, descuento) y parcelas de pago |
 
 * **Resultado esperado:** Nuevo presupuesto en "Aberto". Todos los campos heredados son idénticos al original. Las parcelas de pago del original aparecen en el nuevo documento.
 * **Resultado obtenido:** Nuevo presupuesto en "Aberto". No todos los campos heredados son idénticos al original. Los campos: ítems (producto, cantidad, precio unitario, descuento) y parcelas de pago no aparecen en el nuevo presupuesto.
@@ -158,15 +158,15 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 * **Paso 1:** Abrir un presupuesto en estado "Cancelado" o "Realizado".
 
-<img width="1909" height="814" alt="image" src="https://github.com/user-attachments/assets/1b1b46df-30d4-4360-950f-6b13b5289735" />
+<img alt="image" src="https://github.com/user-attachments/assets/1b1b46df-30d4-4360-950f-6b13b5289735" />
 
 * **Paso 2:** Ejecutar la acción "Copiar Presupuesto".
 
-<img width="1917" height="877" alt="image" src="https://github.com/user-attachments/assets/b767a307-8aae-455a-92ac-2e9d4adb4638" />
+<img alt="image" src="https://github.com/user-attachments/assets/b767a307-8aae-455a-92ac-2e9d4adb4638" />
 
 * **Paso 3:** Abrir el nuevo presupuesto generado.
 
-<img width="1914" height="877" alt="image" src="https://github.com/user-attachments/assets/9e3d8ff8-939f-48af-8c85-e5bffba675a4" />
+<img alt="image" src="https://github.com/user-attachments/assets/9e3d8ff8-939f-48af-8c85-e5bffba675a4" />
 
 * **Paso 4:** Verificar campo por campo: fornecedor, ítems (producto, cantidad, precio unitario, descuento), modalidad de frete, descuento general, condición de pago, observaciones y parcelas de pago.
 
@@ -188,24 +188,24 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 * **Paso 1:** Abrir un presupuesto de compra con al menos 2 ítems cargados.
 
-<img width="1902" height="814" alt="image" src="https://github.com/user-attachments/assets/a3c6fcab-20a4-445c-868f-c607ce465a3f" />
+<img alt="image" src="https://github.com/user-attachments/assets/a3c6fcab-20a4-445c-868f-c607ce465a3f" />
 
 * **Paso 2:** Ejecutar la acción "Gerar PDF".
 
-<img width="1909" height="834" alt="image" src="https://github.com/user-attachments/assets/a116b929-58b5-4340-b456-7648e20a5500" />
+<img alt="image" src="https://github.com/user-attachments/assets/a116b929-58b5-4340-b456-7648e20a5500" />
 
 * **Paso 3:** Abrir el PDF descargado y verificar: nombre del fornecedor, fechas de emisión y vencimiento.
 
-<img width="1841" height="822" alt="image" src="https://github.com/user-attachments/assets/c0ff2565-3c27-43f7-8d43-6656d1ac51b7" />
+<img alt="image" src="https://github.com/user-attachments/assets/c0ff2565-3c27-43f7-8d43-6656d1ac51b7" />
 
 * **Paso 4:** Verificar que cada ítem muestra descripción, cantidad, precio unitario y subtotal correcto.
 
-<img width="816" height="331" alt="image" src="https://github.com/user-attachments/assets/d04334be-0ea8-4c7e-b7da-e4ae13452531" />
+<img alt="image" src="https://github.com/user-attachments/assets/d04334be-0ea8-4c7e-b7da-e4ae13452531" />
 
 * **Paso 5:** Comparar el total del PDF con el total mostrado en pantalla.
 
-<img width="1918" height="811" alt="image" src="https://github.com/user-attachments/assets/ce92b6bf-ed7b-4f06-a014-9e2766865a2d" />
-<img width="787" height="322" alt="image" src="https://github.com/user-attachments/assets/1c4d767f-dae6-4477-bd5d-4bae77602165" />
+<img alt="image" src="https://github.com/user-attachments/assets/ce92b6bf-ed7b-4f06-a014-9e2766865a2d" />
+<img alt="image" src="https://github.com/user-attachments/assets/1c4d767f-dae6-4477-bd5d-4bae77602165" />
 
 ---
 
@@ -213,24 +213,34 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-COM-04** | Agregar parcelas de pago a un presupuesto de compra mediante el formset, guardar, reabrir y verificar que persisten; luego eliminar una parcela, guardar y verificar que desaparece. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-COM-04** | Agregar parcelas de pago a un presupuesto de compra mediante la seleción de la Condición de pago, guardar, reabrir y verificar que persisten; luego eliminar una parcela, guardar y verificar que desaparece. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** Las parcelas se guardan y persisten al reabrir el presupuesto. La parcela eliminada no aparece en la siguiente apertura.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** Las parcelas se guardan y persisten al reabrir el presupuesto. La parcela eliminada no aparece en la siguiente apertura.
 
 ##### Evidencia
 
 * **Paso 1:** Abrir un presupuesto de compra existente e ir a la sección de Parcelas de Pago.
 
-<img alt="image" src="https://github.com/user-attachments/assets/e94e647d-d1e8-4bdc-af0b-1c3ff11e8439" />
-
+<img alt="image" src="https://github.com/user-attachments/assets/40a822b3-02c0-45dd-b937-d25a5f099cd3" />
 
 * **Paso 2:** Agregar 2 parcelas con vencimiento y valor, y hacer clic en SALVAR.
+
+<img alt="image" src="https://github.com/user-attachments/assets/ca64d669-e18b-4c47-9340-c6f0344708bd" />
+<img alt="image" src="https://github.com/user-attachments/assets/8d1fb48b-0473-4ad5-9497-3581f354e7af" />
+
 * **Paso 3:** Reabrir el presupuesto y verificar que las 2 parcelas siguen visibles.
+
+<img alt="image" src="https://github.com/user-attachments/assets/8e350b39-cfec-44a5-b2b5-436f3c0ef6e5" />
+
 * **Paso 4:** Marcar una parcela para eliminar (checkbox de eliminación del formset) y hacer clic en SALVAR.
+
+<img alt="image" src="https://github.com/user-attachments/assets/5cd4599d-2c7b-47e9-9005-30bece6de041" />
+<img alt="image" src="https://github.com/user-attachments/assets/911bc78e-7e18-402e-b4c3-957784c2b80e" />
+
 * **Paso 5:** Reabrir el presupuesto y verificar que solo queda la parcela no eliminada.
 
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/7b67d0c2-5407-4adb-9cdb-48e66b646ea5" />
 
 ---
 
@@ -242,20 +252,32 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-COM-05** | Copiar un pedido de compra cancelado o realizado y verificar que el nuevo pedido hereda todos los ítems y datos base, con el campo `orcamento` vacío y estado "Aberto". | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-COM-05** | Copiar un pedido de compra cancelado o realizado y verificar que el nuevo pedido hereda todos los ítems y datos base, con el campo `orcamento` vacío y estado "Aberto". | Manual | Fallido | No se heredan los campos: ítems (producto, cantidad, precio unitario, descuento) y parcelas de pago |
 
 * **Resultado esperado:** Nuevo pedido en "Aberto", con ítems y datos idénticos al original. El campo `orcamento` aparece sin valor.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** Nuevo pedido en "Aberto", no cuenta con ítems y datos idénticos al original. En cambio, el campo `orcamento` aparece sin valor.
 
 ##### Evidencia
 
 * **Paso 1:** Abrir un pedido de compra en estado "Cancelado" o "Realizado".
-* **Paso 2:** Ejecutar la acción "Copiar Pedido".
-* **Paso 3:** Abrir el nuevo pedido generado y verificar estado "Aberto".
-* **Paso 4:** Verificar que los ítems (producto, cantidad, precio) son idénticos al original.
-* **Paso 5:** Verificar que el campo "Orçamento" aparece vacío.
 
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/c606a763-0ef0-47da-97f5-cbab47736994" />
+
+* **Paso 2:** Ejecutar la acción "Copiar Pedido".
+
+<img alt="image" src="https://github.com/user-attachments/assets/3654e474-e868-4235-8c15-1152b2315979" />
+
+* **Paso 3:** Abrir el nuevo pedido generado y verificar estado "Aberto".
+
+<img alt="image" src="https://github.com/user-attachments/assets/9d163cb7-aa2c-4973-9d7b-923ce1b2b05f" />
+<img alt="image" src="https://github.com/user-attachments/assets/05d6d3ab-ff97-4e13-87d7-6f6e06c136a9" />
+
+
+* **Paso 4:** Verificar que los ítems (producto, cantidad, precio) son idénticos al original.
+
+<img alt="image" src="https://github.com/user-attachments/assets/35fee963-ad0a-440e-b436-6b85a9b16436" />
+
+* **Paso 5:** Verificar que el campo "Orçamento" aparece vacío.
 
 ---
 
@@ -269,19 +291,28 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-VEN-01** | Cancelar un presupuesto de venta en "Aberto" y verificar que la opción "Gerar Pedido de Venda" desaparece o está deshabilitada en la UI. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-VEN-01** | Cancelar un presupuesto de venta en "Aberto" y verificar que la opción "Gerar Pedido de Venda" desaparece o está deshabilitada en la UI. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** Estado pasa a "Cancelado". La acción de conversión no está disponible en la interfaz.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** Estado pasa a "Cancelado". La acción de conversión no está disponible en la interfaz.
 
 ##### Evidencia
 
 * **Paso 1:** Navegar a Ventas → Presupuestos de Venta y abrir un presupuesto en "Aberto".
+
+<img alt="image" src="https://github.com/user-attachments/assets/5e96e1d1-455b-48dd-a671-aec5662493be" />
+
 * **Paso 2:** Ejecutar la acción "Cancelar Presupuesto" y confirmar.
+
+<img alt="image" src="https://github.com/user-attachments/assets/5e65c0eb-144d-483f-b7c0-169d1918f9fe" />
+
 * **Paso 3:** Verificar el estado mostrado en el detalle.
+
+<img alt="image" src="https://github.com/user-attachments/assets/daac61e9-79f3-49ca-a59f-c858a949f4a2" />
+
 * **Paso 4:** Verificar que la opción "Gerar Pedido" no está disponible en la UI.
 
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/bdc8c0cb-320e-4d07-97c2-85d194c334a4" />
 
 ---
 
@@ -297,10 +328,17 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 ##### Evidencia
 
 * **Paso 1:** Abrir un presupuesto de venta en estado "Cancelado" o "Realizado".
+
+<img alt="image" src="https://github.com/user-attachments/assets/d31aa4c4-3009-42cb-a950-33502f1b5f67" />
+
 * **Paso 2:** Ejecutar la acción "Copiar Presupuesto".
+
+<img alt="image" src="https://github.com/user-attachments/assets/ed4ba959-5c45-44ea-9b39-bb134de1a58a" />
+
 * **Paso 3:** Abrir el nuevo presupuesto y verificar campo por campo: cliente, transportadora, modalidad de frete, ítems, descuento general, condición de pago y parcelas de cobro.
 
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/a84b0183-d616-4826-bec9-0353fc4c1db8" />
+<img alt="image" src="https://github.com/user-attachments/assets/88fa3a9a-afda-488f-8145-420118a36ad8" />
 
 ---
 
