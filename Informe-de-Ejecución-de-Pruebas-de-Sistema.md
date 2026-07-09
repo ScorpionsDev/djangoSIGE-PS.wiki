@@ -116,23 +116,28 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-COM-01** | Cancelar un presupuesto de compra en "Aberto" y verificar que la opción "Gerar Pedido de Compra" desaparece o está deshabilitada en la UI del detalle. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-COM-01** | Cancelar un presupuesto de compra en "Aberto" y verificar que la opción "Gerar Pedido de Compra" desaparece o está deshabilitada en la UI del detalle. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** Estado del presupuesto pasa a "Cancelado". La acción de conversión no está disponible en la interfaz.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** Estado del presupuesto pasa a "Cancelado". La acción de conversión no está disponible en la interfaz.
 
 ##### Evidencia
 
 * **Paso 1:** Navegar a Compras → Presupuestos de Compra y abrir un presupuesto en estado "Aberto".
 
-<img width="1597" height="521" alt="image" src="https://github.com/user-attachments/assets/13d2d9d6-d764-4fcd-9104-3f5e3e7b6391" />
+<img width="1915" height="816" alt="image" src="https://github.com/user-attachments/assets/5b7354ff-4585-4b48-9775-c88c3b0d0e81" />
 
 * **Paso 2:** Ejecutar la acción "Cancelar Presupuesto" y confirmar.
 
+<img width="1914" height="816" alt="image" src="https://github.com/user-attachments/assets/bd6481ea-55d0-4a23-abc8-eb6657519c4b" />
+
 * **Paso 3:** Verificar el estado mostrado en el detalle del presupuesto.
+
+<img width="1913" height="813" alt="image" src="https://github.com/user-attachments/assets/f926e7b6-d601-45b2-8791-8db82012f0b9" />
+
 * **Paso 4:** Verificar que la opción "Gerar Pedido" no está disponible o está deshabilitada en la UI.
 
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+<img width="1915" height="811" alt="image" src="https://github.com/user-attachments/assets/9258bfcd-f03e-4b4c-9b8c-75e26f29bd76" />
 
 ---
 
@@ -140,19 +145,29 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-COM-02** | Copiar un presupuesto cancelado o realizado y verificar que el nuevo documento hereda **todos** los campos: ítems con cantidades/precios, fornecedor, modalidad de frete, descuento y tipo de descuento, condición de pago, observaciones y parcelas de pago. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-COM-02** | Copiar un presupuesto cancelado o realizado y verificar que el nuevo documento hereda **todos** los campos: ítems con cantidades/precios, fornecedor, modalidad de frete, descuento y tipo de descuento, condición de pago, observaciones y parcelas de pago. | Manual | Fallido | Defecto: No se heredan los campos: ítems (producto, cantidad, precio unitario, descuento) y parcelas de pago |
 
 * **Resultado esperado:** Nuevo presupuesto en "Aberto". Todos los campos heredados son idénticos al original. Las parcelas de pago del original aparecen en el nuevo documento.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** Nuevo presupuesto en "Aberto". No todos los campos heredados son idénticos al original. Los campos: ítems (producto, cantidad, precio unitario, descuento) y parcelas de pago no aparecen en el nuevo presupuesto.
 
 ##### Evidencia
 
 * **Paso 1:** Abrir un presupuesto en estado "Cancelado" o "Realizado".
+
+<img width="1909" height="814" alt="image" src="https://github.com/user-attachments/assets/1b1b46df-30d4-4360-950f-6b13b5289735" />
+
 * **Paso 2:** Ejecutar la acción "Copiar Presupuesto".
+
+<img width="1917" height="877" alt="image" src="https://github.com/user-attachments/assets/b767a307-8aae-455a-92ac-2e9d4adb4638" />
+
 * **Paso 3:** Abrir el nuevo presupuesto generado.
+
+<img width="1914" height="877" alt="image" src="https://github.com/user-attachments/assets/9e3d8ff8-939f-48af-8c85-e5bffba675a4" />
+
 * **Paso 4:** Verificar campo por campo: fornecedor, ítems (producto, cantidad, precio unitario, descuento), modalidad de frete, descuento general, condición de pago, observaciones y parcelas de pago.
 
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+<img width="1913" height="843" alt="image" src="https://github.com/user-attachments/assets/e67831f7-d9fa-418b-8e28-bd18018a6d60" />
+<img width="1909" height="810" alt="image" src="https://github.com/user-attachments/assets/d556df47-6a7d-432d-8b46-cc195ee91e57" />
 
 ---
 
@@ -160,20 +175,33 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-COM-03** | Generar el PDF de un **presupuesto** de compra y verificar que contiene: nombre del fornecedor, fecha de emisión, fecha de vencimiento, ítems con descripción/cantidad/precio unitario/subtotal, y el total general. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-COM-03** | Generar el PDF de un **presupuesto** de compra y verificar que contiene: nombre del fornecedor, fecha de emisión, fecha de vencimiento, ítems con descripción/cantidad/precio unitario/subtotal, y el total general. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** PDF descargado con todos los datos del presupuesto. Los totales coinciden con los mostrados en pantalla.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** PDF descargado con todos los datos del presupuesto. Los totales coinciden con los mostrados en pantalla.
 
 ##### Evidencia
 
 * **Paso 1:** Abrir un presupuesto de compra con al menos 2 ítems cargados.
+
+<img width="1902" height="814" alt="image" src="https://github.com/user-attachments/assets/a3c6fcab-20a4-445c-868f-c607ce465a3f" />
+
 * **Paso 2:** Ejecutar la acción "Gerar PDF".
+
+<img width="1909" height="834" alt="image" src="https://github.com/user-attachments/assets/a116b929-58b5-4340-b456-7648e20a5500" />
+
 * **Paso 3:** Abrir el PDF descargado y verificar: nombre del fornecedor, fechas de emisión y vencimiento.
+
+<img width="1841" height="822" alt="image" src="https://github.com/user-attachments/assets/c0ff2565-3c27-43f7-8d43-6656d1ac51b7" />
+
 * **Paso 4:** Verificar que cada ítem muestra descripción, cantidad, precio unitario y subtotal correcto.
+
+<img width="816" height="331" alt="image" src="https://github.com/user-attachments/assets/d04334be-0ea8-4c7e-b7da-e4ae13452531" />
+
 * **Paso 5:** Comparar el total del PDF con el total mostrado en pantalla.
 
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+<img width="1918" height="811" alt="image" src="https://github.com/user-attachments/assets/ce92b6bf-ed7b-4f06-a014-9e2766865a2d" />
+<img width="787" height="322" alt="image" src="https://github.com/user-attachments/assets/1c4d767f-dae6-4477-bd5d-4bae77602165" />
 
 ---
 
