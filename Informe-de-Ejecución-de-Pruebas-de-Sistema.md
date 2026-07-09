@@ -54,7 +54,7 @@ Este informe detalla los resultados de **39 casos de prueba** organizados en cin
 
 ### 3.3. Referencias
 
-- Plan de Pruebas de Sistema — Módulos Compras, Ventas y Estoque, v1.0 (08/07/2026).
+- Plan de Pruebas de Sistema — Módulos Compras, Ventas y Estoque.
 - Informe de Pruebas Unitarias y Funcionales — djangoSIGE (cobertura 98.73%).
 - Informe de Pruebas de Integración — djangoSIGE (13/13 casos exitosos).
 - Informe de Pruebas de Aceptación — djangoSIGE (68/72 casos exitosos).
