@@ -1,33 +1,77 @@
-# Plan de Pruebas de Sistema
+# Plan de Pruebas de Sistema — Mejorado
 ## Módulos: Compras, Ventas y Estoque (Inventario) — Sistema djangosige
+
+| | |
+|---|---|
+| **Proyecto** | djangosige (Sistema de Gestión Empresarial) |
+| **Versión del documento** | 3.0 |
+| **Fecha de elaboración** | 08/07/2026 |
+| **Estado** | Revisión |
+| **Módulos evaluados** | Compras, Ventas (Vendas), Estoque (Inventario) |
+
+> **Nota sobre esta versión:** Este plan es la tercera iteración del Plan de Pruebas de Sistema. Respecto a la versión anterior (v2.0), se realizó un cruce adicional contra el **Plan de Pruebas de Aceptación** y el **Plan de Pruebas de Seguridad**. El Plan de Seguridad está actualmente vacío, por lo que no generó exclusiones. Del Plan de Aceptación se identificaron **17 casos funcionales** que ya estaban cubiertos en los 72 casos de UAT ejecutados, y se eliminaron. El plan de sistema queda así concentrado en los escenarios que ningún otro nivel de prueba aborda: comportamientos observables únicamente en el sistema completo desplegado, que los planes de nivel inferior (Unitario/Funcional, Integración) y superior (Aceptación) no verifican.
+
+---
+
+## Tabla de trazabilidad de exclusiones
+
+La siguiente tabla documenta los 17 casos eliminados en esta versión por solapamiento con el Plan de Aceptación, para mantener la trazabilidad de decisiones entre iteraciones del plan.
+
+| Caso eliminado | Descripción | Cubierto en Aceptación por | Estado en UAT |
+| :--- | :--- | :--- | :--- |
+| PS-COM-05 | Convertir presupuesto vigente en pedido + herencia + estados | COM02-CPA-001, 003, 004, 006 | Exitoso |
+| PS-COM-06 | Intentar convertir presupuesto cancelado | COM02-CPA-002 | Exitoso |
+| PS-COM-07 | Generar PDF de pedido de compra | COM03-CPA-010 | Exitoso |
+| PS-COM-08 | Cancelar pedido de compra | COM03-CPA-004 | Exitoso |
+| PS-COM-10 | Recibir pedido con `movimentar_estoque = True` + impacto en stock | COM03-CPA-001 | Exitoso |
+| PS-COM-11 | Recibir pedido con `movimentar_estoque = False` | COM03-CPA-002 | Exitoso |
+| PS-VEN-06 | Convertir presupuesto venta en pedido + herencia + estados | VEN02-CPA-001, 003, 004, 006 | Exitoso |
+| PS-VEN-07 | Intentar convertir presupuesto venta cancelado | VEN02-CPA-002 | Exitoso |
+| PS-VEN-08 | Generar PDF de pedido de venta | VEN03-CPA-003 | Exitoso |
+| PS-VEN-09 | Cancelar pedido de venta | VEN02-CPA-007, VEN03-CPA-004 | Exitoso |
+| PS-EST-02 | Eliminar entrada de estoque + verificar reversión en `consultaestoque` | EST01-CPA-004 | Exitoso |
+| PS-EST-04 | Eliminar salida de estoque + verificar reversión | EST01-CPA-005 | Exitoso |
+| PS-EST-05 | Registrar transferencia entre locales + impacto en `consultaestoque` | EST01-CPA-003 | Exitoso |
+| PS-EST-06 | Eliminar transferencia + verificar reversión en ambos locales *(Riesgo #1)* | EST01-CPA-006 | **Exitoso** *(ver nota en sección 10)* |
+| PS-EST-09 | Consultar estoque con filtros combinados | EST02-CPA-005, 006, 007 | Exitoso |
+| PS-EST-10 | Eliminar local de estoque en uso (`PROTECT`) + mensaje al usuario | EST02-CPA-008 | Exitoso |
+| PS-INT-02 | Flujo completo presupuesto venta → pedido → salida de estoque | VEN03-CPA-001, 002 | Exitoso |
+
+> **Nota sobre PS-EST-06 (Riesgo #1):** El Plan de Aceptación ejecutó EST01-CPA-006 con resultado **Exitoso**, lo que indica que la reversión de stock al eliminar una transferencia funciona correctamente en la práctica. Esto reduce la probabilidad de este riesgo de "Media" a "Baja". Ver actualización en la sección 10.
+
+---
 
 ## 1. Introducción
 
-djangosige es un sistema de gestión empresarial (ERP) desarrollado en Django que administra los procesos comerciales de una empresa. Este plan de pruebas cubre tres módulos centrales y fuertemente interrelacionados:
+djangosige es un sistema de gestión empresarial (ERP) desarrollado en Django que administra los procesos comerciales de una empresa. Este plan cubre tres módulos centrales:
 
 - **Compras**: gestión de presupuestos y pedidos de compra a fornecedores, con conversión de presupuesto a pedido y recepción de mercadería.
-- **Ventas**: gestión de presupuestos y pedidos de venta a clientes, condiciones de pago y cálculo de impuestos de venta (ICMS/ICMS-ST/IPI/FCP).
-- **Estoque (Inventario)**: gestión de locales de estoque y de los movimientos de entrada, salida y transferencia, con actualización automática de existencias.
+- **Ventas**: gestión de presupuestos y pedidos de venta a clientes, condiciones de pago y cálculo de impuestos (ICMS/ICMS-ST/IPI/FCP).
+- **Estoque (Inventario)**: gestión de locales de estoque y movimientos de entrada, salida y transferencia, con actualización automática de existencias.
 
-Los tres módulos comparten un ciclo de negocio: una compra recibida genera una **entrada** de estoque; una venta despachada genera una **salida** de estoque; y el estoque puede moverse internamente mediante **transferencias** entre locales. Por esta razón, además de pruebas funcionales por módulo, este plan incluye pruebas de integración entre Compras–Estoque y Ventas–Estoque.
+Las pruebas de sistema se ejecutan **después** de las pruebas de integración y **antes** de las pruebas de aceptación. Su propósito es verificar que el sistema completo e integrado satisface los requisitos funcionales y no funcionales desde la perspectiva del usuario final, en un entorno réplica de producción.
 
-Este documento fue elaborado revisando directamente el código fuente disponible (modelos, formularios y rutas URL) de los tres módulos, por lo que los casos de prueba reflejan reglas de negocio reales identificadas en la implementación: cálculo de descuentos por valor fijo o porcentaje, cálculo de impuestos por ítem, estados de presupuestos y pedidos, señal de reversión de estoque al eliminar movimientos, y restricciones de integridad referencial, entre otras.
+**Posición de este plan en la estrategia de pruebas del proyecto:**
+
+```
+Pruebas Unitarias → Pruebas Funcionales → Pruebas de Integración → [SISTEMA] → Pruebas de Aceptación
+```
+
+Este plan cubre únicamente lo que ningún otro nivel puede verificar: el comportamiento observable del sistema como un todo operado por un usuario en la interfaz.
 
 ---
 
 ## 2. Objetivos
 
 ### 2.1 Objetivo general
-Verificar que los módulos de Compras, Ventas y Estoque del sistema djangosige cumplan con los requisitos funcionales definidos, garantizando la correcta gestión de presupuestos, pedidos, movimientos de estoque y sus respectivos cálculos e integraciones, antes de su paso a producción.
+Verificar que el sistema djangosige, desplegado en un entorno réplica de producción, cumple los requisitos funcionales y no funcionales para los módulos de Compras, Ventas y Estoque, desde la perspectiva del usuario final.
 
 ### 2.2 Objetivos específicos
-- Validar los flujos completos de presupuesto → pedido → recepción/despacho en Compras y Ventas.
-- Verificar la correcta gestión de los movimientos de estoque (entrada, salida y transferencia) y su impacto sobre las existencias.
-- Validar las reglas de cálculo de descuentos (valor fijo vs. porcentual) e impuestos (ICMS, IPI, ICMS-ST, FCP) en los ítems de compra y venta.
-- Confirmar que las transiciones de estado (Aberto, Realizado, Cancelado, Recebido, etc.) se comporten según lo esperado y de forma consistente.
-- Verificar la actualización automática del stock (`estoque_atual`) ante el alta y la eliminación de movimientos de estoque.
-- Identificar defectos, inconsistencias de datos o vacíos de validación antes de la liberación del sistema.
-- Validar las restricciones de integridad referencial (por ejemplo, locales de estoque protegidos contra eliminación si están en uso).
+- Validar flujos de negocio del ciclo de vida de documentos (ciclos de vida de presupuestos y pedidos: cancelar, copiar, PDF) que requieren el sistema completo para observar su resultado en la UI.
+- Verificar que la asociación cruzada entre módulos es visible y correcta para el usuario (pedido compra ↔ entrada de estoque, pedido venta ↔ salida de estoque).
+- Confirmar que la generación automática de cuotas desde condiciones de pago es observable y correcta en el formset de la UI.
+- Verificar el comportamiento del sistema ante condiciones no funcionales: tiempos de respuesta, volumen de datos, control de acceso por permisos, usabilidad de mensajes de error y compatibilidad de navegadores.
+- Identificar defectos que únicamente se manifiestan a nivel de sistema completo.
 
 ---
 
@@ -46,216 +90,236 @@ Verificar que los módulos de Compras, Ventas y Estoque del sistema djangosige c
 | RF-EST-01 | Estoque | Gestión de Movimientos de Estoque (Entrada, Salida, Transferencia) | Alta |
 | RF-EST-02 | Estoque | Gestión de Locales y Consulta de Estoque | Media |
 
-### 3.2 Dentro del alcance
-- Pruebas funcionales de los tres módulos a nivel de sistema (caja negra), incluyendo formularios, listados, filtros, generación de PDF y endpoints AJAX de consulta (`infocompra`, `infovenda`, `infocondpagamento`).
-- Pruebas de las reglas de cálculo incluidas en la gestión de presupuestos y pedidos (descuentos, impuestos, totales, rateo de costos).
-- Pruebas de transición de estados de presupuestos y pedidos.
-- Pruebas de integración entre Compras–Estoque y Ventas–Estoque.
-- Pruebas de validación de datos (campos obligatorios, valores mínimos/no negativos, formatos de fecha y decimal).
-- Pruebas de integridad referencial relacionadas con `LocalEstoque` (`on_delete=PROTECT`).
+### 3.2 Requisitos no funcionales cubiertos
 
-### 3.3 Fuera del alcance
-- Pruebas unitarias de código (responsabilidad del equipo de desarrollo).
-- Pruebas de carga, estrés y rendimiento.
-- Pruebas de penetración / seguridad ofensiva.
-- Módulos no provistos para este ciclo: Cadastro (Produto, Cliente, Fornecedor), autenticación y permisos de usuario, importación/exportación de XML de NF-e, módulo financiero/caja.
-- Compatibilidad exhaustiva multi-navegador/multi-dispositivo (se valida solo en el navegador definido en el ambiente de pruebas).
-- Localización en idiomas distintos a pt-BR, configurados en el sistema.
+| Código | Categoría | Descripción en el contexto del proyecto | Prioridad |
+| :--- | :--- | :--- | :--- |
+| RNF-REN | Rendimiento | Tiempos de respuesta de operaciones críticas: generación de PDF, consulta de estoque, carga de listados de pedidos | Alta |
+| RNF-VOL | Volumen | Comportamiento con grandes volúmenes: pedido con 30+ ítems, producto con 50+ movimientos acumulados, listado con 200 registros | Alta |
+| RNF-SEG | Seguridad | Control de acceso basado en permisos Django (`faturar_pedidocompra`, `consultar_estoque`); acceso a URLs sin autenticación | Alta |
+| RNF-USA | Usabilidad | Claridad de mensajes de error; feedback visual de operaciones; navegación entre pantallas | Media |
+| RNF-CON | Confiabilidad | Consistencia del estado del sistema ante sesión expirada, edición concurrente y operaciones con impacto inmediato en inventario | Media |
+| RNF-CFG | Configuración | Funcionamiento correcto en Chrome 120+, Firefox 122+, Edge 120+; resolución mínima 1366×768 | Media |
+
+**Categorías no incluidas y justificación:**
+
+| Categoría | Razón de exclusión |
+| :--- | :--- |
+| Estrés / Carga concurrente | Cubierto en Plan de Integración (PI-05). Prueba de carga formal fuera del presupuesto de este ciclo. |
+| Almacenamiento | Responsabilidad de infraestructura Docker, no de la aplicación. |
+| Compatibilidad con versiones anteriores | No hay versiones previas en producción. |
+| Instalación | Despliegue vía Docker validado como criterio de entrada. |
+| Confiabilidad MTBF | Requiere ejecución prolongada en producción, fuera del alcance. |
+| Recuperación ante fallos de hardware | Responsabilidad de la infraestructura. |
+| Mantenibilidad | Evaluada mediante revisión de código, no prueba dinámica. |
+| Documentación / Procedimiento | Plan de Aceptación y equipo de operaciones. |
+
+### 3.3 Dentro del alcance
+- Ciclos de vida completos de documentos (cancelar, copiar, generar PDF) operados desde la UI.
+- Verificación de la herencia completa de campos al copiar o convertir documentos.
+- Visualización de asociaciones cruzadas entre módulos en la UI (pedido ↔ movimiento de estoque).
+- Generación automática de cuotas desde condiciones de pago y su display en el formset.
+- Comportamiento ante condiciones no funcionales definidas en la sección 3.2.
+- Flujos de negocio completos cross-módulo que requieren el sistema íntegro desplegado.
+- Pruebas de regresión sobre casos críticos tras corrección de defectos.
+- Pruebas exploratorias sobre las zonas de riesgo de la sección 10.
+
+### 3.4 Fuera del alcance
+
+| Categoría de prueba | Plan que la cubre |
+| :--- | :--- |
+| Validaciones de formulario individuales, cálculos de fórmulas por ítem, `MinValueValidator`, CRUD básico, filtros de listado | Plan de Pruebas Unitarias y Funcionales |
+| Interfaces ORM/signals entre módulos, endpoints AJAX, rollback transaccional, trazabilidad de datos entre módulos | Plan de Pruebas de Integración |
+| Conversión presupuesto → pedido (ambos módulos), cancelar/copiar pedidos, PDFs de pedidos, recepción de pedidos con/sin stock, transferencias de estoque, reversión de movimientos, consulta de estoque con filtros, eliminación de locales en uso | Plan de Pruebas de Aceptación (72 casos ejecutados) |
+| Pruebas de penetración, auditoría de seguridad ofensiva | Plan de Pruebas de Seguridad (pendiente de desarrollo) |
+| Integración con SEFAZ (NF-e) | Fuera del alcance del proyecto |
+| Módulos Cadastro, autenticación de usuarios, módulo financiero/caja | Fuera de este ciclo |
 
 ---
 
 ## 4. Módulos a probar
 
-| Módulo | Funcionalidad | Vistas / Rutas relacionadas (referencia en `urls.py`) |
+| Módulo | Funcionalidad bajo prueba de sistema (única de este nivel) | Vistas / Rutas clave |
 | :--- | :--- | :--- |
-| **Compras** | Presupuestos de compra: alta, edición, listado, vencidos, vencen hoy, cancelar, copiar, generar PDF | `orcamentocompra/adicionar`, `/listaorcamentocompra`, `/editar`, `/vencidos`, `/hoje`, `cancelarorcamentocompra`, `copiarorcamentocompra`, `gerarpdforcamentocompra` |
-| **Compras** | Pedidos de compra: alta, edición, listado, atrasados, entrega hoy, cancelar, copiar, recibir, generar PDF, generar desde presupuesto | `pedidocompra/adicionar`, `/listapedidocompra`, `/editar`, `/atrasados`, `/hoje`, `cancelarpedidocompra`, `copiarpedidocompra`, `receberpedidocompra`, `gerarpedidocompra`, `gerarpdfpedidocompra` |
-| **Compras** | Consulta AJAX de datos de compra | `infocompra/` |
-| **Ventas** | Presupuestos de venta: alta, edición, listado, vencidos, vencen hoy, cancelar, copiar, generar PDF | `orcamentovenda/adicionar`, `/listaorcamentovenda`, `/editar`, `/vencidos`, `/hoje`, `cancelarorcamentovenda`, `copiarorcamentovenda`, `gerarpdforcamentovenda` |
-| **Ventas** | Pedidos de venta: alta, edición, listado, atrasados, entrega hoy, cancelar, copiar, generar desde presupuesto, generar PDF | `pedidovenda/adicionar`, `/listapedidovenda`, `/editar`, `/atrasados`, `/hoje`, `cancelarpedidovenda`, `copiarpedidovenda`, `gerarpedidovenda`, `gerarpdfpedidovenda` |
-| **Ventas** | Condiciones de pago: alta, edición, listado | `pagamento/adicionar`, `/listacondicaopagamento`, `/editar` |
-| **Ventas** | Consultas AJAX | `infovenda/`, `infocondpagamento/` |
-| **Estoque** | Locales de estoque: alta, edición, listado | `local/saida/adicionar`, `local/listalocal`, `local/editar` |
-| **Estoque** | Consulta de estoque (existencias actuales) | `consultaestoque/` |
-| **Estoque** | Movimientos: listado general, entradas, salidas, transferencias (alta, listado, detalle) | `movimentos/`, `movimento/adicionarentrada`, `/listaentradas`, `/editarentrada`, `movimento/adicionarsaida`, `/listasaidas`, `/editarsaida`, `movimento/adicionartransferencia`, `/listatransferencias`, `/editartransferencia` |
+| **Compras** | Ciclo de vida del presupuesto: cancelar + verificar bloqueo de conversión en UI, copiar + verificar herencia completa, generar PDF, formset de parcelas | `cancelarorcamentocompra`, `copiarorcamentocompra`, `gerarpdforcamentocompra`, `editarorcamentocompraview` |
+| **Compras** | Copiar un pedido de compra (no cubierto en aceptación) | `copiarpedidocompra` |
+| **Ventas** | Ciclo de vida del presupuesto de venta: cancelar + bloqueo UI, copiar + herencia, PDF de presupuesto (no pedido), `ind_final`, condición de pago + cuotas automáticas | `cancelarorcamentovenda`, `copiarorcamentovenda`, `gerarpdforcamentovenda`, `editarorcamentovendaview` |
+| **Ventas** | Copiar un pedido de venta (no cubierto en aceptación) | `copiarpedidovenda` |
+| **Estoque** | Entrada vinculada a pedido de compra + verificar asociación visible en UI; salida vinculada a pedido de venta + asociación visible; transferencia con mismo local (validación de riesgo); eliminar movimiento con producto sin control de estoque (edge case de riesgo) | `movimento/adicionarentrada`, `movimento/adicionarsaida`, `movimento/adicionartransferencia`, `detalharentradaestoqueview`, `detalharsaidaestoqueview` |
+| **Transversal** | Flujo completo presupuesto→pedido→recepción→estoque→eliminar entrada→reversión; flujo combinado entrada+salida+transferencia con consistencia matemática; cancelar pedido ya recibido; CondicaoPagamento cruzando Ventas→Compras | Múltiples vistas cruzadas |
 
 ---
 
 ## 5. Estrategia de pruebas
 
-Se aplicará una estrategia de pruebas funcionales de sistema, ejecutadas principalmente bajo el enfoque de **caja negra**, complementada con pruebas de **caja gris** en los puntos donde se conoce la lógica de negocio interna (cálculo de impuestos, señal de reversión de estoque), dado que esa información permite diseñar casos de prueba más efectivos.
+Las pruebas de sistema se ejecutan sobre el sistema completo desplegado en Docker Compose con PostgreSQL y WeasyPrint. El equipo interactúa **únicamente a través de la interfaz web**, sin acceso directo al código ni a la base de datos durante la ejecución.
 
-Tipos de prueba a aplicar:
+El propósito no es demostrar que el sistema funciona, sino identificar comportamientos incorrectos observables solo con el sistema íntegro, que los niveles inferiores de prueba y las pruebas de aceptación no pueden detectar por sus enfoques específicos.
 
-1. **Pruebas funcionales**: validan que cada funcionalidad (CRUD, listados, filtros, generación de PDF) se comporte según lo especificado.
-2. **Pruebas de reglas de negocio / cálculo**: validan fórmulas de descuento, impuestos, totales y rateo de costos.
-3. **Pruebas de transición de estados**: validan los cambios de estado de Presupuestos y Pedidos (Aberto → Realizado/Cancelado; Aberto → Recebido/Cancelado/Importado).
-4. **Pruebas de integración**: validan el flujo cruzado Compras→Estoque y Ventas→Estoque.
-5. **Pruebas de validación de datos**: campos obligatorios, valores no negativos, formatos de fecha/decimal.
-6. **Pruebas de integridad referencial**: eliminación de locales de estoque referenciados (`on_delete=PROTECT`).
-7. **Pruebas de regresión**: reejecución de casos críticos tras la corrección de defectos.
-8. **Pruebas exploratorias**: enfocadas en zonas de riesgo identificadas en el código (ver sección 11).
+Tipos de prueba aplicados en este nivel:
 
-No se incluyen pruebas unitarias automatizadas a nivel de código; el alcance es de sistema/funcional sobre el ambiente desplegado.
+1. **Pruebas de comportamiento de UI ante el ciclo de vida de documentos:** verificar que cancelar/copiar presupuestos y pedidos produce el estado correcto y la UI refleja las restricciones correspondientes.
+2. **Pruebas de herencia de datos entre documentos:** verificar que la copia o conversión preserva todos los campos relevantes (ítems, flete, descuento, condición de pago, parcelas).
+3. **Pruebas de salidas del sistema:** calidad y exactitud del contenido de PDFs generados.
+4. **Pruebas de asociaciones cruzadas visibles en UI:** movimientos de estoque vinculados correctamente a pedidos de compra/venta.
+5. **Pruebas de comportamiento ante condiciones no funcionales:** rendimiento, volumen, seguridad, usabilidad, confiabilidad, compatibilidad.
+6. **Pruebas de regresión** sobre casos críticos tras corrección de defectos.
+7. **Pruebas exploratorias** sobre zonas de riesgo de la sección 10.
 
 ---
 
 ## 6. Técnicas a utilizar
 
-| Técnica | Aplicación en este proyecto |
+| Técnica | Aplicación en este nivel |
 | :--- | :--- |
-| **Partición de equivalencia** | Clases válidas e inválidas para campos como cantidad, valor unitario y descuento (positivos vs. negativos); fechas (pasadas, futuras, hoy). |
-| **Análisis de valores límite** | Descuento = 0 y valor máximo; fecha de vencimiento exactamente igual a "hoy"; `MinValueValidator(0)` en campos decimales. |
-| **Pruebas basadas en transición de estados** | Presupuesto de Compra/Venta: `Aberto → Realizado / Cancelado`. Pedido de Compra: `Aberto → Realizado / Cancelado / Recebido / Importado por XML`. Pedido de Venta: `Aberto → Realizado / Cancelado`. |
-| **Tablas de decisión** | Cálculo de `subtotal` según `tipo_desconto` (0 = valor fijo, 1 = porcentual) combinado con presencia/ausencia de impuestos (ICMS, IPI, ICMS-ST, FCP). |
-| **Casos de uso / flujos de negocio** | Flujo completo presupuesto → pedido → recepción/despacho → impacto en estoque. |
-| **Pruebas de caja negra** | Sobre formularios, listados y generación de reportes PDF. |
-| **Pruebas de caja gris** | Sobre la señal `pre_delete` de reversión de estoque y sobre el cálculo interno de impuestos, donde se conoce la lógica del código fuente. |
-| **Pruebas exploratorias dirigidas por riesgo** | Sobre los puntos señalados en la sección 11 (Riesgos), como la reversión de stock en transferencias y el manejo de productos sin control de estoque. |
+| **Pruebas basadas en transición de estados** | Verificar que el estado post-cancelación bloquea correctamente acciones subsiguientes en la UI (la opción de convertir desaparece o está deshabilitada). |
+| **Casos de uso / flujos de negocio** | Flujo completo presupuesto → pedido → recepción/despacho → impacto en estoque → eliminación → reversión, operado por un usuario real en la interfaz. |
+| **Pruebas de caja negra** | Todo el catálogo se ejecuta desde la UI. El evaluador solo observa entradas y salidas del sistema. |
+| **Análisis de valores límite** | Pruebas de volumen (30 ítems exactos, 50 movimientos, 200 registros) y umbrales de rendimiento (tiempos en segundos). |
+| **Partición de equivalencia** | Pruebas de seguridad: usuario con permiso vs. sin permiso; autenticado vs. no autenticado. |
+| **Pruebas exploratorias dirigidas por riesgo** | Sobre los riesgos activos de la sección 10 (edge case `controlar_estoque=False`, mismo local en transferencia, herencia multi-tabla). |
+| **Observación de comportamiento de sistema** | Para usabilidad y confiabilidad: el evaluador registra si mensajes de error son claros, si la UI se recupera ante sesiones expiradas, si el estado del inventario es inmediatamente consistente. |
 
 ---
 
 ## 7. Casos de prueba
 
-A continuación se presenta el catálogo completo de casos de prueba a nivel de sistema. Para la ejecución formal se recomienda expandir cada caso en una ficha detallada con precondiciones, datos de prueba, pasos numerados, resultado esperado y postcondiciones. En el **Anexo A** se incluyen dos ejemplos de ese nivel de detalle como plantilla.
+El catálogo quedó en **39 casos** tras la depuración de tres niveles de solapamiento (Unitario/Funcional, Integración y Aceptación): 19 funcionales + 20 no funcionales. Cada caso incluye una columna que explica por qué es exclusivo de este nivel de prueba.
 
-### 7.1 Módulo Compras
+### 7.1 Módulo Compras — Flujos de sistema
 
 #### RF-COM-01 — Gestión de Presupuesto de Compra
 
-| ID | Caso de prueba | Tipo | Prioridad | Resultado esperado |
+| ID | Caso de prueba | Por qué es exclusivo de este nivel | Prioridad | Resultado esperado |
 | :-- | :-- | :-- | :-- | :-- |
-| CP-COM-01 | Crear presupuesto de compra con todos los datos obligatorios (fornecedor, fecha de emisión, al menos un ítem) | Funcional | Alta | El registro se crea con estado inicial "Aberto" y `valor_total` calculado correctamente. |
-| CP-COM-02 | Crear presupuesto de compra sin seleccionar fornecedor | Validación | Alta | El sistema rechaza el guardado e indica el campo obligatorio. |
-| CP-COM-03 | Crear presupuesto de compra sin agregar ningún ítem | Validación | Media | El sistema rechaza el guardado o advierte que no hay ítems. |
-| CP-COM-04 | Editar un presupuesto existente (fecha de vencimiento, descuento, observaciones) | Funcional | Alta | Los cambios se guardan y se reflejan en el listado y el detalle. |
-| CP-COM-05 | Agregar ítem con descuento tipo **valor fijo** y verificar el subtotal | Funcional | Alta | `subtotal = (cantidad × valor_unit) − desconto`; el total de la compra se actualiza. |
-| CP-COM-06 | Agregar ítem con descuento tipo **porcentual** y verificar el total sin descuento | Funcional | Alta | `total_sem_desconto = (subtotal × 100) / (100 − desconto)`, consistente con el porcentaje aplicado. |
-| CP-COM-07 | Ingresar valores negativos en cantidad, valor unitario o descuento de un ítem | Validación | Alta | El sistema rechaza el valor (`MinValueValidator(0)`). |
-| CP-COM-08 | Enviar el formulario dejando una fila de ítem sin producto seleccionado | Validación | Media | La fila vacía se descarta; no se genera un ítem inválido. |
-| CP-COM-09 | Listar presupuestos de compra **vencidos** (vencimiento anterior a hoy) | Funcional | Media | Solo se listan los presupuestos con `data_vencimento` anterior a la fecha actual. |
-| CP-COM-10 | Listar presupuestos de compra con vencimiento **igual a hoy** | Funcional | Media | Solo se listan los presupuestos con vencimiento igual a la fecha actual. |
-| CP-COM-11 | Generar PDF de un presupuesto de compra | Funcional | Media | Se genera un PDF descargable con los datos del presupuesto y sus ítems. |
-| CP-COM-12 | Cancelar un presupuesto de compra en estado "Aberto" | Funcional | Alta | El estado cambia a "Cancelado"; no puede convertirse en pedido. |
-| CP-COM-13 | Copiar un presupuesto cancelado o realizado | Funcional | Media | Se crea un nuevo presupuesto en estado "Aberto" con los mismos ítems y datos base. |
-| CP-COM-14 | Registrar y eliminar parcelas de pago de un presupuesto (formset de pagamento) | Funcional | Media | Las parcelas se agregan y eliminan correctamente, quedando asociadas al presupuesto. |
+| PS-COM-01 | Cancelar un presupuesto de compra en "Aberto" y verificar que la opción "Gerar Pedido de Compra" desaparece o está deshabilitada en la UI del detalle | UAT (COM01-CPA-006) verifica solo el cambio de estado. La verificación de que la acción de conversión deja de estar disponible en la UI requiere observar el renderizado completo del detalle del documento | Alta | Estado del presupuesto pasa a "Cancelado". La acción de conversión no está disponible en la interfaz. |
+| PS-COM-02 | Copiar un presupuesto cancelado o realizado y verificar que el nuevo documento hereda **todos** los campos: ítems con cantidades/precios, fornecedor, modalidad de frete, descuento y tipo de descuento, condición de pago, observaciones y parcelas de pago | UAT (COM01-CPA-005) verifica la copia básica. La verificación exhaustiva campo a campo de la herencia requiere abrir el nuevo documento y comparar cada dato con el original | Alta | Nuevo presupuesto en "Aberto". Todos los campos heredados son idénticos al original. Las parcelas de pago del original aparecen en el nuevo documento. |
+| PS-COM-03 | Generar el PDF de un **presupuesto** de compra y verificar que contiene: nombre del fornecedor, fecha de emisión, fecha de vencimiento, ítems con descripción/cantidad/precio unitario y subtotal, y el total general | UAT solo cubre PDF de **pedido** (COM03-CPA-010). No hay caso de PDF de `OrcamentoCompra` en el plan de aceptación | Media | PDF descargado con todos los datos del presupuesto. Los totales coinciden con los mostrados en pantalla. |
+| PS-COM-04 | Agregar parcelas de pago a un presupuesto de compra mediante el formset, guardar, reabrir y verificar que persisten; luego eliminar una parcela, guardar y verificar que desaparece | UAT (COM02-CPA-004) verifica herencia de parcelas durante conversión. Este caso verifica el ciclo agregar/persistir/eliminar sobre el formset del presupuesto directamente | Media | Las parcelas se guardan y persisten al reabrir el presupuesto. La parcela eliminada no aparece en la siguiente apertura. |
 
 #### RF-COM-02 — Conversión de Presupuesto a Pedido
 
-| ID | Caso de prueba | Tipo | Prioridad | Resultado esperado |
-| :-- | :-- | :-- | :-- | :-- |
-| CP-COM-15 | Generar un pedido de compra a partir de un presupuesto vigente | Funcional | Alta | Se crea un `PedidoCompra` enlazado al presupuesto de origen, con los mismos ítems y totales. El presupuesto pasa a estado "Realizado". |
-| CP-COM-16 | Intentar generar un pedido desde un presupuesto **ya cancelado** | Validación | Alta | El sistema bloquea la conversión; no se crea el pedido. |
-| CP-COM-17 | Verificar que el pedido generado desde presupuesto conserva el campo `orcamento` enlazado correctamente | Funcional | Alta | El `PedidoCompra.orcamento` apunta al presupuesto de origen; el campo se muestra deshabilitado en el formulario. |
+> Los casos de conversión (exitosa y bloqueada), herencia de datos y cambios de estado ya fueron cubiertos exitosamente en el Plan de Aceptación (COM02-CPA-001 al 008). No se agregan casos de este requisito en este plan.
 
 #### RF-COM-03 — Gestión de Pedidos de Compra
 
-| ID | Caso de prueba | Tipo | Prioridad | Resultado esperado |
+| ID | Caso de prueba | Por qué es exclusivo de este nivel | Prioridad | Resultado esperado |
 | :-- | :-- | :-- | :-- | :-- |
-| CP-COM-18 | Crear un pedido de compra directo, sin presupuesto de origen | Funcional | Alta | El pedido se crea con `orcamento` vacío/nulo. |
-| CP-COM-19 | Editar un pedido y verificar que los campos "status" y "orçamento" permanecen deshabilitados | Funcional | Media | Ambos campos se muestran pero no son editables desde el formulario (`disabled`). |
-| CP-COM-20 | Listar pedidos de compra **atrasados** (entrega vencida, pendiente de recepción) | Funcional | Media | Solo se listan los pedidos con `data_entrega` anterior a hoy y sin estado "Recebido". |
-| CP-COM-21 | Listar pedidos de compra con entrega programada para **hoy** | Funcional | Media | Solo se listan los pedidos con `data_entrega` igual a hoy. |
-| CP-COM-22 | Generar PDF de un pedido de compra | Funcional | Media | PDF generado con datos e ítems correctos. |
-| CP-COM-23 | Cancelar un pedido de compra en estado "Aberto" | Funcional | Alta | El estado cambia a "Cancelado". |
-| CP-COM-24 | Copiar un pedido cancelado o realizado | Funcional | Media | Se crea un nuevo pedido en estado "Aberto" con los mismos ítems y datos base. |
-| CP-COM-25 | Recibir un pedido de compra con `movimentar_estoque = True` | Funcional | Alta | El estado cambia a "Recebido"; se genera automáticamente una Entrada de Estoque con los ítems del pedido, incrementando el `estoque_atual` de cada producto en el local de destino. |
-| CP-COM-26 | Recibir un pedido de compra con `movimentar_estoque = False` | Funcional | Alta | El estado cambia a "Recebido" pero **no** se genera movimiento de estoque. |
-| CP-COM-27 | Consultar el endpoint AJAX `infocompra` con una compra existente | Funcional | Media | Retorna los datos de la compra de forma consistente con el registro almacenado. |
+| PS-COM-05 | Copiar un pedido de compra cancelado o realizado y verificar que el nuevo pedido hereda todos los ítems y datos base, con el campo `orcamento` vacío y estado "Aberto" | No existe ningún caso de "copiar pedido de compra" en el plan de aceptación | Media | Nuevo pedido en "Aberto", con ítems y datos idénticos al original. `orcamento` aparece sin valor (el pedido original puede o no haber tenido presupuesto asociado). |
 
 ---
 
-### 7.2 Módulo Ventas
+### 7.2 Módulo Ventas — Flujos de sistema
 
 #### RF-VEN-01 — Gestión de Presupuesto de Venta
 
-| ID | Caso de prueba | Tipo | Prioridad | Resultado esperado |
+| ID | Caso de prueba | Por qué es exclusivo de este nivel | Prioridad | Resultado esperado |
 | :-- | :-- | :-- | :-- | :-- |
-| CP-VEN-01 | Crear presupuesto de venta con todos los datos obligatorios (cliente, fecha de emisión, al menos un ítem) | Funcional | Alta | El registro se crea con estado inicial "Aberto" y `valor_total` calculado. |
-| CP-VEN-02 | Crear presupuesto de venta sin seleccionar cliente | Validación | Alta | El sistema rechaza el guardado e indica el campo obligatorio. |
-| CP-VEN-03 | Crear presupuesto de venta sin agregar ningún ítem | Validación | Media | El sistema rechaza el guardado o advierte que no hay ítems. |
-| CP-VEN-04 | Editar un presupuesto de venta existente | Funcional | Alta | Los cambios se guardan y se reflejan en el listado y el detalle. |
-| CP-VEN-05 | Agregar ítem con descuento tipo **valor fijo** y verificar subtotal e impuestos | Funcional | Alta | El subtotal y los campos de ICMS, IPI, ICMS-ST y FCP se calculan conforme a los porcentajes ingresados. |
-| CP-VEN-06 | Agregar ítem con descuento tipo **porcentual** y verificar el total sin descuento | Funcional | Alta | La lógica de porcentaje es consistente con `total_sem_desconto = (subtotal × 100) / (100 − desconto)`. |
-| CP-VEN-07 | Verificar el rateo de frete, despesas y seguro entre varios ítems | Funcional | Media | La suma de `valor_rateio_frete`, `valor_rateio_despesas` y `valor_rateio_seguro` por ítem coincide con el total de la venta. |
-| CP-VEN-08 | Ingresar valores negativos en cantidad, valor unitario o descuento de un ítem | Validación | Alta | Rechazado por `MinValueValidator(0)`. |
-| CP-VEN-09 | Enviar el formulario dejando una fila de ítem sin producto seleccionado | Validación | Media | La fila vacía se descarta; no se genera un ítem inválido. |
-| CP-VEN-10 | Listar presupuestos de venta **vencidos** | Funcional | Media | Solo se listan los presupuestos con vencimiento anterior a hoy. |
-| CP-VEN-11 | Listar presupuestos de venta con vencimiento **hoy** | Funcional | Media | Solo se listan los presupuestos con vencimiento igual a hoy. |
-| CP-VEN-12 | Generar PDF de un presupuesto de venta | Funcional | Media | PDF generado con datos e ítems correctos. |
-| CP-VEN-13 | Cancelar un presupuesto de venta en estado "Aberto" | Funcional | Alta | El estado cambia a "Cancelado". |
-| CP-VEN-14 | Copiar un presupuesto de venta cancelado o realizado | Funcional | Media | Se crea un nuevo presupuesto en estado "Aberto" con los mismos ítems. |
-| CP-VEN-15 | Crear condición de pago y asociarla a un presupuesto; verificar generación de parcelas | Funcional | Alta | Las parcelas generadas respetan `n_parcelas`, `dias_recorrencia` y `parcela_inicial`. |
-| CP-VEN-16 | Marcar "Consumidor final" (`ind_final`) en el presupuesto | Funcional | Media | El indicador se persiste correctamente y queda disponible para el cálculo fiscal y el PDF. |
+| PS-VEN-01 | Cancelar un presupuesto de venta en "Aberto" y verificar que la opción "Gerar Pedido de Venda" desaparece o está deshabilitada en la UI | UAT (VEN01-CPA-006) verifica cambio de estado. La verificación de la affordance de conversión en la UI requiere el sistema completo renderizando el detalle | Alta | Estado pasa a "Cancelado". La acción de conversión no está disponible en la interfaz. |
+| PS-VEN-02 | Copiar un presupuesto de venta cancelado o realizado y verificar herencia completa: ítems, cliente, transportadora, modalidad de frete, descuento, condición de pago y parcelas de cobro | UAT (VEN01-CPA-005) verifica copia básica, no la exhaustividad de la herencia de cada campo | Alta | Nuevo presupuesto en "Aberto" con todos los campos del original heredados y correctos. |
+| PS-VEN-03 | Generar el PDF de un **presupuesto** de venta y verificar que contiene: cliente, fecha de emisión, fecha de vencimiento, ítems con precios e impuestos, y total general | UAT solo cubre PDF de **pedido** (VEN03-CPA-003). No hay caso de PDF de `OrcamentoVenda` en el plan de aceptación | Media | PDF descargado con todos los datos del presupuesto de venta. Totales coinciden con la pantalla. |
+| PS-VEN-04 | Crear una condición de pago con `n_parcelas = 3`, `parcela_inicial = 30` días y `dias_recorrencia = 30`; asociarla a un presupuesto de venta y verificar que el sistema genera automáticamente las 3 cuotas con fechas y montos correctos en el formset de pagamento | No existe en el plan de aceptación un caso que verifique la generación automática de cuotas a partir de los parámetros de `CondicaoPagamento` desde la UI del presupuesto | Alta | El formset muestra exactamente 3 cuotas. Las fechas son: `fecha_emision + 30`, `+ 60`, `+ 90` días. La suma de las 3 cuotas equivale al valor total del presupuesto. |
+| PS-VEN-05 | Marcar `ind_final = True` ("Consumidor Final") en un presupuesto de venta, guardar, reabrir y verificar que el indicador sigue marcado | No existe en el plan de aceptación. Este campo tiene impacto fiscal en el cálculo de ICMS para consumidores finales de otro estado | Media | El campo "Consumidor Final" aparece marcado al reabrir el presupuesto. |
 
 #### RF-VEN-02 — Conversión de Presupuesto a Pedido de Venta
 
-| ID | Caso de prueba | Tipo | Prioridad | Resultado esperado |
-| :-- | :-- | :-- | :-- | :-- |
-| CP-VEN-17 | Generar un pedido de venta a partir de un presupuesto vigente | Funcional | Alta | Se crea `PedidoVenda` vinculado al presupuesto, con los mismos ítems y totales. El presupuesto pasa a estado "Realizado". |
-| CP-VEN-18 | Intentar generar un pedido desde un presupuesto **ya cancelado** | Validación | Alta | La conversión se bloquea; no se crea el pedido. |
-| CP-VEN-19 | Verificar que el pedido generado desde presupuesto conserva el campo `orcamento` enlazado correctamente | Funcional | Alta | `PedidoVenda.orcamento` apunta al presupuesto de origen; el campo se muestra deshabilitado en el formulario. |
+> Los casos de conversión exitosa, bloqueada y herencia de datos ya fueron cubiertos exitosamente en el Plan de Aceptación (VEN02-CPA-001 al 008). No se agregan casos de este requisito en este plan.
 
 #### RF-VEN-03 — Gestión de Pedidos de Venta
 
-| ID | Caso de prueba | Tipo | Prioridad | Resultado esperado |
+| ID | Caso de prueba | Por qué es exclusivo de este nivel | Prioridad | Resultado esperado |
 | :-- | :-- | :-- | :-- | :-- |
-| CP-VEN-20 | Crear un pedido de venta directo, sin presupuesto de origen | Funcional | Alta | El pedido se crea con `orcamento` vacío/nulo. |
-| CP-VEN-21 | Editar un pedido y verificar que "status" y "orçamento" permanecen deshabilitados | Funcional | Media | Ambos campos no son editables desde el formulario. |
-| CP-VEN-22 | Listar pedidos de venta **atrasados** | Funcional | Media | Solo se listan los pedidos con entrega vencida y pendientes. |
-| CP-VEN-23 | Listar pedidos de venta con entrega programada para **hoy** | Funcional | Media | Solo se listan los pedidos con `data_entrega` igual a hoy. |
-| CP-VEN-24 | Generar PDF de un pedido de venta | Funcional | Media | PDF generado con datos e ítems correctos. |
-| CP-VEN-25 | Cancelar un pedido de venta | Funcional | Alta | El estado cambia a "Cancelado". |
-| CP-VEN-26 | Copiar un pedido de venta cancelado o realizado | Funcional | Media | Se crea un nuevo pedido en estado "Aberto" con los mismos ítems. |
-| CP-VEN-27 | Crear y listar condiciones de pago (CRUD completo) | Funcional | Media | El CRUD funciona correctamente; las condiciones quedan disponibles para asociar a una venta. |
-| CP-VEN-28 | Consultar los endpoints AJAX `infovenda` e `infocondpagamento` | Funcional | Media | Retornan datos consistentes con la venta y la condición consultadas. |
+| PS-VEN-06 | Copiar un pedido de venta cancelado o realizado y verificar que el nuevo pedido hereda todos los ítems y datos base en estado "Aberto" | No existe ningún caso de "copiar pedido de venta" en el plan de aceptación | Media | Nuevo pedido en "Aberto" con ítems y datos idénticos al original. |
 
 ---
 
-### 7.3 Módulo Estoque (Inventario)
+### 7.3 Módulo Estoque — Flujos de sistema
 
 #### RF-EST-01 — Gestión de Movimientos de Estoque
 
-| ID | Caso de prueba | Tipo | Prioridad | Resultado esperado |
+| ID | Caso de prueba | Por qué es exclusivo de este nivel | Prioridad | Resultado esperado |
 | :-- | :-- | :-- | :-- | :-- |
-| CP-EST-01 | Registrar una entrada de estoque manual (tipo "Ajuste") | Funcional | Alta | Se crea el movimiento y el `estoque_atual` del producto se incrementa en la cantidad indicada. |
-| CP-EST-02 | Registrar una entrada de estoque del tipo "Entrada por pedido de compra" vinculada a un pedido | Funcional | Alta | El movimiento queda asociado al pedido de compra y al fornecedor correspondientes. |
-| CP-EST-03 | Listar entradas de estoque y ver el detalle de una de ellas | Funcional | Media | El detalle muestra ítems, cantidades y valores correctos. |
-| CP-EST-04 | Eliminar una entrada de estoque registrada y verificar reversión del stock | Funcional | Alta | El `estoque_atual` del producto se reduce automáticamente (vía señal `pre_delete`) en la cantidad que había sido sumada. |
-| CP-EST-05 | Registrar una salida de estoque manual (tipo "Ajuste") | Funcional | Alta | El `estoque_atual` del producto se reduce en la cantidad indicada. |
-| CP-EST-06 | Registrar una salida de estoque vinculada a un pedido de venta | Funcional | Alta | El movimiento queda asociado al pedido de venta correspondiente. |
-| CP-EST-07 | Listar salidas de estoque y ver el detalle de una de ellas | Funcional | Media | El detalle muestra ítems, cantidades y valores correctos. |
-| CP-EST-08 | Eliminar una salida de estoque registrada y verificar reversión del stock | Funcional | Alta | El `estoque_atual` del producto se incrementa automáticamente (reversión) en la cantidad que había sido restada. |
-| CP-EST-09 | Registrar una transferencia de estoque entre dos locales distintos | Funcional | Alta | El estoque del local origen disminuye y el del local destino aumenta en la cantidad transferida. |
-| CP-EST-10 | Intentar registrar una transferencia con el mismo local como origen y destino | Validación | Media | El sistema debe impedir o advertir la operación (caso de riesgo, ver sección 11). |
-| CP-EST-11 | Eliminar una transferencia de estoque y verificar la reversión en ambos locales | Funcional / Riesgo | Alta | Se verifica si el sistema revierte el ajuste correctamente en ambos locales (ver Riesgo #1 en sección 11). |
-| CP-EST-12 | Listar todos los movimientos de estoque | Funcional | Media | Se listan entradas, salidas y transferencias de forma unificada. |
-| CP-EST-13 | Seleccionar producto en un ítem de movimiento | Funcional | Media | El selector solo lista productos con `controlar_estoque = True`. |
-| CP-EST-14 | Enviar el formulario dejando una fila de ítem de movimiento sin producto | Validación | Media | La fila vacía se descarta sin generar error. |
-| CP-EST-15 | Registrar un movimiento con cantidad o valor unitario negativo | Validación | Alta | Rechazado por `MinValueValidator(0)`. |
-| CP-EST-16 | Eliminar un movimiento que contenga un producto con `controlar_estoque = False` | Validación / Edge case | Alta | El sistema no genera un error en tiempo de ejecución; la eliminación se maneja de forma controlada. |
+| PS-EST-01 | Registrar una entrada de estoque del tipo "Entrada por pedido de compra" vinculada a un pedido existente y verificar que el detalle de la entrada muestra correctamente el número del pedido de compra y el nombre del fornecedor | UAT (EST01-CPA-001) verifica entrada por **ajuste manual**. La verificación de la asociación cruzada Compras → Estoque visible en la UI del detalle del movimiento no tiene caso en aceptación | Alta | El detalle de la `EntradaEstoque` muestra el número del pedido de compra y el nombre del fornecedor enlazados y legibles. |
+| PS-EST-02 | Registrar una salida de estoque vinculada a un pedido de venta existente y verificar que el detalle de la salida muestra el número del pedido de venta correctamente | UAT (EST01-CPA-002) verifica salida por **ajuste manual**. La asociación Ventas → Estoque visible en el detalle de la salida no tiene caso en aceptación | Alta | El detalle de la `SaidaEstoque` muestra el número del pedido de venta enlazado y legible. |
+| PS-EST-03 | Intentar registrar una transferencia de estoque seleccionando el **mismo local** como origen y destino | No existe en aceptación. Es un caso de riesgo (#3 en este plan): el formulario no muestra evidencia de validación cruzada de este campo | Media | El sistema impide la operación o muestra un mensaje de error claro antes de guardar. Si no existe validación, documentar como defecto de prioridad media. |
+| PS-EST-04 | Eliminar un movimiento de estoque (entrada o salida) que incluye al menos un ítem de un producto con `controlar_estoque = False` y verificar que el sistema no genera un error HTTP 500 visible para el usuario | No existe en aceptación. Es el riesgo #2: la señal `pre_delete` opera aritméticamente sobre `estoque_atual`, que puede ser `None` para productos sin control | Alta | El movimiento se elimina sin error visible. El log del servidor no muestra excepción no controlada. Los demás productos del movimiento (con control de estoque) sí revierten correctamente. |
 
 #### RF-EST-02 — Gestión de Locales y Consulta de Estoque
 
-| ID | Caso de prueba | Tipo | Prioridad | Resultado esperado |
-| :-- | :-- | :-- | :-- | :-- |
-| CP-EST-17 | Crear un local de estoque con descripción válida | Funcional | Media | El registro se crea y aparece en el listado. |
-| CP-EST-18 | Crear un local de estoque sin descripción | Validación | Media | El sistema rechaza el guardado por campo obligatorio. |
-| CP-EST-19 | Editar la descripción de un local de estoque existente | Funcional | Media | Los cambios se guardan correctamente. |
-| CP-EST-20 | Consultar el estoque y verificar el `estoque_atual` por producto y local | Funcional | Alta | Las cantidades mostradas coinciden con la sumatoria de movimientos registrados. |
+> Los casos de consulta con filtros y eliminación de local en uso ya fueron cubiertos exitosamente en el Plan de Aceptación (EST02-CPA-005, 006, 007, 008). No se agregan casos de este requisito en esta sección.
 
 ---
 
-### 7.4 Pruebas de integración entre módulos
+### 7.4 Pruebas de flujos de negocio completos entre módulos
 
-| ID | Requisitos | Caso de prueba | Tipo | Prioridad | Resultado esperado |
+Estos casos verifican el ciclo de negocio completo desde la perspectiva del usuario en la UI. Se diferencian del Plan de Integración en que no prueban interfaces técnicas ORM/signals, sino el comportamiento observable del sistema completo.
+
+| ID | Requisitos | Caso de prueba | Por qué es exclusivo de este nivel | Prioridad | Resultado esperado |
 | :-- | :-- | :-- | :-- | :-- | :-- |
-| CP-INT-01 | RF-COM-02, RF-COM-03, RF-EST-01 | Flujo completo: presupuesto de compra → generación de pedido → recepción → entrada de estoque automática | Integración | Alta | Cada etapa refleja el estado correcto y el estoque final coincide con las cantidades recibidas. |
-| CP-INT-02 | RF-VEN-02, RF-VEN-03, RF-EST-01 | Flujo completo: presupuesto de venta → generación de pedido → salida de estoque asociada | Integración | Alta | El estoque se reduce correctamente al despachar la venta. |
-| CP-INT-03 | RF-EST-01, RF-EST-02 | Secuencia: entrada + salida + transferencia sobre el mismo producto; verificar saldo final en consulta de estoque | Integración | Alta | El saldo final en la consulta de estoque es matemáticamente consistente con todos los movimientos registrados. |
-| CP-INT-04 | RF-COM-03, RF-EST-01 | Intentar cancelar un pedido de compra que ya fue **recibido** (con movimiento de estoque generado) | Integración / Validación | Alta | El sistema impide la cancelación o, si la permite, revierte el estoque de forma consistente. |
-| CP-INT-05 | RF-EST-02 | Intentar eliminar un Local de Estoque referenciado por una compra, venta o movimiento (`on_delete=PROTECT`) | Integración / Validación | Media | El sistema impide la eliminación y muestra un mensaje de error de integridad referencial. |
-| CP-INT-06 | RF-VEN-01, RF-VEN-03, RF-COM-01, RF-COM-03 | Asociar una Condición de Pago (módulo Ventas) a una Compra (FK cruzada `Compra.cond_pagamento → vendas.CondicaoPagamento`) | Integración | Media | La relación cruzada entre módulos funciona correctamente; no se generan inconsistencias al modificar o eliminar la condición desde Ventas. |
+| PS-INT-01 | RF-COM-02, RF-COM-03, RF-EST-01, RF-EST-02 | Flujo completo desde la UI: crear presupuesto de compra → convertir a pedido → recibir pedido (`movimentar_estoque = True`) → verificar saldo en `consultaestoque` → eliminar la entrada de estoque generada → verificar que el saldo regresó al valor previo a la recepción | Este flujo de 5 pasos con verificación en cada etapa no existe como caso único en ningún plan. UAT (COM03-CPA-001) cubre recibir+stock y COM03-CPA-008 (eliminar pedido recibido + reversión) **falló** en aceptación, indicando que puede haber un defecto en ese flujo | Alta | Cada paso muestra el estado correcto. El saldo en `consultaestoque` tras la eliminación es idéntico al saldo previo a la recepción. Si hay discrepancia, documentar como defecto. |
+| PS-INT-03 | RF-EST-01, RF-EST-02 | Desde la UI: registrar una entrada manual (+30 unidades) + una salida manual (−10 unidades) + una transferencia entre locales (−5 unidades del local A, +5 del local B) sobre el mismo producto; verificar en `consultaestoque` que los saldos cumplen: `Local A = inicial + 30 − 10 − 5`, `Local B = inicial + 5` | No existe en aceptación como verificación matemática combinada de los tres tipos de movimiento. El Plan de Integración verifica esto a nivel ORM; aquí se verifica lo que el usuario ve en la UI | Alta | Los saldos en `consultaestoque` filtrados por local y producto cumplen exactamente la ecuación definida. |
+| PS-INT-04 | RF-COM-03, RF-EST-01 | Intentar cancelar, desde la UI, un pedido de compra que ya está en estado "Recebido" | UAT (COM03-CPA-008) verifica "Eliminación de Pedido Recibido y Reversión" y **falló**, lo que indica posible defecto en este flujo. Este caso es sobre cancelación (no eliminación), y tampoco existe en aceptación | Alta | El sistema bloquea la cancelación mostrando un mensaje claro, **o** si la permite, el saldo en `consultaestoque` se revierte correctamente. Si ninguna de las dos ocurre de forma controlada, documentar como defecto. |
+| PS-INT-05 | RF-VEN-01, RF-VEN-03, RF-COM-01, RF-COM-03 | Asociar una `CondicaoPagamento` creada en el módulo Ventas a una Compra; luego editar la descripción de esa condición desde Ventas y verificar que la Compra no muestra datos inconsistentes; finalmente intentar eliminar la condición y verificar que la Compra queda con el campo en `NULL` (y no con un error) | No existe en aceptación. Verifica la relación FK cruzada `Compra.cond_pagamento → vendas.CondicaoPagamento` con `SET_NULL`, un riesgo de acoplamiento entre módulos | Media | La compra muestra la condición actualizada tras la edición. Tras la eliminación, el campo aparece vacío sin mensajes de error. La compra sigue siendo accesible y editable. |
+
+---
+
+### 7.5 Pruebas no funcionales
+
+#### RNF-REN — Rendimiento
+
+Los umbrales son de referencia. Si el sistema supera un umbral, el evaluador documenta el tiempo real medido y lo registra como observación o defecto según el impacto operativo.
+
+| ID | Caso de prueba | Umbral de referencia | Prioridad | Resultado esperado |
+| :-- | :-- | :-- | :-- | :-- |
+| PS-REN-01 | Generar el PDF de un pedido de compra con 10 ítems; medir desde el clic en "Gerar PDF" hasta que el archivo está disponible | ≤ 5 segundos | Alta | El PDF se genera y descarga dentro del umbral. Si supera 5s, documentar el tiempo real. |
+| PS-REN-02 | Cargar la pantalla `consultaestoque` con 50 productos en base de datos; medir el tiempo de renderizado completo | ≤ 3 segundos | Alta | La pantalla carga completamente dentro del umbral. |
+| PS-REN-03 | Cargar el listado de pedidos de compra con 100 registros; medir el tiempo de carga de la página | ≤ 3 segundos | Media | El listado se renderiza dentro del umbral. Si supera, documentar. |
+| PS-REN-04 | Guardar un pedido de venta con 20 ítems (con campos de impuestos completos); medir el tiempo de respuesta del servidor hasta la redirección | ≤ 4 segundos | Media | La redirección ocurre dentro del umbral. |
+
+#### RNF-VOL — Volumen
+
+| ID | Caso de prueba | Prioridad | Resultado esperado |
+| :-- | :-- | :-- | :-- |
+| PS-VOL-01 | Crear un pedido de compra con exactamente **30 ítems** de productos distintos y guardarlo | Alta | El sistema guarda el pedido sin errores. Todos los ítems aparecen en el detalle y en el PDF generado. |
+| PS-VOL-02 | Crear un pedido de venta con exactamente **30 ítems** (con campos de impuestos completos en cada uno) y guardarlo | Alta | El sistema guarda el pedido sin errores ni truncamiento de datos. El total calculado es la suma correcta de todos los ítems. |
+| PS-VOL-03 | Sobre un mismo producto, registrar **50 movimientos de entrada** (vía fixtures) y consultar su saldo en `consultaestoque` | Alta | El saldo mostrado es la sumatoria exacta de todos los movimientos. La pantalla carga sin error ni timeout. |
+| PS-VOL-04 | Cargar el listado de movimientos de estoque con **200 registros** en base de datos | Media | El listado se renderiza correctamente. La paginación funciona si está implementada; de lo contrario, documentar el tiempo de carga. |
+
+#### RNF-SEG — Seguridad
+
+| ID | Caso de prueba | Prioridad | Resultado esperado |
+| :-- | :-- | :-- | :-- |
+| PS-SEG-01 | Acceder directamente a `/compras/receberpedidocompra/<id>/` con un usuario **sin** el permiso `faturar_pedidocompra` | Alta | El sistema devuelve HTTP 403 o redirige al login. La recepción no se ejecuta. |
+| PS-SEG-02 | Acceder directamente a `/estoque/consultaestoque/` con un usuario **sin** el permiso `consultar_estoque` | Alta | El sistema devuelve HTTP 403 o redirige al login. No se muestran datos de inventario. |
+| PS-SEG-03 | Sin iniciar sesión, acceder directamente a `/compras/orcamentocompra/listaorcamentocompra/` | Alta | El sistema redirige al login. Ningún dato de la aplicación es visible sin autenticación. |
+| PS-SEG-04 | Sin iniciar sesión, acceder directamente a `/estoque/movimentos/` | Alta | El sistema redirige al login. Ningún movimiento de inventario es visible. |
+| PS-SEG-05 | Con un usuario de solo lectura (sin permisos de escritura), intentar guardar un nuevo pedido de compra desde la UI | Media | El sistema rechaza el POST (403) o el formulario no procesa la operación. No se crea el pedido. |
+
+#### RNF-USA — Usabilidad
+
+| ID | Caso de prueba | Prioridad | Resultado esperado |
+| :-- | :-- | :-- | :-- |
+| PS-USA-01 | Guardar un presupuesto de compra sin seleccionar fornecedor; verificar el mensaje de error | Media | El mensaje identifica el campo "Fornecedor" como obligatorio, en lenguaje comprensible. No se muestra un traceback técnico. |
+| PS-USA-02 | Cancelar un presupuesto exitosamente; verificar que el sistema muestra feedback positivo antes de redirigir | Media | El usuario recibe un mensaje o banner de confirmación de la operación. No hay redirección silenciosa. |
+| PS-USA-03 | Navegar desde el listado de pedidos de compra al detalle de uno de ellos y volver al listado; verificar consistencia | Media | El listado no pierde el estado de navegación. Los estados de los pedidos son consistentes entre vistas. |
+| PS-USA-04 | Intentar eliminar un local de estoque en uso y verificar el mensaje de error mostrado al usuario | Media | El mensaje es claro y en lenguaje de negocio (no un error HTTP técnico o traceback de Django). El local no es eliminado. |
+
+#### RNF-CON — Confiabilidad
+
+| ID | Caso de prueba | Prioridad | Resultado esperado |
+| :-- | :-- | :-- | :-- |
+| PS-CON-01 | Con la sesión activa, forzar su expiración e intentar guardar un formulario de pedido de compra que estaba abierto | Media | El sistema redirige al login sin guardar datos parciales ni generar registros corruptos en la base de datos. |
+| PS-CON-02 | Abrir el formulario de un presupuesto en dos pestañas simultáneamente; editar y guardar en la primera; luego guardar en la segunda | Media | El sistema no genera registros duplicados. La segunda operación no sobrescribe silenciosamente la primera o muestra un aviso de conflicto. |
+| PS-CON-03 | Verificar el saldo en `consultaestoque` inmediatamente después de que la recepción de un pedido genere una entrada de estoque | Alta | El saldo es consistente desde la primera carga de la pantalla, sin necesidad de recargar manualmente. |
+
+#### RNF-CFG — Compatibilidad de navegadores
+
+| ID | Caso de prueba | Prioridad | Resultado esperado |
+| :-- | :-- | :-- | :-- |
+| PS-CFG-01 | Crear y guardar un presupuesto de compra completo (con datepicker y máscaras decimales) en **Chrome 120+** | Media | Todos los controles funcionan. El formulario se guarda sin errores. |
+| PS-CFG-02 | Mismo flujo en **Firefox 122+** | Media | Mismo resultado que en Chrome. |
+| PS-CFG-03 | Mismo flujo en **Edge 120+** | Media | Mismo resultado que en Chrome. |
+| PS-CFG-04 | Verificar el formulario de presupuesto y el listado de pedidos en resolución **1366×768 px** | Media | Sin desbordamiento horizontal. Todos los campos y botones son accesibles sin scroll horizontal. |
 
 ---
 
@@ -263,87 +327,76 @@ A continuación se presenta el catálogo completo de casos de prueba a nivel de 
 
 | Componente | Detalle |
 | :--- | :--- |
-| **Backend** | Django (proyecto djangosige), Python 3.x |
-| **Base de datos** | Base de datos de pruebas independiente de producción, con datos maestros precargados (fornecedores, clientes, productos, locales de estoque, condiciones de pago) |
-| **Locale del servidor** | Debe tener configurado un locale válido para `locale.setlocale(locale.LC_ALL, '')` (usado para formatear montos); de lo contrario el módulo puede fallar al iniciar |
-| **Navegador** | Última versión estable de Chrome y Firefox (validar formularios con datepicker y máscaras decimales) |
-| **Datos de prueba** | Set de productos con `controlar_estoque = True` y `False`, al menos 2 locales de estoque, fornecedores y clientes activos, condiciones de pago variadas |
-| **Generación de PDF** | Validar que el servicio/librería de generación de PDF esté disponible en el ambiente |
-| **Accesos** | Usuario(s) de prueba con permisos suficientes sobre los tres módulos, incluyendo `consultar_estoque` y `faturar_pedidocompra` |
-| **Aislamiento** | El ambiente debe permitir reiniciar/restaurar datos entre ciclos de prueba (rollback de base de datos o fixtures de Django) |
+| **Entorno de despliegue** | Docker Compose con contenedores independientes para Django y PostgreSQL |
+| **Backend** | Django 5.2, Python 3.12 |
+| **Base de datos** | PostgreSQL 18 (contenedor aislado, independiente de producción) |
+| **Generación de PDF** | WeasyPrint con `shared-mime-info` instalado en la imagen del contenedor |
+| **Locale del servidor** | Configuración obligatoria de locale válido para `locale.setlocale(locale.LC_ALL, '')`. Validar como criterio de entrada |
+| **Navegadores de prueba** | Google Chrome 120+, Mozilla Firefox 122+, Microsoft Edge 120+ |
+| **Resolución de pantalla** | Mínimo 1366×768 px |
+| **Datos de prueba** | Maestros precargados: fornecedores, clientes, productos (con y sin `controlar_estoque`), ≥ 2 locales de estoque, condiciones de pago variadas; fixtures adicionales para volumen: 50 productos, 200 movimientos |
+| **Usuarios de prueba** | (1) Administrador con todos los permisos; (2) Operativo sin `faturar_pedidocompra`; (3) Sin `consultar_estoque`; (4) Solo lectura sin escritura |
+| **Herramientas de medición** | DevTools del navegador (pestaña Network) para tiempos de respuesta |
+| **Aislamiento entre ciclos** | Restauración desde fixtures entre ciclos de prueba |
 
 ---
 
-## 9. Cronograma
+## 9. Criterios de entrada y salida
 
-Cronograma referencial de 6 semanas a partir del inicio del ciclo de pruebas. Las fechas deben ajustarse a la planificación real del proyecto.
+### 9.1 Criterios de entrada
 
-| Fase | Actividades | Inicio | Fin | Duración |
-| :--- | :--- | :--- | :--- | :--- |
-| 1. Planificación y diseño | Revisión de requisitos, detalle de casos de prueba, definición de datos de prueba | 22/06/2026 | 26/06/2026 | 1 semana |
-| 2. Preparación de ambiente | Configuración de ambiente, carga de datos maestros y fixtures | 29/06/2026 | 03/07/2026 | 1 semana |
-| 3. Ejecución — Compras | Ejecución de CP-COM-01 a CP-COM-27 | 06/07/2026 | 10/07/2026 | 1 semana |
-| 4. Ejecución — Ventas | Ejecución de CP-VEN-01 a CP-VEN-28 | 13/07/2026 | 17/07/2026 | 1 semana |
-| 5. Ejecución — Estoque e Integración | Ejecución de CP-EST-01 a CP-EST-20 y CP-INT-01 a CP-INT-06 | 20/07/2026 | 24/07/2026 | 1 semana |
-| 6. Regresión y cierre | Reejecución de casos tras corrección de defectos, informe final | 27/07/2026 | 31/07/2026 | 1 semana |
+- Plan de Pruebas Unitarias/Funcionales concluido: cobertura ≥ 85%, tasa de éxito ≥ 95%.
+- Plan de Pruebas de Integración concluido: sin defectos críticos abiertos en los flujos PI-01 a PI-07.
+- Sistema Django desplegado y estable en el entorno Docker de pruebas.
+- Base de datos inicializada con datos maestros y fixtures requeridos (incluyendo fixtures de volumen).
+- Locale del servidor validado como operativo.
+- WeasyPrint operativo (generación de un PDF de prueba).
+- Los cuatro perfiles de usuario de prueba creados con los permisos correspondientes.
+- Navegadores Chrome, Firefox y Edge disponibles con versiones mínimas requeridas.
+- Este plan aprobado por el responsable del proyecto.
 
----
+### 9.2 Criterios de salida
 
-## 10. Criterios de entrada y salida
-
-### 10.1 Criterios de entrada
-- Código de los tres módulos desplegado y estable en el ambiente de pruebas.
-- Plan de pruebas y catálogo de casos revisados y aprobados por el responsable del proyecto.
-- Base de datos de pruebas con datos maestros cargados (fornecedores, clientes, productos, locales, condiciones de pago).
-- Ambiente de pruebas configurado, accesible y con el locale del sistema operativo correctamente establecido.
-- Requisitos funcionales (sección 3.1) congelados y aprobados por el equipo funcional.
-
-### 10.2 Criterios de salida
-- 100% de los casos de prueba de prioridad **Alta** ejecutados.
-- Al menos 95% del total de casos de prueba ejecutados.
-- 0 defectos críticos o bloqueantes abiertos (en particular, sin inconsistencias de stock no resueltas).
-- Defectos de prioridad alta resueltos, o con plan de mitigación documentado y aceptado.
-- Informe de cierre de pruebas documentado y aprobado por los interesados.
+- 100% de los casos de prioridad **Alta** ejecutados.
+- Al menos 90% del total de casos ejecutados.
+- 0 defectos críticos o bloqueantes abiertos, en particular:
+  - Sin errores HTTP 500 no controlados expuestos al usuario.
+  - Sin accesos no autorizados posibles a URLs protegidas.
+  - Sin inconsistencias de stock observables en `consultaestoque`.
+- Todos los umbrales de rendimiento (RNF-REN) dentro del rango, o con plan de mitigación documentado para los que los superen.
+- Defectos de prioridad alta resueltos o con mitigación aceptada.
+- Informe de cierre elaborado y aprobado.
 
 ---
 
-## 11. Riesgos
+## 10. Riesgos
 
-| # | Riesgo | Origen en el código | Probabilidad | Impacto | Mitigación |
+| # | Riesgo | Probabilidad actualizada | Impacto | Mitigación | Notas de actualización |
 | :- | :--- | :--- | :--- | :--- | :--- |
-| 1 | La señal `pre_delete` que revierte el stock al eliminar un movimiento solo contempla `EntradaEstoque` y `SaidaEstoque`; no hay evidencia de que `TransferenciaEstoque` revierta ambos locales al eliminarse | `reajusta_estoque_produtos` en `movimento.py` — el bloque `else: return` no ejecuta ninguna reversión para transferencias | Media | Alto — inconsistencia de inventario silenciosa | Ejecutar CP-EST-11 como prueba dirigida y reportar como defecto si se confirma. |
-| 2 | La señal de reversión no valida si `produto.estoque_atual` es `None` para productos sin control de estoque, lo que puede causar una excepción aritmética en tiempo de ejecución al eliminar movimientos | `operation(produto.estoque_atual, item.quantidade)` sin guarda previa de `None` | Media | Medio — error HTTP 500 al eliminar movimientos con esos productos | Ejecutar CP-EST-16 dirigido a este escenario. |
-| 3 | Dependencia del locale del sistema operativo (`locale.setlocale(locale.LC_ALL, '')`) para formatear montos decimales; si el ambiente no tiene un locale válido configurado, el módulo falla en la importación | Presente en `compras/models`, `estoque/models` y `vendas/models` | Baja–Media | Alto — caída total del módulo | Validar configuración del locale como criterio de entrada antes de iniciar pruebas. |
-| 4 | No se evidencia validación explícita que impida registrar una transferencia con local origen igual a local destino, ni que impida que el stock quede en valores negativos en salidas o transferencias | `TransferenciaEstoqueForm` y `SaidaEstoqueForm` sin validación cruzada de locales ni de stock mínimo | Media | Medio — datos de inventario inconsistentes | Cubierto por CP-EST-10 y pruebas exploratorias de stock negativo. |
-| 5 | Herencia multi-tabla (`Compra → OrcamentoCompra / PedidoCompra`) puede generar registros huérfanos en la tabla padre si se interrumpe una operación de copia o conversión | `Compra.get_child()` lanza excepción si el registro existe en la tabla padre pero no en la hija | Baja | Medio — errores al listar o detallar registros afectados | Verificar integridad en las pruebas de copia y conversión (CP-COM-13, CP-COM-15, CP-VEN-14, CP-VEN-17). |
-| 6 | La relación cruzada entre módulos (Compras usa `CondicaoPagamento` definido en Ventas con `on_delete=SET_NULL`) incrementa el acoplamiento; modificaciones en Ventas pueden afectar datos de Compras de forma no evidente | `compras/models.Compra.cond_pagamento` → FK a `vendas.CondicaoPagamento` | Baja | Medio — pérdida silenciosa del dato de condición de pago en compras existentes | Cubierto por CP-INT-06; coordinar pruebas de regresión entre ambos módulos ante cambios en Ventas. |
-| 7 | Ausencia de pruebas automatizadas/unitarias incrementa la dependencia de las pruebas manuales de sistema para detectar regresiones en ciclos futuros | General — no se observan archivos de tests en el código provisto | Media | Medio — mayor costo de regresión en cada release | Mantener el catálogo de casos de este plan como suite de regresión base y evaluar su automatización progresiva. |
+| 1 | ~~Señal `pre_delete` no revierte `TransferenciaEstoque` al eliminar~~ | **Baja** *(actualizado)* | Alto | PS-EST-04 eliminado por solapamiento | El Plan de Aceptación ejecutó EST01-CPA-006 "Eliminación de Transferencia y reversión" con resultado **Exitoso**, lo que indica que la señal sí maneja transferencias correctamente. Riesgo reducido de Media a Baja. |
+| 2 | Señal de reversión falla con `estoque_atual = None` en productos sin control → posible HTTP 500 | **Media** | Medio | Ejecutar PS-EST-04 dirigido a este escenario | No existe caso equivalente en ningún plan anterior. Sigue siendo un riesgo activo. |
+| 3 | Locale del servidor no configurado → fallo al importar los módulos | **Baja-Media** | Alto | Criterio de entrada obligatorio | Validar antes de iniciar el ciclo. Si falla, suspender hasta resolución. |
+| 4 | Falta de validación para transferencia con mismo local origen/destino | **Media** | Medio | Ejecutar PS-EST-03 | No hay evidencia de validación cruzada en el formulario. Si no existe, reportar como defecto de prioridad media. |
+| 5 | Herencia multi-tabla (`Compra.get_child()`) puede generar registros huérfanos ante operaciones de copia interrumpidas | **Baja** | Medio | Observar durante PS-COM-02, PS-VEN-02 | Verificar que los listados y detalles de documentos copiados no generen errores. |
+| 6 | Eliminación de `CondicaoPagamento` desde Ventas pone en `NULL` datos de Compras sin notificar al usuario | **Baja** | Medio | Cubrir mediante PS-INT-05 | Documentar el comportamiento observado en la compra afectada. |
+| 7 | El flujo "Eliminar pedido recibido + reversión" **falló** en el Plan de Aceptación (COM03-CPA-008 = Fallido) | **Alta** | Alto | Cubrir mediante PS-INT-01 y PS-INT-04 | COM03-CPA-008 registró fallo en UAT, lo que sugiere un defecto real en la eliminación de pedidos recibidos o en la reversión de su impacto en el inventario. Estos casos deben ejecutarse con prioridad. |
+| 8 | Diferencias de configuración entre el entorno Docker de sistema y el entorno de desarrollo local pueden generar falsos positivos | **Media** | Medio | Documentar configuración exacta al inicio del ciclo | Verificar todos los criterios de entrada antes de la primera prueba. |
 
 ---
 
-## Anexo A — Ejemplos de caso de prueba detallado
+## Anexo A — Mapa de cobertura entre niveles de prueba
 
-### CP-COM-25 — Recibir pedido de compra con movimentar_estoque = True
+Esta tabla muestra exactamente qué aspecto de cada requisito es verificado en cada nivel, eliminando toda ambigüedad sobre dónde vive cada prueba.
 
-| Campo | Detalle |
-| :--- | :--- |
-| **Requisito** | RF-COM-03 |
-| **Precondiciones** | Existe un `PedidoCompra` en estado "Aberto", con al menos 2 ítems cargados, `movimentar_estoque = True`, asociado a un `local_dest` válido. |
-| **Datos de prueba** | Pedido #PC-1001, Producto A (cantidad 10), Producto B (cantidad 5), local destino "Depósito Central". Estoque previo Producto A = 20, Producto B = 8. |
-| **Pasos** | 1. Ingresar al detalle del pedido #PC-1001. 2. Ejecutar la acción "Receber pedido de compra". 3. Confirmar la operación. |
-| **Resultado esperado** | El estado del pedido cambia a "Recebido". Se crea automáticamente una `EntradaEstoque` con tipo "Entrada por pedido de compra", vinculada al pedido y al fornecedor. El `estoque_atual` del Producto A pasa a 30 y el del Producto B a 13 en "Depósito Central". |
-| **Postcondiciones** | El pedido no puede volver a recibirse. El movimiento de entrada queda visible en el listado de entradas de estoque. |
+| Requisito | Plan Unitario / Funcional | Plan Integración | Plan Aceptación | **Plan Sistema (este plan)** |
+| :--- | :--- | :--- | :--- | :--- |
+| RF-COM-01 | Fórmulas, validaciones de campo, CRUD básico, filtros de listado | — | COM01-CPA-001 al 010 (cancelar, copiar, vencimientos, descuento negativo) | Verificar que la opción de conversión desaparece en UI post-cancelación; herencia exhaustiva de campos al copiar; PDF de presupuesto (no pedido); persistencia del formset de pagamento |
+| RF-COM-02 | — | Interfaces ORM/signals de conversión | COM02-CPA-001 al 008 (conversión, herencia, estados) ✅ **completamente cubierto** | — *(sin casos en este plan)* |
+| RF-COM-03 | CRUD pedido, campos disabled, filtros | Flujo Compra→Inventario (ORM) | COM03-CPA-001 al 010 (recibir con/sin stock, PDF, cancelar, parcelas, atrasados) | Copiar pedido; flujo completo UI con reversión (PS-INT-01); cancelar pedido recibido (PS-INT-04); **+ volumen, rendimiento, seguridad** |
+| RF-VEN-01 | Fórmulas ICMS/IPI/rateo, validaciones | — | VEN01-CPA-001 al 008 (cancelar, copiar, vencimientos, descuento) | Verificar bloqueo conversión en UI; herencia exhaustiva; PDF de presupuesto venta; generación de cuotas automáticas; ind_final; **+ volumen, usabilidad** |
+| RF-VEN-02 | — | — | VEN02-CPA-001 al 008 (conversión, herencia, estados, cliente inactivo) ✅ **completamente cubierto** | — *(sin casos en este plan)* |
+| RF-VEN-03 | CRUD pedido, campos disabled, filtros | Flujo Ventas→Inventario (ORM), AJAX | VEN03-CPA-001 al 010 (con/sin stock, PDF, cancelar, flete, parcelas) | Copiar pedido venta; flujo PS-INT-05 (CondicaoPagamento cruzado); **+ rendimiento, seguridad** |
+| RF-EST-01 | Señal `pre_delete` (lógica de código) | Interfaces concurrentes, rollback, trazabilidad (PI-05, PI-06, PI-07) | EST01-CPA-001 al 010 (entradas/salidas/transferencias, reversiones, cantidad cero) | Asociación entrada→pedido compra visible en UI; asociación salida→pedido venta en UI; transferencia mismo local (riesgo); eliminar movimiento con producto sin control (riesgo); flujos combinados; **+ volumen** |
+| RF-EST-02 | — | Integridad referencial a nivel BD | EST02-CPA-001 al 008 (CRUD locales, consultas filtradas, eliminar local en uso) ✅ **completamente cubierto** | Mensaje de error claro al usuario al eliminar local en uso (ángulo de usabilidad); **+ usabilidad** |
 
----
-
-### CP-EST-11 — Eliminar transferencia y verificar reversión en ambos locales
-
-| Campo | Detalle |
-| :--- | :--- |
-| **Requisito** | RF-EST-01 |
-| **Precondiciones** | Existe una `TransferenciaEstoque` registrada: 15 unidades del Producto C desde "Depósito A" hacia "Depósito B". Estoque actual en "Depósito A" = 35, "Depósito B" = 15 (producto de esa transferencia). |
-| **Datos de prueba** | Transferencia #TRANSF-0045, Producto C, cantidad 15. |
-| **Pasos** | 1. Ingresar al listado de transferencias de estoque. 2. Seleccionar la transferencia #TRANSF-0045. 3. Ejecutar la eliminación y confirmar. |
-| **Resultado esperado** | El sistema elimina la transferencia. El `estoque_atual` del Producto C en "Depósito A" regresa a 50 (+15) y en "Depósito B" regresa a 0 (−15). **Nota:** este caso está marcado como riesgo #1; si la reversión no ocurre en ambos locales, se documenta como defecto. |
-| **Postcondiciones** | La transferencia ya no aparece en el listado. Los saldos de ambos locales son consistentes con el historial de movimientos restante. |
 
