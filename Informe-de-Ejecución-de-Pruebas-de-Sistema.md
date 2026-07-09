@@ -124,9 +124,9 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 ##### Evidencia
 
 * **Paso 1:** Navegar a Compras → Presupuestos de Compra y abrir un presupuesto en estado "Aberto".
-
+<p align="center">
 <img width="1915" height="816" alt="image" src="https://github.com/user-attachments/assets/5b7354ff-4585-4b48-9775-c88c3b0d0e81" />
-
+<p>
 * **Paso 2:** Ejecutar la acción "Cancelar Presupuesto" y confirmar.
 
 <img width="1914" height="816" alt="image" src="https://github.com/user-attachments/assets/bd6481ea-55d0-4a23-abc8-eb6657519c4b" />
