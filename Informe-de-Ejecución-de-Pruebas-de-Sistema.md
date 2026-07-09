@@ -124,7 +124,11 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 ##### Evidencia
 
 * **Paso 1:** Navegar a Compras → Presupuestos de Compra y abrir un presupuesto en estado "Aberto".
+
+<img width="1597" height="521" alt="image" src="https://github.com/user-attachments/assets/13d2d9d6-d764-4fcd-9104-3f5e3e7b6391" />
+
 * **Paso 2:** Ejecutar la acción "Cancelar Presupuesto" y confirmar.
+
 * **Paso 3:** Verificar el estado mostrado en el detalle del presupuesto.
 * **Paso 4:** Verificar que la opción "Gerar Pedido" no está disponible o está deshabilitada en la UI.
 
