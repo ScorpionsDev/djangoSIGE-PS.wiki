@@ -2150,25 +2150,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Salidas y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/406c0156-c842-40f1-9d83-a49630202d8c" alt="Captura">
 </p>
 
 * **Paso 2:** En la pestaña DATOS GENERALES, ingresar la fecha y seleccionar el Local de origen ("Almoxarifado Principal").
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/b51b137e-bccb-467b-9af9-e982a549dc30" alt="Captura">
 </p>
 
 * **Paso 3:** En la pestaña ARTICULOS, seleccionar el producto e ingresar la Cantidad `100.00`.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/3f5eaf37-c060-4d5d-83e5-bffbb2b3209f" alt="Captura">
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/82c5c3aa-5d80-41b0-8dab-5cc30df7148e" alt="Captura">
 </p>
 
 
@@ -2186,25 +2186,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Entradas y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/0019fe24-572f-438e-a042-06865789b11e" alt="Captura">
 </p>
 
 * **Paso 2:** Completar fecha. En la pestaña ARTICULOS, agregar un producto e ingresar la cantidad.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/87d627a5-3b5f-44f1-863f-1e1bdc84d3a1" alt="Captura">
 </p>
 
 * **Paso 3:** En la pestaña DATOS GENERALES, dejar en blanco el campo Local de destino.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/a64630ff-0475-4886-af19-91f07703767b" alt="Captura">
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/bf1c3737-889c-46de-bced-ebec301ea416" alt="Captura">
 </p>
 
 
@@ -2222,25 +2222,25 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Navegar al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Transferencias y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/b4cc3b0b-07f8-45cf-83b5-6ea2202043da" alt="Captura">
 </p>
 
 * **Paso 2:** Seleccionar el local de origen y de destino.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/bf2fab27-c144-40ec-aa38-fde4714140d9" alt="Captura">
 </p>
 
 * **Paso 3:** En la pestaña ARTICULOS, seleccionar el Producto y rellenar la cantidad con `0.00`.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/75ac1952-2cbf-4815-9099-072293961a20" alt="Captura">
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/231e37fd-6b16-4435-9fe7-1e55a5fd16bc" alt="Captura">
 </p>
 
 
@@ -2258,31 +2258,31 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Navegar al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Transferencias y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/4ae50cf9-efb4-4dae-91f6-6c307f66336f" alt="Captura">
 </p>
 
 * **Paso 2:** Seleccionar Local de origen ("Almoxarifado Principal") y Local de destino ("Depósito Secundario").
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/c35b7da5-371f-49ca-be32-5c43a9c8521c" alt="Captura">
 </p>
 
 * **Paso 3:** En la pestaña ARTICULOS, seleccionar el producto e ingresar la cantidad `10.00`.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/d82b0512-6df5-482f-a994-36fd5013b434" alt="Captura">
 </p>
 
 * **Paso 4:** Presionar el botón SALVAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/456076de-c6b2-4d50-ac66-60ad43cc9317" alt="Captura">
 </p>
 
 * **Paso 5:** Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar los saldos en ambos almacenes.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/85b3e25f-19cb-484e-b603-17086aa4a508" alt="Captura">
 </p>
 
 
@@ -2302,19 +2302,19 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Inventario, luego ingresar a Locales de inventario y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/8ed17d4d-29b0-4004-955c-782416f69eca" alt="Captura">
 </p>
 
 * **Paso 2:** Completar el campo Descripción (Descrição) con "Almacén de Repuestos".
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/50ae4d2e-eac4-4ec9-891f-410cf1b50a71" alt="Captura">
 </p>
 
 * **Paso 3:** Presionar el botón GUARDAR situado al final de la página.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/09441f1b-8e40-4ada-ac63-84c515cfc968" alt="Captura">
 </p>
 
 
@@ -2332,13 +2332,13 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Inventario, luego ingresar a Locales de inventario y presionar el botón AÑADIR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/c1c95320-36ab-4cb1-80da-addf1a90fd00" alt="Captura">
 </p>
 
 * **Paso 2:** Dejar en blanco el campo Descripción y pulsar el botón GUARDAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/44663ea0-c80c-4c1f-843c-02805283a5ef" alt="Captura">
 </p>
 
 
@@ -2356,13 +2356,13 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Inventario, luego ingresar a Locales de inventario y hacer clic en la fila de "Almacén de Repuestos".
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/3a9e7b93-9ba1-4a2b-993d-ddb9a0d798f3" alt="Captura">
 </p>
 
 * **Paso 2:** Cambiar el valor de la descripción a "Almacén Central de Repuestos" y presionar el botón GUARDAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/a6e5f86e-5d22-417f-a928-70ffacc59b11" alt="Captura">
 </p>
 
 
@@ -2380,13 +2380,13 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Inventario, luego ingresar a Consultar inventario.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/edd002ff-cd19-49a3-8009-570b14fdeb77" alt="Captura">
 </p>
 
 * **Paso 2:** Dejar los filtros en "Todos" y presionar el botón azul BUSCAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/04409c57-fdf9-4ab0-bccb-8f0dc6262131" alt="Captura">
 </p>
 
 
@@ -2404,19 +2404,19 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Inventario, luego ingresar a Consultar inventario.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/3b7a316c-63e5-4522-925e-649d5ddd89d0" alt="Captura">
 </p>
 
 * **Paso 2:** En el combo de búsqueda de Producto, seleccionar "Produto A".
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/bba4103d-8d63-4165-87a7-445e37333702" alt="Captura">
 </p>
 
 * **Paso 3:** Dejar el local en "Todos" y presionar el botón BUSCAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/3343f882-5df3-434e-8df5-68633ddaddcf" alt="Captura">
 </p>
 
 
@@ -2434,19 +2434,19 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Inventario, luego ingresar a Consultar inventario.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/5b2ba0fd-2c8c-41cd-b705-1b601cccb4e5" alt="Captura">
 </p>
 
 * **Paso 2:** Dejar el producto en "Todos" y en el combo Local seleccionar "Almoxarifado Principal".
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/82f42b37-7dec-4616-a462-d1a25e849931" alt="Captura">
 </p>
 
 * **Paso 3:** Presionar el botón BUSCAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/922e3462-82f1-4d30-801f-ba59ce165402" alt="Captura">
 </p>
 
 
@@ -2464,19 +2464,19 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Inventario, luego ingresar a Consultar inventario.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/5995e7ac-a2f5-42e3-a961-ca983081e41d" alt="Captura">
 </p>
 
 * **Paso 2:** En el combo Producto seleccionar "Produto A", y en el combo Local seleccionar "Almoxarifado Principal".
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/bdcdcd29-a38f-4b03-819e-5550c02b6766" alt="Captura">
 </p>
 
 * **Paso 3:** Presionar el botón BUSCAR.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/52454308-f0e6-4fcf-b0e8-24c86cf1d57c" alt="Captura">
 </p>
 
 
@@ -2494,19 +2494,19 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 * **Paso 1:** Ir al módulo de Inventario, luego ingresar a Locales de inventario.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/21729c77-a0c9-40c9-bce0-e7b41e183216" alt="Captura">
 </p>
 
 * **Paso 2:** Marcar la casilla de verificación al final de la fila del local "Almoxarifado Principal".
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/be0b876c-6bd0-4b38-b628-4831b69ff4d1" alt="Captura">
 </p>
 
 * **Paso 3:** Hacer clic en el botón de eliminar (icono de papelera roja) situado en la cabecera.
   
 <p align="center">
-  <img src="" alt="Captura">
+  <img src="https://github.com/user-attachments/assets/6b319401-ef85-44b1-9231-c1310308d5dc" alt="Captura">
 </p>
 
 
