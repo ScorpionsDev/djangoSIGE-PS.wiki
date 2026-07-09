@@ -1666,7 +1666,7 @@ Para asegurar la predictibilidad de las pruebas y el aislamiento de los saldos l
 ##### VEN03-CPA-004
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **VEN03-CPA-004** | Cancelar Pedido Facturado y Reversión. | Manual | Fallido| No se encontraron defectos |
+| **VEN03-CPA-004** | Cancelar Pedido Facturado y Reversión. | Manual | Fallido | No se encontró el botón de cancelar en el formulario |
 
 * **Resultado esperado:** El estado del pedido cambia a "Cancelado" y el stock en el almacén de origen aumenta a `23.00` unidades automáticamente.
 * **Resultado obtenido:** No se encontro el boton de cancelar al momento de ingresar al pedido facturado.
@@ -2519,9 +2519,9 @@ La ejecución de pruebas alcanzó el **100% de cobertura** sobre el diseño prev
 | Módulo | Casos Diseñados | Casos Ejecutados | Éxito | Fallo | Cobertura (%) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Compras** | 28 | 28 | 24 | 4 | 100.0% |
-| **Ventas** | 26 | 26 | 26 | 0 | 100.0% |
+| **Ventas** | 26 | 26 | 25 | 1 | 100.0% |
 | **Estoque** | 18 | 18 | 18 | 0 | 100.0% |
-| **Total** | **72** | **72** | **68** | **4** | **100.0%** |
+| **Total** | **72** | **72** | **67** | **5** | **100.0%** |
 
 ---
 
