@@ -517,7 +517,7 @@ Las pruebas se reanudarán cuando:
 | Inconsistencia de inventario | Media | Alta | Auditoría de movimientos |
 
 ---
-### 📌 Matriz de Pruebas de Integración (AJAX APIs)
+###  Matriz de Pruebas de Integración (AJAX APIs)
 
 | ID Prueba | Módulo | Endpoint (Vista) | Datos de Entrada (Payload) | Resultado Esperado (Validación JSON) |
 | :--- | :--- | :--- | :--- | :--- |
