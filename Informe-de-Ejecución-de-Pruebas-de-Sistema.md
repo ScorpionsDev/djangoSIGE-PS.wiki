@@ -588,15 +588,21 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 * **Paso 2:** Abrir el detalle de esa entrada en Estoque → Movimentos → Entradas.
 
-<img alt="image" src="https://github.com/user-attachments/assets/a8a6e0cc-e977-44d3-b96e-5c11350b946a" />
+<img alt="image" src="https://github.com/user-attachments/assets/614e2aa3-5ece-4042-a2cc-aa90dc00c26b" />
 
 * **Paso 3:** Ejecutar la eliminación del movimiento.
 
-<img width="925" height="417" alt="image" src="https://github.com/user-attachments/assets/3b013479-ed09-45a6-ac2c-9b1f6edf2085" />
-
+<img alt="image" src="https://github.com/user-attachments/assets/7912a332-67e1-4465-be41-89c748961a06" />
 
 * **Paso 4:** Verificar que no aparece ningún error HTTP en la pantalla del navegador.
+
+<img alt="image" src="https://github.com/user-attachments/assets/467840c4-6b3f-4d42-9d75-929b7cb0aecd" />
+
 * **Paso 5:** Verificar en el log del servidor (o en la consola de Docker) que no se generó una excepción no controlada.
+
+<img alt="image" src="https://github.com/user-attachments/assets/8df4dc4c-1bf4-42ba-a44b-b41b3b8ec35a" />
+<img alt="image" src="https://github.com/user-attachments/assets/553fe218-dd2e-4f7f-a37c-f8d1af5857c9" />
+
 
 <!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
 
