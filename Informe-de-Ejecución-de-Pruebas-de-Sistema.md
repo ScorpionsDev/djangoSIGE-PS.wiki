@@ -574,11 +574,11 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-EST-04** | Eliminar un movimiento de estoque (entrada o salida) que incluye al menos un ítem de un producto con `controlar_estoque = False` y verificar que el sistema no genera un error HTTP 500 visible para el usuario. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-EST-04** | Eliminar un movimiento de estoque (entrada o salida) que incluye al menos un ítem de un producto con `controlar_estoque = False` y verificar que el sistema no genera un error HTTP 500 visible para el usuario. | Manual | Fallido | Excepción no controlada. El registro de entrada no muestra productos con `controlar_estoque = False`. |
 
 * **Resultado esperado:** El movimiento se elimina sin error visible. El log del servidor no muestra excepción no controlada. Los productos con control de estoque revierten correctamente.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
-* **⚠ Nota:** Este caso corresponde al **Riesgo #2** del plan (edge case de `estoque_atual = None`). Si el sistema muestra error HTTP 500, reportar como **DEF-002**.
+* **Resultado obtenido:** El movimiento causa un error visible. El log del servidor muestra la excepción no controlada. El registro de entrada no muestra productos con `controlar_estoque = False`.
+* **Riesgo #2** del plan (edge case de `estoque_atual = None`). El sistema muestra error HTTP 500, reportar como **DEF-002**.
 
 ##### Evidencia
 
@@ -603,9 +603,6 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 <img alt="image" src="https://github.com/user-attachments/assets/8df4dc4c-1bf4-42ba-a44b-b41b3b8ec35a" />
 <img alt="image" src="https://github.com/user-attachments/assets/553fe218-dd2e-4f7f-a37c-f8d1af5857c9" />
 
-
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
-
 ---
 
 ### 6.4. Pruebas de Flujos de Negocio Completos entre Módulos
@@ -616,24 +613,49 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-INT-01** | Flujo completo desde la UI: crear presupuesto de compra → convertir a pedido → recibir pedido (`movimentar_estoque = True`) → verificar saldo en `consultaestoque` → eliminar la entrada de estoque generada → verificar que el saldo regresó al valor previo a la recepción. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-INT-01** | Flujo completo desde la UI: crear presupuesto de compra → convertir a pedido → recibir pedido (`movimentar_estoque = True`) → verificar saldo en `consultaestoque` → eliminar la entrada de estoque generada → verificar que el saldo regresó al valor previo a la recepción. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** Cada paso muestra el estado correcto en pantalla. El saldo en `consultaestoque` tras la eliminación es idéntico al saldo previo a la recepción.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
-* **⚠ Nota:** Este caso está relacionado con el **Riesgo #7** (COM03-CPA-008 **falló** en UAT — "Eliminación de Pedido Recibido y Reversión"). Ejecutar con especial atención.
+* **Resultado obtenido:** Cada paso muestra el estado correcto en pantalla. El saldo en `consultaestoque` tras la eliminación es idéntico al saldo previo a la recepción.
 
 ##### Evidencia
 
 * **Paso 1:** Registrar el saldo actual de un producto en Estoque → Consulta de Estoque. Anotar el valor.
+
+<img alt="image" src="https://github.com/user-attachments/assets/bcba67ba-ee04-4e3f-892a-efb4d9fdad2c" />
+
 * **Paso 2:** Crear un presupuesto de compra con ese producto (ej. cantidad = 15 unidades).
+
+<img alt="image" src="https://github.com/user-attachments/assets/b573385c-d515-4d60-a162-5e81c216434c" />
+<img alt="image" src="https://github.com/user-attachments/assets/70f84fc0-d059-4a4d-9334-553f732dfa1e" />
+
 * **Paso 3:** Convertir el presupuesto en pedido de compra (acción "Gerar Pedido").
+
+<img alt="image" src="https://github.com/user-attachments/assets/b4c2c39b-1643-49d3-9fdf-e4c20e7293c3" />
+<img alt="image" src="https://github.com/user-attachments/assets/ad0694c1-be58-4f2c-8751-ae8704890f96" />
+<img alt="image" src="https://github.com/user-attachments/assets/a149561b-6a36-43ec-a66e-8d1e18b792ec" />
+
 * **Paso 4:** Recibir el pedido con `movimentar_estoque = True` (acción "Receber Pedido").
+
+<img src="https://github.com/user-attachments/assets/8ca3dd2b-ae29-45ce-afa5-9bd0e30374c4" />
+<img alt="image" src="https://github.com/user-attachments/assets/f65bf7a3-63eb-4cd5-89f5-87a6ed963752" />
+<img alt="image" src="https://github.com/user-attachments/assets/72d0e9e1-f4b4-4a3a-8610-98442a15c99c" />
+
 * **Paso 5:** Volver a Consulta de Estoque y verificar que el saldo aumentó en 15 unidades.
+
+<img alt="image" src="https://github.com/user-attachments/assets/4dd9d3d3-8d7d-414f-b4e3-bd8bf5e150b2" />
+
 * **Paso 6:** Navegar a Estoque → Movimentos → Entradas y localizar la entrada generada automáticamente.
+
+<img alt="image" src="https://github.com/user-attachments/assets/91c286c0-ed6b-44d3-91d7-5cd9cc915833" />
+
 * **Paso 7:** Eliminar esa entrada de estoque.
+
+<img alt="image" src="https://github.com/user-attachments/assets/5c6d7a00-459c-451b-8127-e4be78eb1516" />
+
 * **Paso 8:** Volver a Consulta de Estoque y verificar que el saldo regresó al valor anotado en el Paso 1.
 
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/871cddfa-80a2-4fd1-8444-fd68f9cdb2e7" />
 
 ---
 
@@ -641,21 +663,35 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-INT-03** | Desde la UI: registrar una entrada manual (+30 unidades) + una salida manual (−10 unidades) + una transferencia entre locales (−5 unidades del Local A, +5 del Local B) sobre el mismo producto; verificar en `consultaestoque` que los saldos cumplen: `Local A = inicial + 30 − 10 − 5`, `Local B = inicial + 5`. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-INT-03** | Desde la UI: registrar una entrada manual (+30 unidades) + una salida manual (−10 unidades) + una transferencia entre locales (−5 unidades del Local A, +5 del Local B) sobre el mismo producto; verificar en `consultaestoque` que los saldos cumplen: `Local A = inicial + 30 − 10 − 5`, `Local B = inicial + 5`. | Manual | Exitoso | No se encontraron defectos |
 
-* **Resultado esperado:** Los saldos en `consultaestoque` filtrados por local y producto cumplen exactamente la ecuación definida.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado esperado:** Los saldos en `consultaestoque` filtrados por producto cumplen exactamente la ecuación definida.
+* **Resultado obtenido:** Los saldos en `consultaestoque` filtrados por producto cumplen exactamente la ecuación definida.
 
 ##### Evidencia
 
 * **Paso 1:** Registrar el saldo inicial del producto en el Local A y en el Local B (desde Consulta de Estoque). Anotar ambos valores.
-* **Paso 2:** Registrar una Entrada de Estoque (tipo Ajuste, +30 unidades) en el Local A para ese producto. Guardar.
-* **Paso 3:** Registrar una Salida de Estoque (tipo Ajuste, −10 unidades) desde el Local A. Guardar.
-* **Paso 4:** Registrar una Transferencia de Estoque: 5 unidades desde el Local A hacia el Local B. Guardar.
-* **Paso 5:** Ir a Consulta de Estoque, filtrar por producto y Local A. Verificar: `saldo = inicial_A + 30 − 10 − 5`.
-* **Paso 6:** Filtrar por producto y Local B. Verificar: `saldo = inicial_B + 5`.
 
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/51d8f8b6-4781-4761-ad7b-1609517a778e" />
+
+* **Paso 2:** Registrar una Entrada de Estoque (tipo Ajuste, +30 unidades) en el Local A para ese producto. Guardar.
+
+<img alt="image" src="https://github.com/user-attachments/assets/e025f35f-2375-4d0c-95b6-60903cecde51" />
+<img alt="image" src="https://github.com/user-attachments/assets/999ef3d6-321e-4bb9-9414-246183018d81" />
+
+* **Paso 3:** Registrar una Salida de Estoque (tipo Ajuste, −10 unidades) desde el Local A. Guardar.
+
+<img alt="image" src="https://github.com/user-attachments/assets/7e05fd71-d4e7-4a58-a407-4ce09dad7297" />
+<img alt="image" src="https://github.com/user-attachments/assets/4547f5e1-bf14-41ce-867c-36bfead67dc7" />
+
+* **Paso 4:** Registrar una Transferencia de Estoque: 5 unidades desde el Local A hacia el Local B. Guardar.
+
+<img alt="image" src="https://github.com/user-attachments/assets/80a4ead4-bcc9-4f91-913f-e10e7a5ff393" />
+<img alt="image" src="https://github.com/user-attachments/assets/51ad0a2d-d84d-4a33-9474-93407eeb145d" />
+
+* **Paso 5:** Ir a Consulta de Estoque, filtrar por producto. Verificar: `Local A: saldo = inicial_A + 30 − 10 − 5` y `Local B: saldo = inicial_B + 5`.
+
+<img alt="image" src="https://github.com/user-attachments/assets/edb65146-ab8c-4957-8c74-9c22e406c86f" />
 
 ---
 
@@ -663,21 +699,26 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-INT-04** | Intentar cancelar, desde la UI, un pedido de compra que ya está en estado "Recebido". | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-INT-04** | Intentar cancelar, desde la UI, un pedido de compra que ya está en estado "Recebido". | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** El sistema bloquea la cancelación mostrando un mensaje claro, **o** si la permite, el saldo en `consultaestoque` se revierte correctamente. Si ninguna de las dos ocurre de forma controlada, documentar como defecto.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** El sistema no permite la cancelación de un pedido de compra que ya está en estado "Recebido".
 * **⚠ Nota:** Este caso está relacionado con el **Riesgo #7** del plan. Prestar especial atención al comportamiento del inventario.
 
 ##### Evidencia
 
 * **Paso 1:** Localizar un pedido de compra en estado "Recebido" y anotar el saldo actual del producto en `consultaestoque`.
-* **Paso 2:** Abrir el detalle del pedido e intentar ejecutar la acción de cancelación.
-* **Paso 3 (Si el sistema bloquea):** Capturar el mensaje de error o advertencia mostrado al usuario.
-* **Paso 4 (Si el sistema permite):** Verificar en `consultaestoque` que el saldo se redujo correctamente (reversión de la entrada que generó la recepción).
-* **Paso 5 (Si no ocurre ninguna de las dos):** Capturar el estado del pedido y el saldo del inventario como evidencia del defecto.
 
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/5d23f144-02ef-436b-95aa-8effd0f1f47d" />
+<img alt="image" src="https://github.com/user-attachments/assets/06693853-77c4-4473-8b39-4e234279fa68" />
+
+* **Paso 2:** Abrir el detalle del pedido e intentar ejecutar la acción de cancelación.
+
+<img alt="image" src="https://github.com/user-attachments/assets/34211c56-1c7d-46d5-8ebd-2e8f3c2c8372" />
+
+* **Paso 3 (Si el sistema bloquea):** Capturar el mensaje de error o advertencia mostrado al usuario.
+
+<img alt="image" src="https://github.com/user-attachments/assets/7a409d63-b575-42f9-b538-8dcc7afc6619" />
 
 ---
 
@@ -685,22 +726,37 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-INT-05** | Asociar una `CondicaoPagamento` creada en el módulo Ventas a una Compra; luego editar la descripción de esa condición desde Ventas y verificar que la Compra no muestra datos inconsistentes; finalmente intentar eliminar la condición y verificar que la Compra queda con el campo en `NULL` y no con un error. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-INT-05** | Asociar una `CondicaoPagamento` creada en el módulo Ventas a una Compra; luego editar la descripción de esa condición desde Ventas y verificar que la Compra no muestra datos inconsistentes; finalmente intentar eliminar la condición y verificar que la Compra queda con el campo en `NULL` y no con un error. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** La compra muestra la condición actualizada tras la edición. Tras la eliminación, el campo aparece vacío sin mensajes de error. La compra sigue siendo accesible y editable.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
-* **⚠ Nota:** Este caso corresponde al **Riesgo #6** del plan (acoplamiento cruzado `Compra.cond_pagamento → vendas.CondicaoPagamento` con `SET_NULL`).
+* **Resultado obtenido:** La compra muestra la condición actualizada tras la edición. Tras la eliminación, el campo aparece vacío sin mensajes de error. La compra sigue siendo accesible y editable.
+* **Nota:** Este caso corresponde al **Riesgo #6** del plan (acoplamiento cruzado `Compra.cond_pagamento → vendas.CondicaoPagamento` con `SET_NULL`).
 
 ##### Evidencia
 
 * **Paso 1:** Crear una condición de pago en Ventas → Condiciones de Pago → Adicionar (ej. "Condición Test Sistema").
+
+<img alt="image" src="https://github.com/user-attachments/assets/0d6b9301-fff9-449e-a7d1-01dca8cc154f" />
+
 * **Paso 2:** Editar una Compra y asignarle esa condición de pago. Guardar.
+
+<img alt="image" src="https://github.com/user-attachments/assets/a3e47ec2-4c4c-4343-aa4d-95fea447d459" />
+
 * **Paso 3:** Volver a Ventas → Condiciones de Pago y editar la descripción de "Condición Test Sistema".
+
+<img alt="image" src="https://github.com/user-attachments/assets/b14f70e7-4df6-4d0c-b765-dc9f26bcc6fa" />
+
 * **Paso 4:** Abrir la Compra que tiene esa condición y verificar que no muestra errores ni datos inconsistentes.
+
+<img alt="image" src="https://github.com/user-attachments/assets/c2c00cd0-e49e-4fd0-a395-693c6cd3c371" />
+
 * **Paso 5:** Volver a Ventas → Condiciones de Pago y eliminar "Condición Test Sistema".
+
+<img alt="image" src="https://github.com/user-attachments/assets/a0d39e23-8279-4d70-aba7-cd297f7ea4e7" />
+
 * **Paso 6:** Abrir la Compra nuevamente y verificar que el campo de condición de pago aparece vacío (no un error).
 
-<!-- INSERTAR CAPTURAS DE CADA PASO AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/637dcdd8-e175-4619-af0b-1cdb8cbed5f3" />
 
 ---
 
@@ -714,21 +770,34 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Tiempo medido | Umbral |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **PS-REN-01** | Generar el PDF de un pedido de compra con 10 ítems; medir desde el clic en "Gerar PDF" hasta que el archivo está disponible para descarga. | Manual | PENDIENTE | `[COMPLETAR]` ms | ≤ 5 000 ms |
+| **PS-REN-01** | Generar el PDF de un pedido de compra con 10 ítems; medir desde el clic en "Gerar PDF" hasta que el archivo está disponible para descarga. | Manual | Exitoso | `229` ms | ≤ 5 000 ms |
 
 * **Resultado esperado:** El PDF se genera y descarga dentro de los 5 segundos. Si supera 5s, documentar el tiempo real.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** El PDF se genera y descarga en 229 ms, dentro de los 5 segundos.
 * **Herramienta:** DevTools del navegador → pestaña Network → columna "Time" de la respuesta al endpoint de generación de PDF.
 
 ##### Evidencia
 
 * **Paso 1:** Abrir DevTools (F12) → pestaña Network, activar captura.
+
+<img alt="image" src="https://github.com/user-attachments/assets/4863a76f-9b8c-4c1b-9263-b3b213128cd6" />
+
 * **Paso 2:** Abrir un pedido de compra con exactamente 10 ítems cargados.
+
+<img alt="image" src="https://github.com/user-attachments/assets/cf10cb83-2f0a-4b4b-999c-0e4ba451b4de" />
+
 * **Paso 3:** Hacer clic en "Gerar PDF".
+
+<img alt="image" src="https://github.com/user-attachments/assets/a66f1e1b-ac46-4584-aa29-37a26a26f0ac" />
+
 * **Paso 4:** Registrar el tiempo de respuesta de la solicitud en DevTools.
+
+<img alt="image" src="https://github.com/user-attachments/assets/e03b2471-996a-47a9-b0cd-e08cdd6df7ec" />
+<img alt="image" src="https://github.com/user-attachments/assets/c631eabb-c818-453f-9e5a-de8a5e8564a6" />
+
 * **Paso 5:** Verificar que el PDF está disponible y contiene los 10 ítems.
 
-<!-- INSERTAR CAPTURA DE DEVTOOLS Y DEL PDF AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/e8d13250-d66e-4e99-a7c5-3504191c74c6" />
 
 ---
 
