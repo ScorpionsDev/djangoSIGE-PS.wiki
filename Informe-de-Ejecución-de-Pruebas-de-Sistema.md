@@ -179,8 +179,8 @@ Las pruebas de sistema se ejecutaron de forma predominantemente manual, interact
 
 * **Paso 4:** Verificar campo por campo: fornecedor, ítems (producto, cantidad, precio unitario, descuento), modalidad de frete, descuento general, condición de pago, observaciones y parcelas de pago.
 
-<img width="1913" height="843" alt="image" src="https://github.com/user-attachments/assets/e67831f7-d9fa-418b-8e28-bd18018a6d60" />
-<img width="1909" height="810" alt="image" src="https://github.com/user-attachments/assets/d556df47-6a7d-432d-8b46-cc195ee91e57" />
+<img alt="image" src="https://github.com/user-attachments/assets/e67831f7-d9fa-418b-8e28-bd18018a6d60" />
+<img alt="image" src="https://github.com/user-attachments/assets/d556df47-6a7d-432d-8b46-cc195ee91e57" />
 
 ---
 
@@ -777,7 +777,7 @@ Las pruebas de sistema se ejecutaron de forma predominantemente manual, interact
 
 ##### PS-REN-01
 
-| ID | Descripción | Tipo | Estado | Tiempo medido | Umbral |
+| ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **PS-REN-01** | Generar el PDF de un pedido de compra con 10 ítems; medir desde el clic en "Gerar PDF" hasta que el archivo está disponible para descarga. | Automatizado (k6) | Exitoso | No se encontraron defectos |
 
@@ -794,7 +794,7 @@ Las pruebas de sistema se ejecutaron de forma predominantemente manual, interact
 
 ##### PS-REN-02
 
-| ID | Descripción | Tipo | Estado | Tiempo medido | Umbral |
+| ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **PS-REN-02** | Cargar la pantalla `consultaestoque` con 50 productos en base de datos; medir el tiempo de renderizado completo. | Automatizado (k6) | Exitoso | No se encontraron defectos |
 
@@ -831,7 +831,7 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 
 ##### PS-REN-03
 
-| ID | Descripción | Tipo | Estado | Tiempo medido | Umbral |
+| ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **PS-REN-03** | Cargar el listado de pedidos de compra con 100 registros en base de datos; medir el tiempo de carga de la página. | Automatizado (k6) | Exitoso | No se encontraron defectos |
 
@@ -847,7 +847,7 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 
 ##### PS-REN-04
 
-| ID | Descripción | Tipo | Estado | Tiempo medido | Umbral |
+| ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **PS-REN-04** | Guardar un pedido de venta con 20 ítems (con campos de impuestos completos); medir el tiempo de respuesta del servidor hasta la redirección. | Automatizado (k6) | Exitoso | No se encontraron defectos |
 
@@ -1256,19 +1256,28 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 
 | ID | Descripción | Navegador | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-CFG-01** | Crear y guardar un presupuesto de compra completo (con datepicker y máscaras decimales activas) en **Google Chrome 120+**. | Chrome 120+ | PENDIENTE | No se encontraron defectos |
+| **PS-CFG-01** | Crear y guardar un presupuesto de compra completo (con datepicker y máscaras decimales activas) en **Google Chrome 120+**. | Chrome 120+ | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** Todos los controles funcionan. El datepicker muestra el calendario. Las máscaras decimales aceptan el formato correcto. El formulario se guarda sin errores.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** Todos los controles funcionan. El datepicker muestra el calendario. Las máscaras decimales aceptan el formato correcto. El formulario se guarda sin errores.
 
 ##### Evidencia
 
 * **Paso 1:** Abrir Chrome y navegar a Compras → Adicionar Presupuesto de Compra.
+
+<img alt="image" src="https://github.com/user-attachments/assets/0186ac6a-7ebe-4086-9c07-109420436a7c" />
+
 * **Paso 2:** Completar el campo de fecha usando el datepicker. Capturar que el calendario aparece.
+
+<img alt="image" src="https://github.com/user-attachments/assets/8a0097bd-3a5c-483e-ac62-c769b7ffdc13" />
+
 * **Paso 3:** Completar campos decimales (descuento, flete) con valores decimales. Verificar la máscara.
+
+<img alt="image" src="https://github.com/user-attachments/assets/98b5c4a1-82d9-4f03-9253-44cc0343c8c2" />
+
 * **Paso 4:** Guardar y verificar el banner de confirmación.
 
-<!-- INSERTAR CAPTURAS AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/ebc332c3-1a87-488a-bd81-b0209b405e0d" />
 
 ---
 
@@ -1276,14 +1285,28 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 
 | ID | Descripción | Navegador | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-CFG-02** | Mismo flujo de PS-CFG-01 en **Mozilla Firefox 122+**. | Firefox 122+ | PENDIENTE | No se encontraron defectos |
+| **PS-CFG-02** | Mismo flujo de PS-CFG-01 en **Mozilla Firefox 122+**. | Firefox 122+ | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** Mismo resultado que en Chrome. Los controles de fecha y la máscara decimal son funcionales.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** Mismo resultado que en Chrome. Los controles de fecha y la máscara decimal son funcionales.
 
 ##### Evidencia
 
-<!-- INSERTAR CAPTURAS AQUÍ (mismos pasos que PS-CFG-01) -->
+* **Paso 1:** Abrir Firefox y navegar a Compras → Adicionar Presupuesto de Compra.
+
+<img alt="image" src="https://github.com/user-attachments/assets/b5abd578-49b9-42eb-9e2a-637fb735eddc" />
+
+* **Paso 2:** Completar el campo de fecha usando el datepicker. Capturar que el calendario aparece.
+
+<img alt="image" src="https://github.com/user-attachments/assets/d380b062-e0fc-4142-b544-47856f5cc50e" />
+
+* **Paso 3:** Completar campos decimales (descuento, flete) con valores decimales. Verificar la máscara.
+
+<img alt="image" src="https://github.com/user-attachments/assets/da20d564-973a-450d-b3c4-c87e9e233a5a" />
+
+* **Paso 4:** Guardar y verificar el banner de confirmación.
+
+<img alt="image" src="https://github.com/user-attachments/assets/a4bea32a-4a48-4fa4-a42f-15ac28ab5146" />
 
 ---
 
@@ -1291,14 +1314,28 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 
 | ID | Descripción | Navegador | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-CFG-03** | Mismo flujo de PS-CFG-01 en **Microsoft Edge 120+**. | Edge 120+ | PENDIENTE | No se encontraron defectos |
+| **PS-CFG-03** | Mismo flujo de PS-CFG-01 en **Microsoft Edge 120+**. | Edge 120+ | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** Mismo resultado que en Chrome y Firefox.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** Mismo resultado que en Chrome y Firefox.
 
 ##### Evidencia
 
-<!-- INSERTAR CAPTURAS AQUÍ (mismos pasos que PS-CFG-01) -->
+* **Paso 1:** Abrir Edge y navegar a Compras → Adicionar Presupuesto de Compra.
+
+<img alt="image" src="https://github.com/user-attachments/assets/319e96e3-c79b-4852-93a2-71a0ed3c37a1" />
+
+* **Paso 2:** Completar el campo de fecha usando el datepicker. Capturar que el calendario aparece.
+
+<img alt="image" src="https://github.com/user-attachments/assets/8cc01cd4-7b21-48be-86b6-53daa2bdae3e" />
+
+* **Paso 3:** Completar campos decimales (descuento, flete) con valores decimales. Verificar la máscara.
+
+<img alt="image" src="https://github.com/user-attachments/assets/23d669a9-493e-4a1c-b089-6d9975ffac08" />
+
+* **Paso 4:** Guardar y verificar el banner de confirmación.
+
+<img alt="image" src="https://github.com/user-attachments/assets/7c4dcd5d-9655-4201-b3c9-23af4ea97322" />
 
 ---
 
@@ -1306,18 +1343,25 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-CFG-04** | Verificar el formulario de presupuesto de compra y el listado de pedidos en resolución **1366×768 px**. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-CFG-04** | Verificar el formulario de presupuesto de compra y el listado de pedidos en resolución **1366×768 px**. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** Sin desbordamiento horizontal de contenido. Todos los campos y botones son accesibles sin scroll horizontal.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** Sin desbordamiento horizontal de contenido. Todos los campos y botones son accesibles sin scroll horizontal.
 
 ##### Evidencia
 
 * **Paso 1:** Ajustar la ventana del navegador a exactamente 1366×768 px (usar DevTools → dispositivo personalizado).
+
+<img alt="image" src="https://github.com/user-attachments/assets/b271dd05-2619-49bf-bb2f-74c3ab82b264" />
+
 * **Paso 2:** Navegar al formulario de Adicionar Presupuesto de Compra y verificar que no hay scroll horizontal.
+
+<img alt="image" src="https://github.com/user-attachments/assets/28f6a1b2-05f2-4133-a8ba-7bee0bbc145b" />
+<img alt="image" src="https://github.com/user-attachments/assets/4b49a57f-2330-4e0e-9a74-27fa6e31f20b" />
+
 * **Paso 3:** Navegar al listado de Pedidos de Compra y verificar lo mismo.
 
-<!-- INSERTAR CAPTURAS AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/a78955c6-b8d2-4a7b-bfd4-07d977268fc8" />
 
 ---
 
@@ -1332,11 +1376,11 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 | Estoque (PS-EST) | 4 | 0 | 0 | 0 | 0% |
 | Integración (PS-INT) | 4 | 0 | 0 | 0 | 0% |
 | Rendimiento (PS-REN) | 4 | 4 | 4 | 0 | 100% |
-| Volumen (PS-VOL) | 4 | 0 | 0 | 0 | 0% |
+| Volumen (PS-VOL) | 4 | 4 | 3 | 1 | 100% |
 | Seguridad (PS-SEG) | 5 | 0 | 0 | 0 | 0% |
 | Usabilidad (PS-USA) | 4 | 0 | 0 | 0 | 0% |
 | Confiabilidad (PS-CON) | 3 | 0 | 0 | 0 | 0% |
-| Compatibilidad (PS-CFG) | 4 | 0 | 0 | 0 | 0% |
+| Compatibilidad (PS-CFG) | 4 | 4 | 4 | 0 | 100% |
 | **Total** | **39** | **0** | **0** | **0** | **0%** |
 
 ### 7.2. Resumen por requisito funcional
@@ -1361,6 +1405,7 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 | DEF-001 | PS-EST-03 | Estoque | `[COMPLETAR si el sistema permite transferencia con mismo local origen/destino sin validación]` | Media | Media | Pendiente |
 | DEF-002 | PS-EST-04 | Estoque | `[COMPLETAR si el sistema genera HTTP 500 al eliminar movimiento con producto sin control de estoque]` | Alta | Alta | Pendiente |
 | DEF-003 | PS-INT-01 / PS-INT-04 | Compras / Estoque | `[COMPLETAR si se confirma el comportamiento incorrecto relacionado con COM03-CPA-008 (eliminar pedido recibido)]` | Alta | Alta | Pendiente |
+| DEF-004 | PS-VOL-03 | Estoque | Condición de carrera (lost update) en `Produto.estoque_atual` al procesar múltiples movimientos de entrada consecutivos y rápidos sobre el mismo producto. La actualización se calcula en memoria (`prod.estoque_atual = prod.estoque_atual + quantidade`) sin operación atómica a nivel de base de datos, provocando que escrituras concurrentes se sobrescriban entre sí. Reproducido con 50 peticiones sin pausa (pérdida total del incremento); no ocurre con pausas de 300ms o volúmenes bajos (5 peticiones). Puede además ocultar productos con stock real en `consultaestoque`, ya que esa vista filtra por `estoque_atual__gt=0`. | Alta | Alta | Pendiente |
 | `[DEF-XXX]` | `[ID de caso]` | `[Módulo]` | `[COMPLETAR con la descripción del defecto encontrado]` | `[Crítica / Alta / Media / Baja]` | `[Alta / Media / Baja]` | Pendiente |
 
 > Los defectos DEF-001, DEF-002 y DEF-003 están **pre-identificados como probables** a partir de los riesgos del plan. Si los casos correspondientes no presentan el comportamiento anómalo, estos registros deben cerrarse como "No reproducido".
@@ -1379,6 +1424,7 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 | 6 | Eliminación de `CondicaoPagamento` desde Ventas afecta datos de Compras | `[COMPLETAR: Sí / No]` | `[DEF-XXX o N/A]` | Verificar con PS-INT-05. |
 | 7 | COM03-CPA-008 **falló** en UAT (eliminar pedido recibido + reversión) | `[COMPLETAR: Sí / No]` | DEF-003 | Verificar con PS-INT-01 y PS-INT-04. **Prioridad Alta.** |
 | 8 | Diferencias de configuración entre Docker de sistema y entorno de desarrollo | `[COMPLETAR: Sí / No]` | `[DEF-XXX o N/A]` | Validar criterios de entrada antes de la primera prueba. |
+| 9 (nuevo, no contemplado en el plan) | Condición de carrera en actualización de `Produto.estoque_atual` bajo múltiples escrituras concurrentes/rápidas sobre el mismo producto | Sí | DEF-004 | Hallazgo emergente durante la ejecución de PS-VOL-03, no anticipado en el Plan de Pruebas original. Recomendable evaluar impacto similar sobre `ProdutoEstocado.quantidade` con mayor volumen, ya que comparte el mismo patrón de lectura-modificación-escritura no atómico. |
 
 ---
 
@@ -1401,4 +1447,5 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 - Recomendación sobre la incorporación de la validación de transferencia con mismo local (DEF-001) como mejora de regla de negocio.
 - Recomendación sobre la implementación del Plan de Pruebas de Seguridad (actualmente vacío), especialmente para los endpoints protegidos por permisos.
 - Evaluación de automatizar los casos de rendimiento (PS-REN) con una herramienta de medición formal (por ejemplo, Locust o k6) en ciclos futuros.
+- Aunque el listado de movimientos de estoque (`/estoque/movimentos/`) cuenta con paginación funcional del lado del cliente (DataTables.js) y buen rendimiento de servidor (p95=41.5ms con 307 registros), toda la data se transfiere en un único response (148 kB) en lugar de paginarse a nivel de query. Esto no representa un problema con el volumen actual, pero conviene monitorear el tamaño de payload si el volumen de movimientos crece significativamente en producción, ya que podría impactar el tiempo de carga inicial independientemente de la paginación visual.
 
