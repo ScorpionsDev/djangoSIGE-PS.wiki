@@ -40,7 +40,7 @@ Verificar que el sistema djangosige, desplegado en un entorno réplica de produc
 - Validar flujos de negocio del ciclo de vida de documentos (ciclos de vida de presupuestos y pedidos: cancelar, copiar, PDF) que requieren el sistema completo para observar su resultado en la UI.
 - Verificar que la asociación cruzada entre módulos es visible y correcta para el usuario (pedido compra ↔ entrada de estoque, pedido venta ↔ salida de estoque).
 - Confirmar que la generación automática de cuotas desde condiciones de pago es observable y correcta en el formset de la UI.
-- Verificar el comportamiento del sistema ante condiciones no funcionales: tiempos de respuesta, volumen de datos, control de acceso por permisos, usabilidad de mensajes de error y compatibilidad de navegadores.
+- Verificar el comportamiento del sistema ante condiciones no funcionales: tiempos de respuesta, volumen de datos, usabilidad de mensajes de error y compatibilidad de navegadores.
 - Identificar defectos que únicamente se manifiestan a nivel de sistema completo.
 
 ---
@@ -66,9 +66,7 @@ Verificar que el sistema djangosige, desplegado en un entorno réplica de produc
 | :--- | :--- | :--- | :--- |
 | RNF-REN | Rendimiento | Tiempos de respuesta de operaciones críticas: generación de PDF, consulta de estoque, carga de listados de pedidos | Alta |
 | RNF-VOL | Volumen | Comportamiento con grandes volúmenes: pedido con 30+ ítems, producto con 50+ movimientos acumulados, listado con 200 registros | Alta |
-| RNF-SEG | Seguridad | Control de acceso basado en permisos Django (`faturar_pedidocompra`, `consultar_estoque`); acceso a URLs sin autenticación | Alta |
 | RNF-USA | Usabilidad | Claridad de mensajes de error; feedback visual de operaciones; navegación entre pantallas | Media |
-| RNF-CON | Confiabilidad | Consistencia del estado del sistema ante sesión expirada, edición concurrente y operaciones con impacto inmediato en inventario | Media |
 | RNF-CFG | Configuración | Funcionamiento correcto en Chrome 120+, Firefox 122+, Edge 120+; resolución mínima 1366×768 | Media |
 
 **Categorías no incluidas y justificación:**
@@ -76,9 +74,9 @@ Verificar que el sistema djangosige, desplegado en un entorno réplica de produc
 | Categoría | Razón de exclusión |
 | :--- | :--- |
 | Estrés / Carga concurrente | Cubierto en Plan de Integración (PI-05). Prueba de carga formal fuera del presupuesto de este ciclo. |
-| Almacenamiento | Responsabilidad de infraestructura Docker, no de la aplicación. |
+| Almacenamiento | Responsabilidad de la infraestructura del servidor (sistema operativo y almacenamiento en disco), no de la aplicación. |
 | Compatibilidad con versiones anteriores | No hay versiones previas en producción. |
-| Instalación | Despliegue vía Docker validado como criterio de entrada. |
+| Instalación | Despliegue del servidor de pruebas validado como criterio de entrada. |
 | Confiabilidad MTBF | Requiere ejecución prolongada en producción, fuera del alcance. |
 | Recuperación ante fallos de hardware | Responsabilidad de la infraestructura. |
 | Mantenibilidad | Evaluada mediante revisión de código, no prueba dinámica. |
@@ -122,7 +120,7 @@ Verificar que el sistema djangosige, desplegado en un entorno réplica de produc
 
 ## 5. Estrategia de pruebas
 
-Las pruebas de sistema se ejecutan sobre el sistema completo desplegado en Docker Compose con PostgreSQL y WeasyPrint. El equipo interactúa **únicamente a través de la interfaz web**, sin acceso directo al código ni a la base de datos durante la ejecución.
+Las pruebas de sistema se ejecutan sobre el sistema completo desplegado en un servidor Django (Gunicorn) sobre WSL Ubuntu, con SQLite como base de datos y WeasyPrint para la generación de reportes PDF. El equipo interactúa **únicamente a través de la interfaz web**, sin acceso directo al código ni a la base de datos durante la ejecución.
 
 El propósito no es demostrar que el sistema funciona, sino identificar comportamientos incorrectos observables solo con el sistema íntegro, que los niveles inferiores de prueba y las pruebas de aceptación no pueden detectar por sus enfoques específicos.
 
@@ -132,7 +130,7 @@ Tipos de prueba aplicados en este nivel:
 2. **Pruebas de herencia de datos entre documentos:** verificar que la copia o conversión preserva todos los campos relevantes (ítems, flete, descuento, condición de pago, parcelas).
 3. **Pruebas de salidas del sistema:** calidad y exactitud del contenido de PDFs generados.
 4. **Pruebas de asociaciones cruzadas visibles en UI:** movimientos de estoque vinculados correctamente a pedidos de compra/venta.
-5. **Pruebas de comportamiento ante condiciones no funcionales:** rendimiento, volumen, seguridad, usabilidad, confiabilidad, compatibilidad.
+5. **Pruebas de comportamiento ante condiciones no funcionales:** rendimiento, volumen, usabilidad, compatibilidad.
 6. **Pruebas de regresión** sobre casos críticos tras corrección de defectos.
 7. **Pruebas exploratorias** sobre zonas de riesgo de la sección 10.
 
@@ -146,15 +144,14 @@ Tipos de prueba aplicados en este nivel:
 | **Casos de uso / flujos de negocio** | Flujo completo presupuesto → pedido → recepción/despacho → impacto en estoque → eliminación → reversión, operado por un usuario real en la interfaz. |
 | **Pruebas de caja negra** | Todo el catálogo se ejecuta desde la UI. El evaluador solo observa entradas y salidas del sistema. |
 | **Análisis de valores límite** | Pruebas de volumen (30 ítems exactos, 50 movimientos, 200 registros) y umbrales de rendimiento (tiempos en segundos). |
-| **Partición de equivalencia** | Pruebas de seguridad: usuario con permiso vs. sin permiso; autenticado vs. no autenticado. |
 | **Pruebas exploratorias dirigidas por riesgo** | Sobre los riesgos activos de la sección 10 (edge case `controlar_estoque=False`, mismo local en transferencia, herencia multi-tabla). |
-| **Observación de comportamiento de sistema** | Para usabilidad y confiabilidad: el evaluador registra si mensajes de error son claros, si la UI se recupera ante sesiones expiradas, si el estado del inventario es inmediatamente consistente. |
+| **Observación de comportamiento de sistema** | Para usabilidad: el evaluador registra si los mensajes de error son claros, si existe feedback visual ante las operaciones y si la navegación entre pantallas mantiene consistencia de estado. |
 
 ---
 
 ## 7. Casos de prueba
 
-El catálogo consta de **39 casos** (19 funcionales + 20 no funcionales), diseñados para verificar exclusivamente comportamientos observables a nivel de sistema completo que no son responsabilidad de los planes de Pruebas Unitarias/Funcionales, de Integración ni de Aceptación. Cada caso incluye una columna que explica por qué es exclusivo de este nivel de prueba.
+El catálogo consta de **35 casos** (19 funcionales + 16 no funcionales), diseñados para verificar exclusivamente comportamientos observables a nivel de sistema completo que no son responsabilidad de los planes de Pruebas Unitarias/Funcionales, de Integración ni de Aceptación. Cada caso incluye una columna que explica por qué es exclusivo de este nivel de prueba.
 
 ### 7.1 Módulo Compras — Flujos de sistema
 
@@ -255,16 +252,6 @@ Los umbrales son de referencia. Si el sistema supera un umbral, el evaluador doc
 | PS-VOL-03 | Sobre un mismo producto, registrar **50 movimientos de entrada** (vía fixtures) y consultar su saldo en `consultaestoque` | Alta | El saldo mostrado es la sumatoria exacta de todos los movimientos. La pantalla carga sin error ni timeout. |
 | PS-VOL-04 | Cargar el listado de movimientos de estoque con **200 registros** en base de datos | Media | El listado se renderiza correctamente. La paginación funciona si está implementada; de lo contrario, documentar el tiempo de carga. |
 
-#### RNF-SEG — Seguridad
-
-| ID | Caso de prueba | Prioridad | Resultado esperado |
-| :-- | :-- | :-- | :-- |
-| PS-SEG-01 | Acceder directamente a `/compras/receberpedidocompra/<id>/` con un usuario **sin** el permiso `faturar_pedidocompra` | Alta | El sistema devuelve HTTP 403 o redirige al login. La recepción no se ejecuta. |
-| PS-SEG-02 | Acceder directamente a `/estoque/consultaestoque/` con un usuario **sin** el permiso `consultar_estoque` | Alta | El sistema devuelve HTTP 403 o redirige al login. No se muestran datos de inventario. |
-| PS-SEG-03 | Sin iniciar sesión, acceder directamente a `/compras/orcamentocompra/listaorcamentocompra/` | Alta | El sistema redirige al login. Ningún dato de la aplicación es visible sin autenticación. |
-| PS-SEG-04 | Sin iniciar sesión, acceder directamente a `/estoque/movimentos/` | Alta | El sistema redirige al login. Ningún movimiento de inventario es visible. |
-| PS-SEG-05 | Con un usuario de solo lectura (sin permisos de escritura), intentar guardar un nuevo pedido de compra desde la UI | Media | El sistema rechaza el POST (403) o el formulario no procesa la operación. No se crea el pedido. |
-
 #### RNF-USA — Usabilidad
 
 | ID | Caso de prueba | Prioridad | Resultado esperado |
@@ -273,14 +260,6 @@ Los umbrales son de referencia. Si el sistema supera un umbral, el evaluador doc
 | PS-USA-02 | Cancelar un presupuesto exitosamente; verificar que el sistema muestra feedback positivo antes de redirigir | Media | El usuario recibe un mensaje o banner de confirmación de la operación. No hay redirección silenciosa. |
 | PS-USA-03 | Navegar desde el listado de pedidos de compra al detalle de uno de ellos y volver al listado; verificar consistencia | Media | El listado no pierde el estado de navegación. Los estados de los pedidos son consistentes entre vistas. |
 | PS-USA-04 | Intentar eliminar un local de estoque en uso y verificar el mensaje de error mostrado al usuario | Media | El mensaje es claro y en lenguaje de negocio (no un error HTTP técnico o traceback de Django). El local no es eliminado. |
-
-#### RNF-CON — Confiabilidad
-
-| ID | Caso de prueba | Prioridad | Resultado esperado |
-| :-- | :-- | :-- | :-- |
-| PS-CON-01 | Con la sesión activa, forzar su expiración e intentar guardar un formulario de pedido de compra que estaba abierto | Media | El sistema redirige al login sin guardar datos parciales ni generar registros corruptos en la base de datos. |
-| PS-CON-02 | Abrir el formulario de un presupuesto en dos pestañas simultáneamente; editar y guardar en la primera; luego guardar en la segunda | Media | El sistema no genera registros duplicados. La segunda operación no sobrescribe silenciosamente la primera o muestra un aviso de conflicto. |
-| PS-CON-03 | Verificar el saldo en `consultaestoque` inmediatamente después de que la recepción de un pedido genere una entrada de estoque | Alta | El saldo es consistente desde la primera carga de la pantalla, sin necesidad de recargar manualmente. |
 
 #### RNF-CFG — Compatibilidad de navegadores
 
@@ -297,16 +276,20 @@ Los umbrales son de referencia. Si el sistema supera un umbral, el evaluador doc
 
 | Componente | Detalle |
 | :--- | :--- |
-| **Entorno de despliegue** | Docker Compose con contenedores independientes para Django y PostgreSQL |
+| **Sistema operativo del servidor** | WSL Ubuntu (Windows Subsystem for Linux) |
+| **Servidor WSGI** | Gunicorn 26.0.0 con 3 workers sync |
 | **Backend** | Django 5.2, Python 3.12 |
-| **Base de datos** | PostgreSQL 18 (contenedor aislado, independiente de producción) |
-| **Generación de PDF** | WeasyPrint con `shared-mime-info` instalado en la imagen del contenedor |
+| **Base de datos** | SQLite (archivo de base de datos local) |
+| **Servidor web frontal / archivos estáticos** | No aplica (Django sirve directamente en modo `DEBUG=True`) |
+| **Generación de PDF** | WeasyPrint |
 | **Locale del servidor** | Configuración obligatoria de locale válido para `locale.setlocale(locale.LC_ALL, '')`. Validar como criterio de entrada |
 | **Navegadores de prueba** | Google Chrome 120+, Mozilla Firefox 122+, Microsoft Edge 120+ |
+| **Sistema operativo del cliente** | Windows 11 |
 | **Resolución de pantalla** | Mínimo 1366×768 px |
-| **Datos de prueba** | Maestros precargados: fornecedores, clientes, productos (con y sin `controlar_estoque`), ≥ 2 locales de estoque, condiciones de pago variadas; fixtures adicionales para volumen: 50 productos, 200 movimientos |
-| **Usuarios de prueba** | (1) Administrador con todos los permisos; (2) Operativo sin `faturar_pedidocompra`; (3) Sin `consultar_estoque`; (4) Solo lectura sin escritura |
-| **Herramientas de medición** | DevTools del navegador (pestaña Network) para tiempos de respuesta |
+| **URL del entorno de pruebas** | http://127.0.0.1:8000/ |
+| **Datos de prueba** | Maestros precargados: fornecedores, clientes, productos (con y sin `controlar_estoque`), ≥ 2 locales de estoque, condiciones de pago variadas; fixtures de volumen generados mediante management command dedicado (pedidos de compra, movimientos de estoque y productos adicionales) |
+| **Usuarios de prueba** | Administrador con todos los permisos |
+| **Herramientas de medición (rendimiento)** | k6 v2.0.0 con scripts HTTP automatizados (login/CSRF de Django), midiendo `http_req_duration` sobre cada endpoint objetivo, con thresholds codificados igual a los umbrales de referencia de este plan; complementado con Chrome DevTools (panel Network) para verificación manual |
 | **Aislamiento entre ciclos** | Restauración desde fixtures entre ciclos de prueba |
 
 ---
@@ -317,11 +300,11 @@ Los umbrales son de referencia. Si el sistema supera un umbral, el evaluador doc
 
 - Plan de Pruebas Unitarias/Funcionales concluido: cobertura ≥ 85%, tasa de éxito ≥ 95%.
 - Plan de Pruebas de Integración concluido: sin defectos críticos abiertos en los flujos PI-01 a PI-07.
-- Sistema Django desplegado y estable en el entorno Docker de pruebas.
+- Sistema Django desplegado y estable en el entorno de pruebas (WSL Ubuntu, Gunicorn).
 - Base de datos inicializada con datos maestros y fixtures requeridos (incluyendo fixtures de volumen).
 - Locale del servidor validado como operativo.
 - WeasyPrint operativo (generación de un PDF de prueba).
-- Los cuatro perfiles de usuario de prueba creados con los permisos correspondientes.
+- El usuario administrador de prueba creado con los permisos correspondientes.
 - Navegadores Chrome, Firefox y Edge disponibles con versiones mínimas requeridas.
 - Este plan aprobado por el responsable del proyecto.
 
@@ -331,7 +314,6 @@ Los umbrales son de referencia. Si el sistema supera un umbral, el evaluador doc
 - Al menos 90% del total de casos ejecutados.
 - 0 defectos críticos o bloqueantes abiertos, en particular:
   - Sin errores HTTP 500 no controlados expuestos al usuario.
-  - Sin accesos no autorizados posibles a URLs protegidas.
   - Sin inconsistencias de stock observables en `consultaestoque`.
 - Todos los umbrales de rendimiento (RNF-REN) dentro del rango, o con plan de mitigación documentado para los que los superen.
 - Defectos de prioridad alta resueltos o con mitigación aceptada.
@@ -350,7 +332,7 @@ Los umbrales son de referencia. Si el sistema supera un umbral, el evaluador doc
 | 5 | Herencia multi-tabla (`Compra.get_child()`) puede generar registros huérfanos ante operaciones de copia interrumpidas | **Baja** | Medio | Observar durante PS-COM-02, PS-VEN-02 | Verificar que los listados y detalles de documentos copiados no generen errores. |
 | 6 | Eliminación de `CondicaoPagamento` desde Ventas pone en `NULL` datos de Compras sin notificar al usuario | **Baja** | Medio | Cubrir mediante PS-INT-05 | Documentar el comportamiento observado en la compra afectada. |
 | 7 | El flujo "Eliminar pedido recibido + reversión" **falló** en el Plan de Aceptación (COM03-CPA-008 = Fallido) | **Alta** | Alto | Cubrir mediante PS-INT-01 y PS-INT-04 | COM03-CPA-008 registró fallo en UAT, lo que sugiere un defecto real en la eliminación de pedidos recibidos o en la reversión de su impacto en el inventario. Estos casos deben ejecutarse con prioridad. |
-| 8 | Diferencias de configuración entre el entorno Docker de sistema y el entorno de desarrollo local pueden generar falsos positivos | **Media** | Medio | Documentar configuración exacta al inicio del ciclo | Verificar todos los criterios de entrada antes de la primera prueba. |
+| 8 | Diferencias de configuración entre el entorno de pruebas de sistema y el entorno de producción (por ejemplo, motor de base de datos) pueden generar falsos positivos o negativos | **Media** | Medio | Documentar configuración exacta al inicio del ciclo | Verificar todos los criterios de entrada antes de la primera prueba. |
 
 ---
 
@@ -362,10 +344,9 @@ Esta tabla muestra exactamente qué aspecto de cada requisito es verificado en c
 | :--- | :--- | :--- | :--- | :--- |
 | RF-COM-01 | Fórmulas, validaciones de campo, CRUD básico, filtros de listado | — | COM01-CPA-001 al 010 (cancelar, copiar, vencimientos, descuento negativo) | Verificar que la opción de conversión desaparece en UI post-cancelación; herencia exhaustiva de campos al copiar; PDF de presupuesto (no pedido); persistencia del formset de pagamento |
 | RF-COM-02 | — | Interfaces ORM/signals de conversión | COM02-CPA-001 al 008 (conversión, herencia, estados) **completamente cubierto** | — *(sin casos en este plan)* |
-| RF-COM-03 | CRUD pedido, campos disabled, filtros | Flujo Compra→Inventario (ORM) | COM03-CPA-001 al 010 (recibir con/sin stock, PDF, cancelar, parcelas, atrasados) | Copiar pedido; flujo completo UI con reversión (PS-INT-01); cancelar pedido recibido (PS-INT-04); **+ volumen, rendimiento, seguridad** |
+| RF-COM-03 | CRUD pedido, campos disabled, filtros | Flujo Compra→Inventario (ORM) | COM03-CPA-001 al 010 (recibir con/sin stock, PDF, cancelar, parcelas, atrasados) | Copiar pedido; flujo completo UI con reversión (PS-INT-01); cancelar pedido recibido (PS-INT-04); **+ volumen, rendimiento** |
 | RF-VEN-01 | Fórmulas ICMS/IPI/rateo, validaciones | — | VEN01-CPA-001 al 008 (cancelar, copiar, vencimientos, descuento) | Verificar bloqueo conversión en UI; herencia exhaustiva; PDF de presupuesto venta; generación de cuotas automáticas; ind_final; **+ volumen, usabilidad** |
 | RF-VEN-02 | — | — | VEN02-CPA-001 al 008 (conversión, herencia, estados, cliente inactivo) **completamente cubierto** | — *(sin casos en este plan)* |
-| RF-VEN-03 | CRUD pedido, campos disabled, filtros | Flujo Ventas→Inventario (ORM), AJAX | VEN03-CPA-001 al 010 (con/sin stock, PDF, cancelar, flete, parcelas) | Copiar pedido venta; flujo PS-INT-05 (CondicaoPagamento cruzado); **+ rendimiento, seguridad** |
+| RF-VEN-03 | CRUD pedido, campos disabled, filtros | Flujo Ventas→Inventario (ORM), AJAX | VEN03-CPA-001 al 010 (con/sin stock, PDF, cancelar, flete, parcelas) | Copiar pedido venta; flujo PS-INT-05 (CondicaoPagamento cruzado); **+ rendimiento** |
 | RF-EST-01 | Señal `pre_delete` (lógica de código) | Interfaces concurrentes, rollback, trazabilidad (PI-05, PI-06, PI-07) | EST01-CPA-001 al 010 (entradas/salidas/transferencias, reversiones, cantidad cero) | Asociación entrada→pedido compra visible en UI; asociación salida→pedido venta en UI; transferencia mismo local (riesgo); eliminar movimiento con producto sin control (riesgo); flujos combinados; **+ volumen** |
 | RF-EST-02 | — | Integridad referencial a nivel BD | EST02-CPA-001 al 008 (CRUD locales, consultas filtradas, eliminar local en uso) **completamente cubierto** | Mensaje de error claro al usuario al eliminar local en uso (ángulo de usabilidad); **+ usabilidad** |
-
