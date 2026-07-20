@@ -1109,19 +1109,29 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-USA-01** | Guardar un presupuesto de compra sin seleccionar fornecedor; verificar que el mensaje de error sea claro y esté ubicado próximo al campo que lo causa. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-USA-01** | Guardar un presupuesto de compra sin seleccionar Proveedor; verificar que el mensaje de error sea claro y esté ubicado próximo al campo que lo causa. | Manual | Exitoso | No se encontraron defectos |
 
-* **Resultado esperado:** El mensaje identifica el campo "Fornecedor" como obligatorio, en lenguaje comprensible. No se muestra un traceback técnico.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado esperado:** El mensaje identifica el campo "Proveedor" como obligatorio, en lenguaje comprensible. No se muestra un traceback técnico.
+* **Resultado obtenido:** El mensaje identifica el campo "Proveedor" como obligatorio, en lenguaje comprensible. No se muestra un traceback técnico.
 
 ##### Evidencia
 
 * **Paso 1:** Abrir Compras → Adicionar Presupuesto de Compra.
+
+<img alt="image" src="https://github.com/user-attachments/assets/c0f140ea-55d7-447c-a664-45bc2980ea42" />
+
 * **Paso 2:** Completar todos los campos excepto el fornecedor.
+
+<img alt="image" src="https://github.com/user-attachments/assets/487837e5-1d82-4881-992e-f35494d39014" />
+
 * **Paso 3:** Hacer clic en SALVAR.
+
+<img alt="image" src="https://github.com/user-attachments/assets/bcdfc1f7-5db7-4721-b1c0-c1b163290fa4" />
+
 * **Paso 4:** Capturar el mensaje de error mostrado: ¿es claro? ¿está junto al campo? ¿hay traceback?
 
-<!-- INSERTAR CAPTURA AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/ea5cd8ac-e46a-4f79-b37a-399a1d912a26" />
+<img alt="image" src="https://github.com/user-attachments/assets/0e4988f7-aeee-40d4-b0cf-95a1603ca9cb" />
 
 ---
 
@@ -1129,18 +1139,24 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-USA-02** | Cancelar un presupuesto de compra exitosamente; verificar que el sistema muestra feedback positivo visible (banner/toast/alerta) antes de redirigir. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-USA-02** | Cancelar un presupuesto de compra exitosamente; verificar que el sistema muestra feedback positivo visible (banner/toast/alerta) antes de redirigir. | Manual | Fallido | No se muestra mensaje, ni confirmación |
 
 * **Resultado esperado:** El usuario recibe un mensaje o banner de confirmación de la operación. No hay redirección silenciosa.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** El usuario no recibe un mensaje o banner de confirmación de la operación. Existe redirección silenciosa.
 
 ##### Evidencia
 
-* **Paso 1:** Abrir un presupuesto en estado "Aberto".
+* **Paso 1:** Abrir un presupuesto en estado "Abierto".
+
+<img alt="image" src="https://github.com/user-attachments/assets/1e2892a9-d0da-4a24-9e7a-ce7e4498197d" />
+
 * **Paso 2:** Ejecutar la acción de cancelación.
+
+<img alt="image" src="https://github.com/user-attachments/assets/890eb812-5757-48a5-8806-c700d254bdd6" />
+
 * **Paso 3:** Capturar la pantalla resultante: ¿aparece banner de confirmación? ¿de qué color y texto?
 
-<!-- INSERTAR CAPTURA AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/0f6ec14e-260f-4f30-9f8e-4bfc827a1102" />
 
 ---
 
@@ -1156,11 +1172,21 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 ##### Evidencia
 
 * **Paso 1:** Navegar a Compras → Lista de Pedidos de Compra.
+
+<img alt="image" src="https://github.com/user-attachments/assets/00c5206a-b5c8-4893-84d2-688431747778" />
+
 * **Paso 2:** Hacer clic en el detalle de un pedido.
+
+<img alt="image" src="https://github.com/user-attachments/assets/c5342823-2d7b-43c7-abc8-8895ba935c30" />
+
 * **Paso 3:** Volver al listado (botón atrás o enlace).
+
+<img alt="image" src="https://github.com/user-attachments/assets/5dbca6b1-9e3e-455c-ae61-a0eab6f7ecb0" />
+<img alt="image" src="https://github.com/user-attachments/assets/f323e730-7357-4585-a702-46e04e4e9819" />
+
 * **Paso 4:** Verificar que el listado muestra los mismos pedidos con los mismos estados.
 
-<!-- INSERTAR CAPTURAS AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/7eb27ded-0aac-477d-a3c0-bfe91810e716" />
 
 ---
 
