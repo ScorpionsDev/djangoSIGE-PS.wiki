@@ -296,9 +296,9 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Pedido Directo con Impacto en Stock. |
 | **Requisito Asociado** | `RF-COM-03` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Producto con stock disponible inicial de `10.00` unidades en "Almoxarifado Principal". |
-| **Datos de Prueba** | `Quantidade`: `15.00`, `Local de destino`: "Almoxarifado Principal". |
-| **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Pedidos de Compra y presionar el botón AÑADIR.<br>2. Completar proveedor, seleccionar artículos e ingresar la cantidad de 15.00.<br>3. En la pestaña INVENTARIO, seleccionar el Local de destino ("Almoxarifado Principal") y verificar que la casilla Movimentar estoque esté seleccionada.<br>4. Presionar el botón SALVAR (se crea en estado Aberto).<br>5. En el pedido abierto, presionar el botón REALIZAR PEDIDO (estado cambia a Faturado).<br>6. Presionar el botón RECIBIR PEDIDO (estado cambia a Recebido).<br>7. Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar existencias. |
+| **Precondiciones** | Producto con stock disponible inicial de `10.00` unidades en "Almacén Principal". |
+| **Datos de Prueba** | `Cantidad`: `15.00`, `Local de destino`: "Almacén Principal". |
+| **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Pedidos de Compra y presionar el botón AÑADIR.<br>2. Completar proveedor, seleccionar artículos e ingresar la cantidad de 15.00.<br>3. En la pestaña INVENTARIO, seleccionar el Local de destino ("Almacén Principal") y verificar que la casilla Movimentar estoque esté seleccionada.<br>4. Presionar el botón SALVAR (se crea en estado Abierto).<br>5. En el pedido abierto, presionar el botón REALIZAR PEDIDO (estado cambia a Facturado).<br>6. Presionar el botón RECIBIR PEDIDO (estado cambia a Recibido).<br>7. Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar existencias. |
 | **Resultado Esperado** | El pedido de compra se recibe con éxito y el stock del producto aumenta de `10.00` a `25.00` unidades. |
 
 ---
@@ -312,7 +312,7 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Requisito Asociado** | `RF-COM-03` |
 | **Prioridad** | Alta |
 | **Precondiciones** | Stock disponible del producto en `10.00` unidades. |
-| **Datos de Prueba** | `Quantidade`: `15.00`, `Movimentar estoque`: `False`. |
+| **Datos de Prueba** | `Cantidad`: `15.00`, `Movimentar estoque`: `False`. |
 | **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Pedidos de Compra y presionar el botón AÑADIR.<br>2. En la pestaña INVENTARIO, desmarcar la casilla de verificación Movimentar estoque.<br>3. Completar los datos del proveedor e ingresar los ítems con cantidad 15.00, y presionar el botón SALVAR.<br>4. Realizar y recibir el pedido de compra.<br>5. Ir al módulo de Inventario, luego ingresar a Consultar inventario y buscar el producto. |
 | **Resultado Esperado** | El pedido se recibe con éxito y el stock en el almacén se mantiene estable en `10.00` unidades. |
 
@@ -326,14 +326,14 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Verificar la modificación de la fecha prevista de entrega en pedidos pendientes. |
 | **Requisito Asociado** | `RF-COM-03` |
 | **Prioridad** | Media |
-| **Precondiciones** | Pedido de compra en estado "Aberto". |
-| **Datos de Prueba** | `Fecha de entrega` (Data de entrega): "10/07/2026". |
+| **Precondiciones** | Pedido de compra en estado "Abierto". |
+| **Datos de Prueba** | `Fecha de entrega`: "10/07/2026". |
 | **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Pedidos de Compra y abrir el pedido de prueba.<br>2. En la pestaña INFORMACIÓN, rellenar el campo de fecha de entrega ("10/07/2026").<br>3. Presionar el botón SALVAR. |
 | **Resultado Esperado** | El sistema guarda la nueva fecha de entrega sin arrojar excepciones. |
 
 ---
 
-#### COM03-CPA-004: Cancelación de Pedido de Compra en Estado Aberto
+#### COM03-CPA-004: Cancelación de Pedido de Compra en Estado Abierto
 
 | Campo | Especificación |
 | :--- | :--- |
@@ -341,7 +341,7 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Validar la anulación de un pedido abierto y comprobar que no genere movimientos de stock. |
 | **Requisito Asociado** | `RF-COM-03` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Pedido de compra en estado "Aberto". |
+| **Precondiciones** | Pedido de compra en estado "Abierto". |
 | **Datos de Prueba** | ID del pedido de compra. |
 | **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Pedidos de Compra y abrir el pedido de prueba.<br>2. Hacer clic en el botón CANCELAR situado en la cabecera.<br>3. Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar existencias. |
 | **Resultado Esperado** | El pedido cambia a "Cancelado" y no se genera ninguna afectación en las existencias físicas. |
@@ -357,8 +357,8 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Requisito Asociado** | `RF-COM-03` |
 | **Prioridad** | Alta |
 | **Precondiciones** | Formulario de adición de pedido abierto. |
-| **Datos de Prueba** | `Quantidade`: `0.00`. |
-| **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Pedidos de Compra y presionar el botón AÑADIR.<br>2. En la pestaña PRODUCTOS, en la tabla de Itens, agregar un producto e ingresar la cantidad `0.00`.<br>3. Rellenar proveedor y presionar el botón SALVAR. |
+| **Datos de Prueba** | `Cantidad`: `0.00`. |
+| **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Pedidos de Compra y presionar el botón AÑADIR.<br>2. En la pestaña PRODUCTOS, en la tabla de Ítems, agregar un producto e ingresar la cantidad `0.00`.<br>3. Rellenar proveedor y presionar el botón SALVAR. |
 | **Resultado Esperado** | El sistema bloquea el envío y alerta que la cantidad del ítem debe ser mayor que cero. |
 
 ---
@@ -401,7 +401,7 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Eliminación de Pedido Recibido y Reversión. |
 | **Requisito Asociado** | `RF-COM-03` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Existe un pedido en estado "Recebido" que incrementó existencias a `25.00`. Stock inicial de referencia era `10.00`. |
+| **Precondiciones** | Existe un pedido en estado "Recibido" que incrementó existencias a `25.00`. Stock inicial de referencia era `10.00`. |
 | **Datos de Prueba** | ID del pedido de compra. |
 | **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Pedidos de Compra.<br>2. En el listado general, marcar la casilla de verificación al final de la fila del pedido.<br>3. Hacer clic en el botón de eliminar (icono de papelera roja) situado en la cabecera y confirmar la eliminación.<br>4. Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar las existencias. |
 | **Resultado Esperado** | El pedido se elimina de la lista y el stock en el almacén de destino disminuye a `10.00` unidades de forma automática. |
@@ -416,7 +416,7 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Verificar que se puedan editar las cantidades de ítems antes de recibir el pedido, registrando un ingreso parcial de stock. |
 | **Requisito Asociado** | `RF-COM-03` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Pedido en estado Aberto con cantidad inicial de `15.00` unidades y opción Movimentar estoque activa. Stock inicial en almacén de `10.00` unidades. |
+| **Precondiciones** | Pedido en estado Abierto con cantidad inicial de `15.00` unidades y opción Movimentar estoque activa. Stock inicial en almacén de `10.00` unidades. |
 | **Datos de Prueba** | Cambiar cantidad de `15.00` a `8.00` en la pestaña PRODUCTOS antes de recibir. |
 | **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Pedidos de Compra y abrir el pedido de prueba.<br>2. En la pestaña PRODUCTOS, cambiar la cantidad del ítem de `15.00` a `8.00`.<br>3. Presionar el botón SALVAR.<br>4. En el pedido guardado, presionar el botón REALIZAR PEDIDO y posteriormente presionar el botón RECIBIR PEDIDO.<br>5. Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar las existencias. |
 | **Resultado Esperado** | El pedido se recibe con éxito y el stock físico del almacén se incrementa de `10.00` a `18.00` unidades (sumando solo la cantidad final editada). |
@@ -431,7 +431,7 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Generación de PDF de Pedido de Compra Recibido. |
 | **Requisito Asociado** | `RF-COM-03` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Pedido de compra en estado "Recebido". |
+| **Precondiciones** | Pedido de compra en estado "Recibido". |
 | **Datos de Prueba** | ID del pedido de compra recibido. |
 | **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Pedidos de Compra y abrir el pedido recibido de la prueba anterior.<br>2. Hacer clic en el botón GENERAR PDF en la cabecera. |
 | **Resultado Esperado** | Descarga del archivo PDF del pedido de compra conteniendo los importes correspondientes. |
@@ -449,9 +449,9 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Requisito Asociado** | `RF-VEN-01` |
 | **Prioridad** | Alta |
 | **Precondiciones** | Cliente y producto registrados. |
-| **Datos de Prueba** | `Cliente`: "Cliente Test 1", `Produto`: "Produto A", `Quantidade`: 5.00, `Vl. Unit.`: 10.00 |
-| **Procedimiento** | 1. Navegar al módulo de Ventas, luego ingresar a Presupuestos de venta y hacer clic en el botón AÑADIR.<br>2. En la pestaña INFORMACIÓN, rellenar los campos de Fecha de emisión, Fecha de vencimiento y seleccionar el Vendedor.<br>3. En la pestaña CLIENTE, seleccionar el campo Cliente ("Cliente Test 1").<br>4. En la pestaña PRODUCTOS, ir a Itens, seleccionar el Producto ("Produto A"), rellenar Cantidad (5.00) y Vl. Unit. (10.00).<br>5. Presionar el botón SALVAR. |
-| **Resultado Esperado** | Redirección al listado general de presupuestos de venta en estado "Aberto". |
+| **Datos de Prueba** | `Cliente`: "Cliente Test 1", `Producto`: "Producto A", `Cantidad`: 5.00, `Valor Unit.`: 10.00 |
+| **Procedimiento** | 1. Navegar al módulo de Ventas, luego ingresar a Presupuestos de venta y hacer clic en el botón AÑADIR.<br>2. En la pestaña INFORMACIÓN, rellenar los campos de Fecha de emisión, Fecha de vencimiento y seleccionar el Vendedor.<br>3. En la pestaña CLIENTE, seleccionar el campo Cliente ("Cliente Test 1").<br>4. En la pestaña PRODUCTOS, ir a Ítems, seleccionar el Producto ("Producto A"), rellenar Cantidad (5.00) y Valor Unit. (10.00).<br>5. Presionar el botón SALVAR. |
+| **Resultado Esperado** | Redirección al listado general de presupuestos de venta en estado "Abierto". |
 
 ---
 
@@ -480,7 +480,7 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Prioridad** | Alta |
 | **Precondiciones** | Cliente registrado en el sistema. |
 | **Datos de Prueba** | `Cliente`: "Cliente Test 1", sin productos agregados. |
-| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y presionar el botón AÑADIR.<br>2. Completar las pestañas INFORMACIÓN y CLIENTE seleccionando a "Cliente Test 1".<br>3. En la pestaña PRODUCTOS, no añadir ningún artículo en la lista de Itens.<br>4. Presionar el botón SALVAR. |
+| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y presionar el botón AÑADIR.<br>2. Completar las pestañas INFORMACIÓN y CLIENTE seleccionando a "Cliente Test 1".<br>3. En la pestaña PRODUCTOS, no añadir ningún artículo en la lista de Ítems.<br>4. Presionar el botón SALVAR. |
 | **Resultado Esperado** | El sistema detiene el envío y muestra un error indicando que se requiere agregar al menos un ítem. |
 
 ---
@@ -493,9 +493,9 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Comprobar la edición de observaciones y datos de transporte en un presupuesto abierto. |
 | **Requisito Asociado** | `RF-VEN-01` |
 | **Prioridad** | Media |
-| **Precondiciones** | Presupuesto de venta registrado en estado "Aberto". |
-| **Datos de Prueba** | `Observações`: "Enviar en camión mediano", `Transportadora`: "Logística Express". |
-| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y abrir el presupuesto de prueba.<br>2. En la pestaña INFORMACIÓN, ingresar en el campo Observações "Enviar en camión mediano".<br>3. En la pestaña TRANSPORTE, seleccionar la Transportadora ("Logística Express").<br>4. Presionar el botón SALVAR. |
+| **Precondiciones** | Presupuesto de venta registrado en estado "Abierto". |
+| **Datos de Prueba** | `Observaciones`: "Enviar en camión mediano", `Transportadora`: "Logística Express". |
+| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y abrir el presupuesto de prueba.<br>2. En la pestaña INFORMACIÓN, ingresar en el campo Observaciones "Enviar en camión mediano".<br>3. En la pestaña TRANSPORTE, seleccionar la Transportadora ("Logística Express").<br>4. Presionar el botón SALVAR. |
 | **Resultado Esperado** | El presupuesto se actualiza correctamente y los cambios persisten en el registro. |
 
 ---
@@ -510,8 +510,8 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Prioridad** | Media |
 | **Precondiciones** | Existe un presupuesto registrado previamente. |
 | **Datos de Prueba** | ID del presupuesto de venta. |
-| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y abrir el presupuesto de prueba.<br>2. Hacer clic en el botón GENERAR COPIA DEL PRESUPUESTO en la cabecera.<br>3. Verificar el nuevo formulario autocompletado en estado "Aberto" y presionar el botón SALVAR. |
-| **Resultado Esperado** | Se genera una cotización idéntica y clonada en estado "Aberto" con una nueva clave primaria. |
+| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y abrir el presupuesto de prueba.<br>2. Hacer clic en el botón GENERAR COPIA DEL PRESUPUESTO en la cabecera.<br>3. Verificar el nuevo formulario autocompletado en estado "Abierto" y presionar el botón SALVAR. |
+| **Resultado Esperado** | Se genera una cotización idéntica y clonada en estado "Abierto" con una nueva clave primaria. |
 
 ---
 
@@ -523,7 +523,7 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Cambiar el estado del presupuesto a "Cancelado" y validar su persistencia. |
 | **Requisito Asociado** | `RF-VEN-01` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Presupuesto de venta en estado "Aberto". |
+| **Precondiciones** | Presupuesto de venta en estado "Abierto". |
 | **Datos de Prueba** | ID del presupuesto de venta. |
 | **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y abrir el presupuesto.<br>2. Hacer clic en el botón CANCELAR situado en la cabecera del formulario. |
 | **Resultado Esperado** | El estado del documento cambia a "Cancelado" de forma permanente tanto en la lista como en base de datos. |
@@ -539,13 +539,13 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Requisito Asociado** | `RF-VEN-01` |
 | **Prioridad** | Media |
 | **Precondiciones** | Fecha de ejecución actual es 29/06/2026. |
-| **Datos de Prueba** | `Fecha de vencimiento` (Data de vencimento): "29/06/2026". |
+| **Datos de Prueba** | `Fecha de vencimiento`: "29/06/2026". |
 | **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y presionar el botón AÑADIR.<br>2. En la pestaña INFORMACIÓN, rellenar el campo de fecha de vencimiento con el día de hoy ("29/06/2026").<br>3. Completar cliente, productos y presionar el botón SALVAR.<br>4. Consultar el listado general de presupuestos. |
-| **Resultado Esperado** | El presupuesto recién creado figura listado bajo la sección lógica de "Vence Hoje". |
+| **Resultado Esperado** | El presupuesto recién creado figura listado bajo la sección lógica de "Vence Hoy". |
 
 ---
 
-#### VEN01-CPA-008: Validation de Descuento Excesivo
+#### VEN01-CPA-008: Validación de Descuento Excesivo
 
 | Campo | Especificación |
 | :--- | :--- |
@@ -554,25 +554,25 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Requisito Asociado** | `RF-VEN-01` |
 | **Prioridad** | Media |
 | **Precondiciones** | Valor total de los artículos ingresados es de `50.00`. |
-| **Datos de Prueba** | `Desconto`: `60.00`. |
-| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y presionar el botón AÑADIR.<br>2. Completar cliente e ingresar ítems (subtotal de 50.00).<br>3. En la pestaña PRODUCTOS, en el campo Desconto ingresar el monto `60.00`.<br>4. Presionar el botón SALVAR. |
+| **Datos de Prueba** | `Descuento`: `60.00`. |
+| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y presionar el botón AÑADIR.<br>2. Completar cliente e ingresar ítems (subtotal de 50.00).<br>3. En la pestaña PRODUCTOS, en el campo Descuento ingresar el monto `60.00`.<br>4. Presionar el botón SALVAR. |
 | **Resultado Esperado** | El formulario es rechazado mostrando una advertencia que indica que el descuento supera el total del documento. |
 
 ---
 
 ### 2.5. Requisito RF-VEN-02: Conversión de Presupuesto a Pedido de Venta
 
-#### VEN02-CPA-001: Conversión de Presupuesto Aberto a Pedido de Venta
+#### VEN02-CPA-001: Conversión de Presupuesto Abierto a Pedido de Venta
 
 | Campo | Especificación |
 | :--- | :--- |
 | **ID** | `VEN02-CPA-001` |
-| **Descripción** | Validar la conversión de un presupuesto en estado "Aberto" a pedido de venta. |
+| **Descripción** | Validar la conversión de un presupuesto en estado "Abierto" a pedido de venta. |
 | **Requisito Asociado** | `RF-VEN-02` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Existe un presupuesto de venta en estado "Aberto". |
+| **Precondiciones** | Existe un presupuesto de venta en estado "Abierto". |
 | **Datos de Prueba** | ID del presupuesto de venta. |
-| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y abrir el presupuesto Aberto.<br>2. Hacer clic en el botón GENERAR PEDIDO situado en la cabecera.<br>3. En el formulario del pedido de venta generado, presionar el botón SALVAR. |
+| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y abrir el presupuesto Abierto.<br>2. Hacer clic en el botón GENERAR PEDIDO situado en la cabecera.<br>3. En el formulario del pedido de venta generado, presionar el botón SALVAR. |
 | **Resultado Esperado** | El pedido de venta se registra exitosamente en la base de datos vinculando el presupuesto origen. |
 
 ---
@@ -637,18 +637,18 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 
 ---
 
-#### VEN02-CPA-006: Cambio de Estado del Presupuesto Origen a Baixado
+#### VEN02-CPA-006: Cambio de Estado del Presupuesto Origen a Dado de Baja
 
 | Campo | Especificación |
 | :--- | :--- |
 | **ID** | `VEN02-CPA-006` |
-| **Descripción** | Comprobar que al guardar el pedido de venta el presupuesto origen pase de "Aberto" a "Baixado". |
+| **Descripción** | Comprobar que al guardar el pedido de venta el presupuesto origen pase de "Abierto" a "Dado de Baja". |
 | **Requisito Asociado** | `RF-VEN-02` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Presupuesto de venta en estado "Aberto". |
+| **Precondiciones** | Presupuesto de venta en estado "Abierto". |
 | **Datos de Prueba** | ID del presupuesto origen. |
 | **Procedimiento** | 1. Convertir el presupuesto de venta en pedido y presionar el botón SALVAR en el pedido generado.<br>2. Ir al módulo de Ventas, luego ingresar a Presupuestos de venta y verificar el estado del presupuesto origen. |
-| **Resultado Esperado** | El estado de la cotización origen cambia a "Baixado" y se bloquea su edición o conversión posterior. |
+| **Resultado Esperado** | El estado de la cotización origen cambia a "Dado de Baja" y se bloquea su edición o conversión posterior. |
 
 ---
 
@@ -692,10 +692,10 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Validar que un pedido directo con la opción de mover stock activa descuente existencias del local al facturar. |
 | **Requisito Asociado** | `RF-VEN-03` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Producto con stock disponible de `25.00` unidades en "Almoxarifado Principal". |
-| **Datos de Prueba** | `Quantidade`: `3.00`, `Local de origem`: "Almoxarifado Principal". |
-| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Pedidos de venta y presionar el botón AÑADIR.<br>2. Completar cliente e ingresar ítems (cantidad 3.00).<br>3. En la pestaña INVENTARIO, seleccionar Local de origem ("Almoxarifado Principal") y marcar la casilla Movimentar estoque.<br>4. Presionar el botón SALVAR (se crea en estado Aberto).<br>5. En la cabecera del pedido de venta, hacer clic en el botón FFACTURAR PEDIDO.<br>6. Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar las existencias. |
-| **Resultado Esperado** | El pedido cambia a Faturado y las existencias físicas en el local disminuyen de `25.00` a `22.00` unidades. |
+| **Precondiciones** | Producto con stock disponible de `25.00` unidades en "Almacén Principal". |
+| **Datos de Prueba** | `Cantidad`: `3.00`, `Local de origen`: "Almacén Principal". |
+| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Pedidos de venta y presionar el botón AÑADIR.<br>2. Completar cliente e ingresar ítems (cantidad 3.00).<br>3. En la pestaña INVENTARIO, seleccionar Local de origen ("Almacén Principal") y marcar la casilla Movimentar estoque.<br>4. Presionar el botón SALVAR (se crea en estado Abierto).<br>5. En la cabecera del pedido de venta, hacer clic en el botón FACTURAR PEDIDO.<br>6. Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar las existencias. |
+| **Resultado Esperado** | El pedido cambia a Facturado y las existencias físicas en el local disminuyen de `25.00` a `22.00` unidades. |
 
 ---
 
@@ -707,10 +707,10 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Verificar que al cambiar el estado de un pedido a facturado se ejecute la salida física del stock. |
 | **Requisito Asociado** | `RF-VEN-03` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Pedido en estado Aberto con opción Movimentar estoque activa e inventario inicial de `22.00`. |
+| **Precondiciones** | Pedido en estado Abierto con opción Movimentar estoque activa e inventario inicial de `22.00`. |
 | **Datos de Prueba** | ID del pedido de venta. |
-| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Pedidos de venta y abrir el pedido Aberto.<br>2. Hacer clic en el botón FFACTURAR PEDIDO situado en la cabecera.<br>3. Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar existencias. |
-| **Resultado Esperado** | El estado del pedido se actualiza a Faturado y el stock del almacén de origen se reduce a `19.00` unidades. |
+| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Pedidos de venta y abrir el pedido Abierto.<br>2. Hacer clic en el botón FACTURAR PEDIDO situado en la cabecera.<br>3. Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar existencias. |
+| **Resultado Esperado** | El estado del pedido se actualiza a Facturado y el stock del almacén de origen se reduce a `19.00` unidades. |
 
 ---
 
@@ -753,8 +753,8 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Requisito Asociado** | `RF-VEN-03` |
 | **Prioridad** | Media |
 | **Precondiciones** | Artículos en la venta con un subtotal de `100.00`. |
-| **Datos de Prueba** | `Frete`: `15.00`, `Seguro`: `5.00`. |
-| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Pedidos de venta y presionar el botón AÑADIR.<br>2. En la pestaña PRODUCTOS, agregar ítems (total de 100.00) e ingresar Frete (15.00) y Seguro (5.00).<br>3. Hacer clic en el botón Ratear valores situado junto al campo de flete.<br>4. Presionar el botón SALVAR. |
+| **Datos de Prueba** | `Flete`: `15.00`, `Seguro`: `5.00`. |
+| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Pedidos de venta y presionar el botón AÑADIR.<br>2. En la pestaña PRODUCTOS, agregar ítems (total de 100.00) e ingresar Flete (15.00) y Seguro (5.00).<br>3. Hacer clic en el botón Ratear valores situado junto al campo de flete.<br>4. Presionar el botón SALVAR. |
 | **Resultado Esperado** | El total del documento guardado calcula y refleja exactamente un importe de `120.00`. |
 
 ---
@@ -767,9 +767,9 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Comprobar el bloqueo de facturación si la cantidad de venta supera el stock físico de ese local. |
 | **Requisito Asociado** | `RF-VEN-03` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Stock actual del almacén origen "Almoxarifado Principal" es de `10.00` unidades. |
-| **Datos de Prueba** | `Quantidade`: `20.00`, `Local de origem`: "Almoxarifado Principal". |
-| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Pedidos de venta y presionar el botón AÑADIR.<br>2. Completar cliente. En la pestaña INVENTARIO, seleccionar el Local de origem ("Almoxarifado Principal") y marcar la casilla Movimentar estoque.<br>3. En la pestaña PRODUCTOS, agregar un producto e ingresar la cantidad `20.00`.<br>4. Presionar el botón SALVAR y luego hacer clic en FFACTURAR PEDIDO. |
+| **Precondiciones** | Stock actual del almacén origen "Almacén Principal" es de `10.00` unidades. |
+| **Datos de Prueba** | `Cantidad`: `20.00`, `Local de origen`: "Almacén Principal". |
+| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Pedidos de venta y presionar el botón AÑADIR.<br>2. Completar cliente. En la pestaña INVENTARIO, seleccionar el Local de origen ("Almacén Principal") y marcar la casilla Movimentar estoque.<br>3. En la pestaña PRODUCTOS, agregar un producto e ingresar la cantidad `20.00`.<br>4. Presionar el botón SALVAR y luego hacer clic en FACTURAR PEDIDO. |
 | **Resultado Esperado** | El sistema retiene el formulario arrojando un error por insuficiencia de stock, impidiendo saldos locales negativos. |
 
 ---
@@ -782,9 +782,9 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Confirmar que la transportadora y modalidad de flete se actualicen en pedidos abiertos. |
 | **Requisito Asociado** | `RF-VEN-03` |
 | **Prioridad** | Media |
-| **Precondiciones** | Pedido de venta en estado "Aberto". |
-| **Datos de Prueba** | `Transportadora`: "Logística Express", `Mod. Frete`: "FOB". |
-| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Pedidos de venta y abrir el pedido Aberto de prueba.<br>2. En la pestaña TRANSPORTE, seleccionar la Transportadora ("Logística Express") y el campo Mod. Frete ("FOB").<br>3. Presionar el botón SALVAR. |
+| **Precondiciones** | Pedido de venta en estado "Abierto". |
+| **Datos de Prueba** | `Transportadora`: "Logística Express", `Mod. Flete`: "FOB". |
+| **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Pedidos de venta y abrir el pedido Abierto de prueba.<br>2. En la pestaña TRANSPORTE, seleccionar la Transportadora ("Logística Express") y el campo Mod. Flete ("FOB").<br>3. Presionar el botón SALVAR. |
 | **Resultado Esperado** | El registro se actualiza y los datos modificados se visualizan correctamente en el formulario. |
 
 ---
@@ -828,13 +828,13 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Requisito Asociado** | `RF-VEN-03` |
 | **Prioridad** | Media |
 | **Precondiciones** | Artículos en la venta con un subtotal de `100.00` unidades. |
-| **Datos de Prueba** | `Desconto (porcentaje)`: `10%` (equivalente a `10.00`). |
+| **Datos de Prueba** | `Descuento (porcentaje)`: `10%` (equivalente a `10.00`). |
 | **Procedimiento** | 1. Ir al módulo de Ventas, luego ingresar a Pedidos de venta y presionar el botón AÑADIR.<br>2. Completar cliente e ingresar ítems (subtotal de 100.00).<br>3. En la pestaña PRODUCTOS, rellenar el campo de descuento con el equivalente de `10.00` y seleccionar la modalidad correspondiente.<br>4. Presionar el botón SALVAR. |
 | **Resultado Esperado** | El total general de la venta guardada se recalcula exactamente a `90.00` (descontando el 10%). |
 
 ---
 
-### 2.7. Requisito RF-EST-01: Gestión de Movimientos de Estoque
+### 2.7. Requisito RF-EST-01: Gestión de Movimientos de Inventario
 
 #### EST01-CPA-001: Entrada por Ajuste Manual
 
@@ -844,9 +844,9 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Verificar que el registro de una Entrada manual por ajuste incremente el stock local. |
 | **Requisito Asociado** | `RF-EST-01` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Stock inicial de referencia del producto es `10.00` unidades en "Almoxarifado Principal". |
-| **Datos de Prueba** | `Tipo`: "Ajuste", `Local de destino`: "Almoxarifado Principal", `Quantidade`: `10.00` |
-| **Procedimiento** | 1. Navegar al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Entradas y presionar el botón AÑADIR.<br>2. En la pestaña DATOS GENERALES, ingresar la fecha del movimiento y seleccionar el Local de destino ("Almoxarifado Principal").<br>3. En la pestaña ARTICULOS, en la tabla de Itens movimentados, seleccionar el Producto ("Produto A") e ingresar la Cantidad (10.00).<br>4. Presionar el botón SALVAR.<br>5. Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar existencias. |
+| **Precondiciones** | Stock inicial de referencia del producto es `10.00` unidades en "Almacén Principal". |
+| **Datos de Prueba** | `Tipo`: "Ajuste", `Local de destino`: "Almacén Principal", `Cantidad`: `10.00` |
+| **Procedimiento** | 1. Navegar al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Entradas y presionar el botón AÑADIR.<br>2. En la pestaña DATOS GENERALES, ingresar la fecha del movimiento y seleccionar el Local de destino ("Almacén Principal").<br>3. En la pestaña ARTÍCULOS, en la tabla de Ítems movimentados, seleccionar el Producto ("Producto A") e ingresar la Cantidad (10.00).<br>4. Presionar el botón SALVAR.<br>5. Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar existencias. |
 | **Resultado Esperado** | La transacción se registra y el stock del producto en el almacén aumenta a `20.00` unidades. |
 
 ---
@@ -859,14 +859,14 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Verificar que el registro de una Salida manual por ajuste descuente las existencias del local origen. |
 | **Requisito Asociado** | `RF-EST-01` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Stock disponible inicial de `20.00` unidades en "Almoxarifado Principal". |
-| **Datos de Prueba** | `Tipo`: "Ajuste", `Local de origem`: "Almoxarifado Principal", `Quantidade`: `5.00` |
-| **Procedimiento** | 1. Navegar al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Salidas y presionar el botón AÑADIR.<br>2. En la pestaña DATOS GENERALES, ingresar la fecha y seleccionar el Local de origen ("Almoxarifado Principal").<br>3. En la pestaña ARTICULOS, en la tabla de Itens movimentados, seleccionar el Producto ("Produto A") e ingresar la Cantidad (5.00).<br>4. Presionar el botón SALVAR.<br>5. Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar existencias. |
+| **Precondiciones** | Stock disponible inicial de `20.00` unidades en "Almacén Principal". |
+| **Datos de Prueba** | `Tipo`: "Ajuste", `Local de origen`: "Almacén Principal", `Cantidad`: `5.00` |
+| **Procedimiento** | 1. Navegar al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Salidas y presionar el botón AÑADIR.<br>2. En la pestaña DATOS GENERALES, ingresar la fecha y seleccionar el Local de origen ("Almacén Principal").<br>3. En la pestaña ARTÍCULOS, en la tabla de Ítems movimentados, seleccionar el Producto ("Producto A") e ingresar la Cantidad (5.00).<br>4. Presionar el botón SALVAR.<br>5. Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar existencias. |
 | **Resultado Esperado** | La transacción se registra y el stock disponible disminuye a `15.00` unidades en el almacén de origen. |
 
 ---
 
-#### EST01-CPA-003: Transferencia Entre Locales de Estoque
+#### EST01-CPA-003: Transferencia Entre Locales de Inventario
 
 | Campo | Especificación |
 | :--- | :--- |
@@ -874,10 +874,10 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Validar que una transferencia reste stock del origen y sume en el destino. |
 | **Requisito Asociado** | `RF-EST-01` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Stock disponible es `15.00` en "Almoxarifado Principal" (Origen) y `0.00` en "Depósito Secundario" (Destino). |
-| **Datos de Prueba** | `Local de origem`: "Almoxarifado Principal", `Local de destino`: "Depósito Secundario", `Quantidade`: `3.00` |
-| **Procedimiento** | 1. Navegar al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Transferencias y presionar el botón AÑADIR.<br>2. En la pestaña DATOS GENERALES, ingresar la fecha, seleccionar el Local de origen ("Almoxarifado Principal") e ingresar el Local de destino ("Depósito Secundario").<br>3. En la pestaña ARTICULOS, seleccionar el Producto ("Produto A") e ingresar la Cantidad (3.00).<br>4. Presionar el botón SALVAR.<br>5. Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar los saldos en ambos almacenes. |
-| **Resultado Esperado** | El stock en Almoxarifado Principal disminuye a `12.00` y en Depósito Secundario aumenta a `3.00` unidades. |
+| **Precondiciones** | Stock disponible es `15.00` en "Almacén Principal" (Origen) y `0.00` en "Depósito Secundario" (Destino). |
+| **Datos de Prueba** | `Local de origen`: "Almacén Principal", `Local de destino`: "Depósito Secundario", `Cantidad`: `3.00` |
+| **Procedimiento** | 1. Navegar al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Transferencias y presionar el botón AÑADIR.<br>2. En la pestaña DATOS GENERALES, ingresar la fecha, seleccionar el Local de origen ("Almacén Principal") e ingresar el Local de destino ("Depósito Secundario").<br>3. En la pestaña ARTÍCULOS, seleccionar el Producto ("Producto A") e ingresar la Cantidad (3.00).<br>4. Presionar el botón SALVAR.<br>5. Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar los saldos en ambos almacenes. |
+| **Resultado Esperado** | El stock en Almacén Principal disminuye a `12.00` y en Depósito Secundario aumenta a `3.00` unidades. |
 
 ---
 
@@ -919,10 +919,10 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Comprobar que al borrar una transferencia se devuelvan los saldos previos a ambos locales. |
 | **Requisito Asociado** | `RF-EST-01` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Transferencia de `3.00` unidades de Almoxarifado Principal a Depósito Secundario. Saldos actuales: `12.00` y `3.00` respectivamente. |
+| **Precondiciones** | Transferencia de `3.00` unidades de Almacén Principal a Depósito Secundario. Saldos actuales: `12.00` y `3.00` respectivamente. |
 | **Datos de Prueba** | ID del movimiento de transferencia a eliminar. |
 | **Procedimiento** | 1. Ir al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Transferencias.<br>2. Marcar la casilla de verificación al final de la fila correspondiente a la transferencia.<br>3. Hacer clic en el botón de eliminar (icono de papelera de color rojo) en la cabecera y confirmar.<br>4. Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar saldos en ambos depósitos. |
-| **Resultado Esperado** | El registro se elimina; el stock en Almoxarifado Principal vuelve a `15.00` y en Depósito Secundario baja a `0.00` unidades de forma automática. |
+| **Resultado Esperado** | El registro se elimina; el stock en Almacén Principal vuelve a `15.00` y en Depósito Secundario baja a `0.00` unidades de forma automática. |
 
 ---
 
@@ -935,8 +935,8 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Requisito Asociado** | `RF-EST-01` |
 | **Prioridad** | Alta |
 | **Precondiciones** | Stock disponible real en almacén de origen es de `10.00` unidades. |
-| **Datos de Prueba** | `Quantidade`: `100.00`. |
-| **Procedimiento** | 1. Ir al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Salidas y presionar el botón AÑADIR.<br>2. En la pestaña DATOS GENERALES, ingresar la fecha y seleccionar el Local de origen ("Almoxarifado Principal").<br>3. En la pestaña ARTICULOS, seleccionar el producto e ingresar la Cantidad `100.00`.<br>4. Presionar el botón SALVAR. |
+| **Datos de Prueba** | `Cantidad`: `100.00`. |
+| **Procedimiento** | 1. Ir al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Salidas y presionar el botón AÑADIR.<br>2. En la pestaña DATOS GENERALES, ingresar la fecha y seleccionar el Local de origen ("Almacén Principal").<br>3. En la pestaña ARTÍCULOS, seleccionar el producto e ingresar la Cantidad `100.00`.<br>4. Presionar el botón SALVAR. |
 | **Resultado Esperado** | El sistema limita la salida de stock a las existencias disponibles reales (`10.00`), dejando el saldo final del almacén en `0.00`, impidiendo saldos negativos. |
 
 ---
@@ -951,7 +951,7 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Prioridad** | Alta |
 | **Precondiciones** | Formulario de movimiento de stock abierto. |
 | **Datos de Prueba** | `Local de destino`: [Vacío]. |
-| **Procedimiento** | 1. Ir al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Entradas y presionar el botón AÑADIR.<br>2. Completar fecha. En la pestaña ARTICULOS, agregar un producto e ingresar la cantidad.<br>3. En la pestaña DATOS GENERALES, dejar en blanco el campo Local de destino.<br>4. Presionar el botón SALVAR. |
+| **Procedimiento** | 1. Ir al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Entradas y presionar el botón AÑADIR.<br>2. Completar fecha. En la pestaña ARTÍCULOS, agregar un producto e ingresar la cantidad.<br>3. En la pestaña DATOS GENERALES, dejar en blanco el campo Local de destino.<br>4. Presionar el botón SALVAR. |
 | **Resultado Esperado** | El sistema bloquea el envío y resalta en rojo el campo de local como requerido. |
 
 ---
@@ -965,8 +965,8 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Requisito Asociado** | `RF-EST-01` |
 | **Prioridad** | Alta |
 | **Precondiciones** | Formulario de transferencia abierto. |
-| **Datos de Prueba** | `Quantidade`: `0.00`. |
-| **Procedimiento** | 1. Navegar al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Transferencias y presionar el botón AÑADIR.<br>2. Seleccionar el local de origen y de destino.<br>3. En la pestaña ARTICULOS, seleccionar el Producto y rellenar la cantidad con `0.00`.<br>4. Presionar el botón SALVAR. |
+| **Datos de Prueba** | `Cantidad`: `0.00`. |
+| **Procedimiento** | 1. Navegar al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Transferencias y presionar el botón AÑADIR.<br>2. Seleccionar el local de origen y de destino.<br>3. En la pestaña ARTÍCULOS, seleccionar el Producto y rellenar la cantidad con `0.00`.<br>4. Presionar el botón SALVAR. |
 | **Resultado Esperado** | El sistema detiene la transacción y muestra una alerta indicando que la cantidad debe ser mayor que cero. |
 
 ---
@@ -979,26 +979,26 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Verificar que el sistema permita transferir el total de existencias disponibles en un local, dejando el origen en cero e incrementando el destino. |
 | **Requisito Asociado** | `RF-EST-01` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Stock de referencia es de `10.00` unidades en "Almoxarifado Principal" (Origen) y `0.00` en "Depósito Secundario" (Destino). |
-| **Datos de Prueba** | `Quantidade`: `10.00`. |
-| **Procedimiento** | 1. Navegar al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Transferencias y presionar el botón AÑADIR.<br>2. Seleccionar Local de origen ("Almoxarifado Principal") y Local de destino ("Depósito Secundario").<br>3. En la pestaña ARTICULOS, seleccionar el producto e ingresar la cantidad `10.00`.<br>4. Presionar el botón SALVAR.<br>5. Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar los saldos en ambos almacenes. |
-| **Resultado Esperado** | El stock en Almoxarifado Principal se actualiza a `0.00` y en Depósito Secundario a `10.00` unidades. |
+| **Precondiciones** | Stock de referencia es de `10.00` unidades en "Almacén Principal" (Origen) y `0.00` en "Depósito Secundario" (Destino). |
+| **Datos de Prueba** | `Cantidad`: `10.00`. |
+| **Procedimiento** | 1. Navegar al módulo de Inventario, luego ingresar a Movimientos de inventario, después a Transferencias y presionar el botón AÑADIR.<br>2. Seleccionar Local de origen ("Almacén Principal") y Local de destino ("Depósito Secundario").<br>3. En la pestaña ARTÍCULOS, seleccionar el producto e ingresar la cantidad `10.00`.<br>4. Presionar el botón SALVAR.<br>5. Ir al módulo de Inventario, luego ingresar a Consultar inventario y verificar los saldos en ambos almacenes. |
+| **Resultado Esperado** | El stock en Almacén Principal se actualiza a `0.00` y en Depósito Secundario a `10.00` unidades. |
 
 ---
 
-### 2.8. Requisito RF-EST-02: Gestión de Locales y Consulta de Estoque
+### 2.8. Requisito RF-EST-02: Gestión de Locales y Consulta de Inventario
 
-#### EST02-CPA-001: Creación de Local de Estoque Válido
+#### EST02-CPA-001: Creación de Local de Inventario Válido
 
 | Campo | Especificación |
 | :--- | :--- |
 | **ID** | `EST02-CPA-001` |
-| **Descripción** | Validar la adición exitosa de un local de estoque en el maestro de almacenes. |
+| **Descripción** | Validar la adición exitosa de un local de inventario en el maestro de almacenes. |
 | **Requisito Asociado** | `RF-EST-02` |
 | **Prioridad** | Media |
 | **Precondiciones** | Usuario autenticado. |
-| **Datos de Prueba** | `Descrição`: "Almacén de Repuestos". |
-| **Procedimiento** | 1. Ir al módulo de Inventario, luego ingresar a Locales de inventario y presionar el botón AÑADIR.<br>2. Completar el campo Descripción (Descrição) con "Almacén de Repuestos".<br>3. Presionar el botón GUARDAR situado al final de la página. |
+| **Datos de Prueba** | `Descripción`: "Almacén de Repuestos". |
+| **Procedimiento** | 1. Ir al módulo de Inventario, luego ingresar a Locales de inventario y presionar el botón AÑADIR.<br>2. Completar el campo Descripción con "Almacén de Repuestos".<br>3. Presionar el botón GUARDAR situado al final de la página. |
 | **Resultado Esperado** | El almacén se registra e incorpora correctamente a la tabla de locales del sistema. |
 
 ---
@@ -1011,8 +1011,8 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Comprobar que el sistema impida guardar un almacén sin descripción. |
 | **Requisito Asociado** | `RF-EST-02` |
 | **Prioridad** | Media |
-| **Precondiciones** | Formulario de adición de local de estoque abierto. |
-| **Datos de Prueba** | `Descrição`: [Vacía]. |
+| **Precondiciones** | Formulario de adición de local de inventario abierto. |
+| **Datos de Prueba** | `Descripción`: [Vacía]. |
 | **Procedimiento** | 1. Ir al módulo de Inventario, luego ingresar a Locales de inventario y presionar el botón AÑADIR.<br>2. Dejar en blanco el campo Descripción y pulsar el botón GUARDAR. |
 | **Resultado Esperado** | El sistema retiene el formulario y muestra la etiqueta de campo obligatorio en rojo. |
 
@@ -1027,7 +1027,7 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Requisito Asociado** | `RF-EST-02` |
 | **Prioridad** | Media |
 | **Precondiciones** | Almacén "Almacén de Repuestos" creado previamente. |
-| **Datos de Prueba** | `Descripción` (Descrição): "Almacén Central de Repuestos". |
+| **Datos de Prueba** | `Descripción`: "Almacén Central de Repuestos". |
 | **Procedimiento** | 1. Ir al módulo de Inventario, luego ingresar a Locales de inventario y hacer clic en la fila de "Almacén de Repuestos".<br>2. Cambiar el valor de la descripción a "Almacén Central de Repuestos" y presionar el botón GUARDAR. |
 | **Resultado Esperado** | Registro actualizado correctamente en la grilla y combos del sistema. |
 
@@ -1056,10 +1056,10 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Validar que al filtrar por un producto específico, la grilla se limite a dicho artículo. |
 | **Requisito Asociado** | `RF-EST-02` |
 | **Prioridad** | Media |
-| **Precondiciones** | Producto "Produto A" cargado en el sistema. |
-| **Datos de Prueba** | Filtros `Producto` = "Produto A", `Local` = "Todos". |
-| **Procedimiento** | 1. Ir al módulo de Inventario, luego ingresar a Consultar inventario.<br>2. En el combo de búsqueda de Producto, seleccionar "Produto A".<br>3. Dejar el local en "Todos" y presionar el botón BUSCAR. |
-| **Resultado Esperado** | La tabla de resultados muestra única y exclusivamente las existencias asociadas al "Produto A". |
+| **Precondiciones** | Producto "Producto A" cargado en el sistema. |
+| **Datos de Prueba** | Filtros `Producto` = "Producto A", `Local` = "Todos". |
+| **Procedimiento** | 1. Ir al módulo de Inventario, luego ingresar a Consultar inventario.<br>2. En el combo de búsqueda de Producto, seleccionar "Producto A".<br>3. Dejar el local en "Todos" y presionar el botón BUSCAR. |
+| **Resultado Esperado** | La tabla de resultados muestra única y exclusivamente las existencias asociadas al "Producto A". |
 
 ---
 
@@ -1071,9 +1071,9 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Validar que al filtrar por un almacén, la grilla exponga solo los artículos del local seleccionado. |
 | **Requisito Asociado** | `RF-EST-02` |
 | **Prioridad** | Media |
-| **Precondiciones** | Almacén "Almoxarifado Principal" configurado en el sistema. |
-| **Datos de Prueba** | Filtros `Producto` = "Todos", `Local` = "Almoxarifado Principal". |
-| **Procedimiento** | 1. Ir al módulo de Inventario, luego ingresar a Consultar inventario.<br>2. Dejar el producto en "Todos" y en el combo Local seleccionar "Almoxarifado Principal".<br>3. Presionar el botón BUSCAR. |
+| **Precondiciones** | Almacén "Almacén Principal" configurado en el sistema. |
+| **Datos de Prueba** | Filtros `Producto` = "Todos", `Local` = "Almacén Principal". |
+| **Procedimiento** | 1. Ir al módulo de Inventario, luego ingresar a Consultar inventario.<br>2. Dejar el producto en "Todos" y en el combo Local seleccionar "Almacén Principal".<br>3. Presionar el botón BUSCAR. |
 | **Resultado Esperado** | Se listan únicamente las existencias físicas pertenecientes a ese almacén. |
 
 ---
@@ -1087,9 +1087,9 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Requisito Asociado** | `RF-EST-02` |
 | **Prioridad** | Media |
 | **Precondiciones** | Múltiples productos y depósitos registrados en el sistema. |
-| **Datos de Prueba** | `Producto` = "Produto A", `Local` = "Almoxarifado Principal". |
-| **Procedimiento** | 1. Ir al módulo de Inventario, luego ingresar a Consultar inventario.<br>2. En el combo Producto seleccionar "Produto A", y en el combo Local seleccionar "Almoxarifado Principal".<br>3. Presionar el botón BUSCAR. |
-| **Resultado Esperado** | La tabla expone una única fila detallando el stock del "Produto A" en el "Almoxarifado Principal". |
+| **Datos de Prueba** | `Producto` = "Producto A", `Local` = "Almacén Principal". |
+| **Procedimiento** | 1. Ir al módulo de Inventario, luego ingresar a Consultar inventario.<br>2. En el combo Producto seleccionar "Producto A", y en el combo Local seleccionar "Almacén Principal".<br>3. Presionar el botón BUSCAR. |
+| **Resultado Esperado** | La tabla expone una única fila detallando el stock del "Producto A" en el "Almacén Principal". |
 
 ---
 
@@ -1098,10 +1098,12 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | Campo | Especificación |
 | :--- | :--- |
 | **ID** | `EST02-CPA-008` |
-| **Descripción** | Validar que el sistema impida eliminar locales de estoque si existen productos almacenados físicamente. |
+| **Descripción** | Validar que el sistema impida eliminar locales de inventario si existen productos almacenados físicamente. |
 | **Requisito Asociado** | `RF-EST-02` |
 | **Prioridad** | Media |
-| **Precondiciones** | Almacén "Almoxarifado Principal" con stock activo del "Produto A". |
+| **Precondiciones** | Almacén "Almacén Principal" con stock activo del "Producto A". |
 | **Datos de Prueba** | ID del local. |
-| **Procedimiento** | 1. Ir al módulo de Inventario, luego ingresar a Locales de inventario.<br>2. Marcar la casilla de verificación al final de la fila del local "Almoxarifado Principal".<br>3. Hacer clic en el botón de eliminar (icono de papelera roja) situado en la cabecera. |
+| **Procedimiento** | 1. Ir al módulo de Inventario, luego ingresar a Locales de inventario.<br>2. Marcar la casilla de verificación al final de la fila del local "Almacén Principal".<br>3. Hacer clic en el botón de eliminar (icono de papelera roja) situado en la cabecera. |
 | **Resultado Esperado** | El sistema bloquea el borrado definitivo informando un error de integridad de clave foránea en la base de datos. |
+
+---
