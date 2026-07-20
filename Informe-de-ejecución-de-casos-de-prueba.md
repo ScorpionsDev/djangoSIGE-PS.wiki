@@ -2127,8 +2127,10 @@ Se muestra el pedido seleccionado y la generación del PDF, confirmando que el a
 
 Durante la ejecución de las pruebas, basadas en el catálogo de casos previamente diseñado, se evaluaron las funcionalidades más importantes del sistema **DjangoSIGE**, abarcando exclusivamente el frontend de los módulos de **Compras, Ventas e Inventario**, así como aspectos de integración entre estos módulos y la correcta persistencia de los datos visualizados en la interfaz.
 
-Se ejecutaron **manualemente** un total de **60 casos de prueba**, distribuidos entre los tres módulos funcionales del sistema. Los resultados muestran que el **100% de los casos fueron exitosos**, lo que refleja una excelente estabilidad general de la aplicación desde el punto de vista funcional y un cumplimiento pleno de los requisitos definidos para el alcance evaluado.
+Se ejecutaron **manualmente** un total de **60 casos de prueba**, distribuidos entre los tres módulos funcionales del sistema. Los resultados muestran que **59 casos fueron exitosos (98.33%)** y **1 caso resultó fallido (1.67%)**, lo que refleja una alta estabilidad general de la aplicación desde el punto de vista funcional, aunque con una oportunidad de mejora identificada en uno de los flujos evaluados.
+
+El caso fallido fue debidamente reportado y registrado para su posterior análisis y corrección por parte del equipo de desarrollo, asegurando que el incidente quede trazable dentro del ciclo de calidad del proyecto.
 
 No se identificaron problemas relacionados con el entorno de despliegue, gracias a que el sistema fue probado sobre una instalación local gestionada mediante **Docker**, lo que garantizó un entorno controlado, aislado y reproducible desde el inicio. Esto permitió ejecutar todas las pruebas de forma fluida, sin retrasos ni necesidad de reintentos.
 
-En general, el proceso permitió verificar el correcto comportamiento de los principales procesos de negocio (compras, ventas y control de inventario), validar la cobertura funcional de los módulos analizados y reforzar la comunicación entre los roles de QA y desarrollo, contribuyendo así a la mejora continua de la calidad del sistema DjangoSIGE.
+En general, el proceso permitió verificar el correcto comportamiento de los principales procesos de negocio (compras, ventas y control de inventario), validar la cobertura funcional de los módulos analizados, identificar puntos de mejora y reforzar la comunicación entre los roles de QA y desarrollo, contribuyendo así a la mejora continua de la calidad del sistema DjangoSIGE.
