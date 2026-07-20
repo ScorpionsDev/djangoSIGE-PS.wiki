@@ -1164,10 +1164,10 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-USA-03** | Navegar desde el listado de pedidos de compra al detalle de uno de ellos y volver al listado; verificar consistencia del estado de la UI. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-USA-03** | Navegar desde el listado de pedidos de compra al detalle de uno de ellos y volver al listado; verificar consistencia del estado de la UI. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** El listado no pierde el estado de navegación. Los estados de los pedidos son consistentes entre vistas.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** El listado no pierde el estado de navegación. Los estados de los pedidos son consistentes entre vistas.
 
 ##### Evidencia
 
@@ -1194,19 +1194,28 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-USA-04** | Intentar eliminar un local de estoque en uso y verificar el mensaje de error mostrado al usuario. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-USA-04** | Intentar eliminar un local de estoque en uso y verificar el mensaje de error mostrado al usuario. | Manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** El mensaje es claro y en lenguaje de negocio (no un error HTTP técnico o traceback de Django). El local no es eliminado.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** El mensaje es claro y en lenguaje de negocio (no un error HTTP técnico o traceback de Django). El local no es eliminado.
 
 ##### Evidencia
 
 * **Paso 1:** Identificar un local de estoque que tenga movimientos o compras asociados.
-* **Paso 2:** Intentar eliminarlo desde Estoque → Locais de Estoque.
+
+<img alt="image" src="https://github.com/user-attachments/assets/1778e783-5d90-440e-86a1-afca505423e6" />
+
+* **Paso 2:** Intentar eliminarlo desde Estoque → Locales de inventario.
+
+<img alt="image" src="https://github.com/user-attachments/assets/3a1d85d4-1e34-46f7-99be-48160a1351bd" />
+
 * **Paso 3:** Capturar el mensaje mostrado al usuario.
+
+<img alt="image" src="https://github.com/user-attachments/assets/dbb3dc21-60d1-4cf6-b467-c55f1018d7ca" />
+
 * **Paso 4:** Verificar que el local sigue existiendo en el listado.
 
-<!-- INSERTAR CAPTURAS AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/36713433-896a-4b45-80e0-909ee21e1dfa" />
 
 ---
 
@@ -1218,19 +1227,18 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-CON-01** | Con la sesión activa, forzar su expiración e intentar guardar un formulario de pedido de compra que estaba abierto. | Manual | PENDIENTE | No se encontraron defectos |
-
+| **PS-CON-01** | Con la sesión activa, forzar su expiración e intentar guardar un formulario de pedido de compra que estaba abierto. | **Automatizado (k6)** | **EXITOSO** | No se encontraron defectos |
 * **Resultado esperado:** El sistema redirige al login sin guardar datos parciales ni generar registros corruptos.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** Confirmado con k6. Tras invalidar la sesión (logout vía `/login/logout/`), el POST al formulario de pedido de compra devolvió **302** (redirección al login) en lugar de procesar el guardado. Conteo de pedidos de compra verificado antes y después: **101 → 101** (sin cambios). No se generaron registros parciales ni corruptos. 2/2 checks exitosos.
 
 ##### Evidencia
+* **Paso 1:** Abrir el formulario de un nuevo pedido de compra y completarlo. *(simulado vía payload directo en el script k6)*
+* **Paso 2:** Forzar la expiración de sesión invalidando la cookie de sesión mediante `GET /login/logout/`, manteniendo el mismo token CSRF (simula la pestaña que quedó abierta con sesión ya vencida).
+* **Paso 3:** Enviar el `POST` de guardado del pedido de compra con la sesión ya inválida.
+* **Paso 4:** Verificar la respuesta del sistema (302, no 200) y confirmar que el conteo de pedidos de compra no varió entre el paso previo y posterior al intento.
 
-* **Paso 1:** Abrir el formulario de un nuevo pedido de compra y completarlo.
-* **Paso 2:** Forzar la expiración de sesión (cerrar sesión desde otra pestaña, o modificar el tiempo de sesión en la configuración de Django).
-* **Paso 3:** Hacer clic en SALVAR desde la pestaña con el formulario abierto.
-* **Paso 4:** Verificar la respuesta del sistema. Verificar que no se creó ningún pedido incompleto en la base de datos.
-
-<!-- INSERTAR CAPTURAS AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/b62188e6-6c5e-40a9-a978-08f9ff051554" />
+<img alt="image" src="https://github.com/user-attachments/assets/9fda75f4-327d-47d7-8f8c-092a945aefa2" />
 
 ---
 
