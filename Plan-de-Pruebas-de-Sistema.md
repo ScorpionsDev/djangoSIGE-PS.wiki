@@ -1,6 +1,7 @@
 # Plan de Pruebas de Sistema
 ## Módulos: Compras, Ventas y Estoque (Inventario) — Sistema djangosige
 
+|---|---|
 | **Proyecto** | djangosige (Sistema de Gestión Empresarial) |
 | **Versión del documento** | 1.0 |
 | **Fecha de elaboración** | 08/07/2026 |
