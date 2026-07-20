@@ -107,10 +107,10 @@ Los siguientes endpoints lógicos mapeados en `urls.py` devuelven respuestas de 
 
 | Integrante | Rol |
 |---|---|
-| Eduardo Sebastian Stephan Portugal Portugal | Líder de Testing |
-| Edysson Darwin Quispe Marca | Tester Funcional |
-| Juan Victor Salas Aguilar | Tester |
-| Jhoel Luis Vera Zapacayo | Tester Automatizado |
-| Rodrigo Ferdinand Quispe Huaman | Documentación |
-| Victor Narciso Mamani Anahua | Análisis y Reportes |
+| Eduardo Sebastian Stephan Portugal Portugal | Test Lead |
+| Edysson Darwin Quispe Marca | Test Architect |
+| Juan Victor Salas Aguilar |  Test Designer |
+| Jhoel Luis Vera Zapacayo | QA Engineer |
+| Rodrigo Ferdinand Quispe Huaman | QA Engineer |
+| Victor Narciso Mamani Anahua | Test Analyst |
 
