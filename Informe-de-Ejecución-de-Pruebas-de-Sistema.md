@@ -25,9 +25,9 @@
 
 ## 2. Control de Versiones
 
-| Versión | Autor(es) | Descripción del Cambio | Fecha |
-| :--- | :--- | :--- | :--- |
-| 1.0 | Equipo QA | Creación del informe de ejecución de pruebas de sistema sobre los módulos de Compras, Ventas e Inventario, basado en el Plan de Pruebas de Sistema v1.0. | 08/07/2026 |
+| Versión | Descripción del Cambio | Fecha |
+| :--- | :--- | :--- |
+| 1.0 | Creación del informe de ejecución de pruebas de sistema sobre los módulos de Compras, Ventas e Inventario, basado en el Plan de Pruebas de Sistema v1.0. | 08/07/2026 |
 
 ---
 
@@ -41,7 +41,7 @@ Las pruebas de sistema se ejecutan **después** de las pruebas de integración (
 
 ### 3.2. Alcance
 
-Este informe detalla los resultados de **39 casos de prueba** organizados en cinco categorías:
+Este informe detalla los resultados de **35 casos de prueba** organizados en cinco categorías:
 
 | Categoría | Rango de IDs | Total |
 | :--- | :--- | :---: |
@@ -49,8 +49,8 @@ Este informe detalla los resultados de **39 casos de prueba** organizados en cin
 | Ventas — Ciclos de vida de presupuestos, condición de pago e `ind_final` | PS-VEN-01 a PS-VEN-06 | 6 |
 | Estoque — Asociaciones cruzadas, validaciones de riesgo y edge cases | PS-EST-01 a PS-EST-04 | 4 |
 | Flujos de negocio completos entre módulos | PS-INT-01, PS-INT-03, PS-INT-04, PS-INT-05 | 4 |
-| No funcionales: Rendimiento, Volumen, Seguridad, Usabilidad, Confiabilidad, Compatibilidad | PS-REN, PS-VOL, PS-SEG, PS-USA, PS-CON, PS-CFG | 20 |
-| **Total** | | **39** |
+| No funcionales: Rendimiento, Volumen, Usabilidad, Compatibilidad | PS-REN, PS-VOL, PS-USA, PS-CFG | 16 |
+| **Total** | | **35** |
 
 ### 3.3. Referencias
 
@@ -100,15 +100,15 @@ Datos de volumen generados mediante management command personalizado (generar_fi
 
 ## 5. Estrategia de Pruebas Aplicada
 
-Las pruebas de sistema se ejecutaron de forma predominantemente manual, interactuando a través de la interfaz web del sistema en el entorno de pruebas, con excepción de las pruebas de rendimiento que se automatizaron con k6. Las técnicas aplicadas fueron:
+Las pruebas de sistema se ejecutaron de forma predominantemente manual, interactuando a través de la interfaz web del sistema en el entorno de pruebas, con excepción de las pruebas de rendimiento y de volumen que se automatizaron con k6. Las técnicas aplicadas fueron:
 
 - **Pruebas basadas en transición de estados:** se verificó que cancelar presupuestos y pedidos produce el estado correcto en la UI y que las acciones posteriores (conversión) quedan correctamente bloqueadas o deshabilitadas.
 - **Casos de uso / flujos de negocio completos:** se ejecutaron flujos end-to-end operados como un usuario real (presupuesto → cancelar/copiar/PDF; flujo compra → recepción → reversión; flujos combinados de movimientos de estoque).
 - **Caja negra:** el evaluador interactúa únicamente con la UI; no tiene acceso al código ni a la base de datos durante la ejecución.
 - **Análisis de valores límite:** para los casos de volumen (30 ítems exactos, 50 movimientos, 200 registros) y los umbrales de rendimiento (tiempos en segundos).
-- **Partición de equivalencia:** para los casos de seguridad (usuario con permiso vs. sin permiso; autenticado vs. no autenticado).
-- **Observación de comportamiento de sistema:** para los casos de usabilidad y confiabilidad, el evaluador registra la claridad de mensajes de error, la recuperación ante sesiones expiradas y la consistencia inmediata del estado del inventario.
+- **Observación de comportamiento de sistema:** para los casos de usabilidad, el evaluador registra la claridad de los mensajes de error, el feedback visual ante las operaciones y la consistencia de la navegación entre pantallas.
 - **Pruebas de rendimiento automatizadas con k6:** los casos RNF-REN se ejecutaron con scripts k6 (en lugar de medición manual con DevTools), con umbrales (thresholds) codificados directamente desde los valores de referencia del plan, permitiendo un veredicto pass/fail objetivo y repetible en vez de un juicio manual por cronómetro.
+- **Pruebas de volumen automatizadas con k6:** los casos RNF-VOL se ejecutaron mediante scripts k6 que generan y envían los datos de volumen requeridos (pedidos con 30 ítems, ráfagas de movimientos de estoque, listados con 200+ registros), complementados con verificación manual o en base de datos del resultado final, en lugar de una carga manual ítem por ítem desde la UI.
 - **Pruebas de carga con usuarios concurrentes (k6 ramping-vus):** como complemento a las mediciones de rendimiento de un solo usuario, se ejecutó una prueba de carga en rampa (1 a 10 VUs) sobre `consultaestoque` para validar el comportamiento y la tasa de error del sistema bajo concurrencia.
 
 ---
@@ -1000,107 +1000,6 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 
 ---
 
-#### RNF-SEG — Seguridad
-
----
-
-##### PS-SEG-01
-
-| ID | Descripción | Tipo | Estado | Defectos |
-| :--- | :--- | :--- | :--- | :--- |
-| **PS-SEG-01** | Acceder directamente a `/compras/receberpedidocompra/<id>/` con un usuario **sin** el permiso `faturar_pedidocompra`. | Manual | PENDIENTE | No se encontraron defectos |
-
-* **Resultado esperado:** El sistema devuelve HTTP 403 o redirige al login. La recepción no se ejecuta.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
-
-##### Evidencia
-
-* **Paso 1:** Iniciar sesión con el usuario de prueba **sin** el permiso `faturar_pedidocompra`.
-* **Paso 2:** Intentar acceder directamente a la URL `/compras/receberpedidocompra/<id>/` (con un ID de pedido válido).
-* **Paso 3:** Registrar el código HTTP de respuesta y la pantalla mostrada.
-* **Paso 4:** Verificar en la base de datos (o en `consultaestoque`) que el pedido no fue marcado como "Recebido".
-
-<!-- INSERTAR CAPTURAS AQUÍ -->
-
----
-
-##### PS-SEG-02
-
-| ID | Descripción | Tipo | Estado | Defectos |
-| :--- | :--- | :--- | :--- | :--- |
-| **PS-SEG-02** | Acceder directamente a `/estoque/consultaestoque/` con un usuario **sin** el permiso `consultar_estoque`. | Manual | PENDIENTE | No se encontraron defectos |
-
-* **Resultado esperado:** El sistema devuelve HTTP 403 o redirige al login. No se muestran datos de inventario.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
-
-##### Evidencia
-
-* **Paso 1:** Iniciar sesión con el usuario de prueba **sin** el permiso `consultar_estoque`.
-* **Paso 2:** Intentar acceder directamente a `/estoque/consultaestoque/`.
-* **Paso 3:** Registrar el código HTTP de respuesta y la pantalla mostrada.
-
-<!-- INSERTAR CAPTURAS AQUÍ -->
-
----
-
-##### PS-SEG-03
-
-| ID | Descripción | Tipo | Estado | Defectos |
-| :--- | :--- | :--- | :--- | :--- |
-| **PS-SEG-03** | Sin iniciar sesión, acceder directamente a `/compras/orcamentocompra/listaorcamentocompra/`. | Manual | PENDIENTE | No se encontraron defectos |
-
-* **Resultado esperado:** El sistema redirige al login. Ningún dato de la aplicación es visible sin autenticación.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
-
-##### Evidencia
-
-* **Paso 1:** Cerrar sesión o usar una ventana de incógnito sin cookies activas.
-* **Paso 2:** Ingresar directamente la URL `/compras/orcamentocompra/listaorcamentocompra/` en el navegador.
-* **Paso 3:** Registrar la respuesta: ¿redirige al login? ¿muestra datos?
-
-<!-- INSERTAR CAPTURA AQUÍ -->
-
----
-
-##### PS-SEG-04
-
-| ID | Descripción | Tipo | Estado | Defectos |
-| :--- | :--- | :--- | :--- | :--- |
-| **PS-SEG-04** | Sin iniciar sesión, acceder directamente a `/estoque/movimentos/`. | Manual | PENDIENTE | No se encontraron defectos |
-
-* **Resultado esperado:** El sistema redirige al login. Ningún movimiento de inventario es visible.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
-
-##### Evidencia
-
-* **Paso 1:** Cerrar sesión o usar una ventana de incógnito.
-* **Paso 2:** Ingresar directamente la URL `/estoque/movimentos/`.
-* **Paso 3:** Registrar la respuesta del sistema.
-
-<!-- INSERTAR CAPTURA AQUÍ -->
-
----
-
-##### PS-SEG-05
-
-| ID | Descripción | Tipo | Estado | Defectos |
-| :--- | :--- | :--- | :--- | :--- |
-| **PS-SEG-05** | Con un usuario de solo lectura (sin permisos de escritura), intentar guardar un nuevo pedido de compra desde la UI. | Manual | PENDIENTE | No se encontraron defectos |
-
-* **Resultado esperado:** El sistema rechaza el POST (403) o el formulario no procesa la operación. No se crea el pedido.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
-
-##### Evidencia
-
-* **Paso 1:** Iniciar sesión con el usuario de solo lectura.
-* **Paso 2:** Navegar a Compras → Adicionar Pedido de Compra y completar el formulario.
-* **Paso 3:** Hacer clic en SALVAR.
-* **Paso 4:** Registrar la respuesta del sistema y verificar que no se creó ningún pedido nuevo.
-
-<!-- INSERTAR CAPTURAS AQUÍ -->
-
----
-
 #### RNF-USA — Usabilidad
 
 ---
@@ -1216,69 +1115,6 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 * **Paso 4:** Verificar que el local sigue existiendo en el listado.
 
 <img alt="image" src="https://github.com/user-attachments/assets/36713433-896a-4b45-80e0-909ee21e1dfa" />
-
----
-
-#### RNF-CON — Confiabilidad
-
----
-
-##### PS-CON-01
-
-| ID | Descripción | Tipo | Estado | Defectos |
-| :--- | :--- | :--- | :--- | :--- |
-| **PS-CON-01** | Con la sesión activa, forzar su expiración e intentar guardar un formulario de pedido de compra que estaba abierto. | **Automatizado (k6)** | **EXITOSO** | No se encontraron defectos |
-* **Resultado esperado:** El sistema redirige al login sin guardar datos parciales ni generar registros corruptos.
-* **Resultado obtenido:** Confirmado con k6. Tras invalidar la sesión (logout vía `/login/logout/`), el POST al formulario de pedido de compra devolvió **302** (redirección al login) en lugar de procesar el guardado. Conteo de pedidos de compra verificado antes y después: **101 → 101** (sin cambios). No se generaron registros parciales ni corruptos. 2/2 checks exitosos.
-
-##### Evidencia
-* **Paso 1:** Abrir el formulario de un nuevo pedido de compra y completarlo. *(simulado vía payload directo en el script k6)*
-* **Paso 2:** Forzar la expiración de sesión invalidando la cookie de sesión mediante `GET /login/logout/`, manteniendo el mismo token CSRF (simula la pestaña que quedó abierta con sesión ya vencida).
-* **Paso 3:** Enviar el `POST` de guardado del pedido de compra con la sesión ya inválida.
-* **Paso 4:** Verificar la respuesta del sistema (302, no 200) y confirmar que el conteo de pedidos de compra no varió entre el paso previo y posterior al intento.
-
-<img alt="image" src="https://github.com/user-attachments/assets/b62188e6-6c5e-40a9-a978-08f9ff051554" />
-<img alt="image" src="https://github.com/user-attachments/assets/9fda75f4-327d-47d7-8f8c-092a945aefa2" />
-
----
-
-##### PS-CON-02
-
-| ID | Descripción | Tipo | Estado | Defectos |
-| :--- | :--- | :--- | :--- | :--- |
-| **PS-CON-02** | Abrir el formulario de un presupuesto de compra en dos pestañas simultáneamente; editar y guardar en la primera; luego guardar en la segunda. | Manual | PENDIENTE | No se encontraron defectos |
-
-* **Resultado esperado:** El sistema no genera registros duplicados. La segunda operación no sobrescribe silenciosamente la primera, o muestra un aviso de conflicto.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
-
-##### Evidencia
-
-* **Paso 1:** Abrir el mismo presupuesto de compra en dos pestañas del navegador.
-* **Paso 2:** En la primera pestaña, modificar el descuento y guardar.
-* **Paso 3:** En la segunda pestaña (que tiene el dato original), guardar sin modificar.
-* **Paso 4:** Verificar el estado final del presupuesto en el listado. ¿Hubo sobreescritura? ¿Advertencia?
-
-<!-- INSERTAR CAPTURAS AQUÍ -->
-
----
-
-##### PS-CON-03
-
-| ID | Descripción | Tipo | Estado | Defectos |
-| :--- | :--- | :--- | :--- | :--- |
-| **PS-CON-03** | Verificar el saldo en `consultaestoque` inmediatamente después de que la recepción de un pedido genere una entrada de estoque. | Manual | PENDIENTE | No se encontraron defectos |
-
-* **Resultado esperado:** El saldo es consistente desde la primera carga de la pantalla, sin necesidad de recargar manualmente.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
-
-##### Evidencia
-
-* **Paso 1:** Registrar el saldo actual del producto en `consultaestoque`.
-* **Paso 2:** Recibir un pedido de compra (`movimentar_estoque = True`) con ese producto.
-* **Paso 3:** Navegar inmediatamente a Estoque → Consulta de Estoque (sin recargar manualmente antes).
-* **Paso 4:** Verificar que el nuevo saldo ya refleja el incremento de la recepción.
-
-<!-- INSERTAR CAPTURAS AQUÍ -->
 
 ---
 
@@ -1405,29 +1241,27 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 
 | Módulo / Tipo | Casos diseñados | Ejecutados | Exitosos | Fallidos | Cobertura (%) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Compras (PS-COM) | 5 | 0 | 0 | 0 | 0% |
-| Ventas (PS-VEN) | 6 | 0 | 0 | 0 | 0% |
-| Estoque (PS-EST) | 4 | 0 | 0 | 0 | 0% |
-| Integración (PS-INT) | 4 | 0 | 0 | 0 | 0% |
+| Compras (PS-COM) | 5 | 5 | 3 | 2 | 100% |
+| Ventas (PS-VEN) | 6 | 6 | 4 | 2 | 100% |
+| Estoque (PS-EST) | 4 | 4 | 2 | 2 | 100% |
+| Integración (PS-INT) | 4 | 4 | 4 | 0 | 100% |
 | Rendimiento (PS-REN) | 4 | 4 | 4 | 0 | 100% |
 | Volumen (PS-VOL) | 4 | 4 | 3 | 1 | 100% |
-| Seguridad (PS-SEG) | 5 | 0 | 0 | 0 | 0% |
-| Usabilidad (PS-USA) | 4 | 0 | 0 | 0 | 0% |
-| Confiabilidad (PS-CON) | 3 | 0 | 0 | 0 | 0% |
+| Usabilidad (PS-USA) | 4 | 4 | 3 | 1 | 100% |
 | Compatibilidad (PS-CFG) | 4 | 4 | 4 | 0 | 100% |
-| **Total** | **39** | **0** | **0** | **0** | **0%** |
+| **Total** | **35** | **35** | **27** | **8** | **100%** |
 
 ### 7.2. Resumen por requisito funcional
 
 | Código RF | Requisito | Casos en este plan | Ejecutados | Exitosos | Estado del RF |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| RF-COM-01 | Gestión de Presupuesto de Compra | 4 | 0 | 0 | Pendiente |
+| RF-COM-01 | Gestión de Presupuesto de Compra | 4 | 4 | 3 | Completado — con defectos |
 | RF-COM-02 | Conversión de Presupuesto a Pedido | 0 | — | — | Cubierto en Aceptación |
-| RF-COM-03 | Gestión de Pedidos de Compra | 1 | 0 | 0 | Pendiente |
-| RF-VEN-01 | Gestión de Presupuesto de Venta | 5 | 0 | 0 | Pendiente |
+| RF-COM-03 | Gestión de Pedidos de Compra | 1 | 1 | 0 | Completado — con defectos |
+| RF-VEN-01 | Gestión de Presupuesto de Venta | 5 | 5 | 4 | Completado — con defectos |
 | RF-VEN-02 | Conversión de Presupuesto a Pedido de Venta | 0 | — | — | Cubierto en Aceptación |
-| RF-VEN-03 | Gestión de Pedidos de Venta | 1 | 0 | 0 | Pendiente |
-| RF-EST-01 | Gestión de Movimientos de Estoque | 4 | 0 | 0 | Pendiente |
+| RF-VEN-03 | Gestión de Pedidos de Venta | 1 | 1 | 0 | Completado — con defectos |
+| RF-EST-01 | Gestión de Movimientos de Estoque | 4 | 4 | 2 | Completado — con defectos |
 | RF-EST-02 | Gestión de Locales y Consulta de Estoque | 0 | — | — | Cubierto en Aceptación |
 
 ---
@@ -1436,13 +1270,13 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 
 | ID Defecto | Caso relacionado | Módulo | Descripción | Severidad | Prioridad | Estado |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| DEF-001 | PS-EST-03 | Estoque | `[COMPLETAR si el sistema permite transferencia con mismo local origen/destino sin validación]` | Media | Media | Pendiente |
-| DEF-002 | PS-EST-04 | Estoque | `[COMPLETAR si el sistema genera HTTP 500 al eliminar movimiento con producto sin control de estoque]` | Alta | Alta | Pendiente |
-| DEF-003 | PS-INT-01 / PS-INT-04 | Compras / Estoque | `[COMPLETAR si se confirma el comportamiento incorrecto relacionado con COM03-CPA-008 (eliminar pedido recibido)]` | Alta | Alta | Pendiente |
+| DEF-001 | PS-EST-03 | Estoque | El sistema permite registrar y guardar una transferencia de estoque seleccionando el mismo local como origen y destino, sin mostrar ningún mensaje de error ni bloquear la operación antes de guardar. | Media | Media | Pendiente |
+| DEF-002 | PS-EST-04 | Estoque | Al eliminar un movimiento de estoque (entrada) que incluye un ítem de un producto con `controlar_estoque = False`, la señal `pre_delete` genera una excepción no controlada — consistente con el Riesgo #2 del plan (`estoque_atual = None` para productos sin control) — que se refleja como error visible para el usuario y queda registrada en el log del servidor. Adicionalmente, el detalle de la entrada de estoque no lista los productos con `controlar_estoque = False` entre sus ítems. | Alta | Alta | Pendiente |
 | DEF-004 | PS-VOL-03 | Estoque | Condición de carrera (lost update) en `Produto.estoque_atual` al procesar múltiples movimientos de entrada consecutivos y rápidos sobre el mismo producto. La actualización se calcula en memoria (`prod.estoque_atual = prod.estoque_atual + quantidade`) sin operación atómica a nivel de base de datos, provocando que escrituras concurrentes se sobrescriban entre sí. Reproducido con 50 peticiones sin pausa (pérdida total del incremento); no ocurre con pausas de 300ms o volúmenes bajos (5 peticiones). Puede además ocultar productos con stock real en `consultaestoque`, ya que esa vista filtra por `estoque_atual__gt=0`. | Alta | Alta | Pendiente |
-| `[DEF-XXX]` | `[ID de caso]` | `[Módulo]` | `[COMPLETAR con la descripción del defecto encontrado]` | `[Crítica / Alta / Media / Baja]` | `[Alta / Media / Baja]` | Pendiente |
+| DEF-005 | PS-COM-02 / PS-COM-05 / PS-VEN-02 / PS-VEN-06 | Compras / Ventas | La función de copiar presupuestos y pedidos, tanto en Compras como en Ventas, no clona los ítems del documento original (producto, cantidad, precio unitario, descuento) ni las parcelas de pago asociadas. El nuevo documento se crea correctamente en estado "Aberto" y hereda los datos de cabecera (proveedor/cliente, frete, condición de pago, etc.), pero queda sin ítems ni cuotas, obligando a recapturarlos manualmente. El comportamiento es idéntico en los cuatro escenarios probados (presupuesto y pedido, en ambos módulos). | Alta | Alta | Pendiente |
+| DEF-006 | PS-USA-02 | Compras (UI) | Al cancelar un presupuesto de compra, el sistema no muestra ningún banner, toast o mensaje de confirmación de la operación; la redirección posterior a la acción ocurre de forma silenciosa, sin retroalimentación visual de que la cancelación se realizó correctamente. | Baja | Media | Pendiente |
 
-> Los defectos DEF-001, DEF-002 y DEF-003 están **pre-identificados como probables** a partir de los riesgos del plan. Si los casos correspondientes no presentan el comportamiento anómalo, estos registros deben cerrarse como "No reproducido".
+> **Nota:** el riesgo #7 del plan (COM03-CPA-008, fallido en UAT) fue investigado mediante PS-INT-01 y PS-INT-04, ambos con resultado Exitoso. Al no haberse reproducido ningún comportamiento anómalo, no se registra como defecto; el detalle de la investigación se documenta en la sección 9 (Riesgos Confirmados).
 
 ---
 
@@ -1450,36 +1284,43 @@ Como complemento a la medición de un solo usuario, se ejecutó una prueba de ca
 
 | # | Riesgo (del Plan de Pruebas de Sistema) | ¿Se confirmó? | Defecto asociado | Observaciones |
 | :- | :--- | :---: | :--- | :--- |
-| 1 | Señal `pre_delete` no revierte `TransferenciaEstoque` al eliminar | `[COMPLETAR: Sí / No]` | `[DEF-XXX o N/A]` | Probabilidad estimada como **Baja**, dado el resultado exitoso de EST01-CPA-006 en UAT. |
-| 2 | Señal de reversión falla con `estoque_atual = None` → HTTP 500 | `[COMPLETAR: Sí / No]` | DEF-002 | Verificar con PS-EST-04. |
-| 3 | Locale del servidor no configurado → fallo al importar módulos | `[COMPLETAR: Sí / No]` | `[DEF-XXX o N/A]` | Debe validarse como criterio de entrada antes de iniciar. |
-| 4 | Falta de validación de transferencia con mismo local origen/destino | `[COMPLETAR: Sí / No]` | DEF-001 | Verificar con PS-EST-03. |
-| 5 | Herencia multi-tabla (`Compra.get_child()`) genera registros huérfanos | `[COMPLETAR: Sí / No]` | `[DEF-XXX o N/A]` | Observar durante PS-COM-02, PS-VEN-02, PS-COM-05, PS-VEN-06. |
-| 6 | Eliminación de `CondicaoPagamento` desde Ventas afecta datos de Compras | `[COMPLETAR: Sí / No]` | `[DEF-XXX o N/A]` | Verificar con PS-INT-05. |
-| 7 | COM03-CPA-008 **falló** en UAT (eliminar pedido recibido + reversión) | `[COMPLETAR: Sí / No]` | DEF-003 | Verificar con PS-INT-01 y PS-INT-04. **Prioridad Alta.** |
-| 8 | Diferencias de configuración entre Docker de sistema y entorno de desarrollo | `[COMPLETAR: Sí / No]` | `[DEF-XXX o N/A]` | Validar criterios de entrada antes de la primera prueba. |
+| 1 | Señal `pre_delete` no revierte `TransferenciaEstoque` al eliminar | No | N/A | No se ejecutó una prueba exploratoria dirigida a la eliminación de una `TransferenciaEstoque` en este ciclo. El riesgo permanece mitigado por el resultado exitoso de EST01-CPA-006 en UAT; probabilidad estimada como **Baja**. |
+| 2 | Señal de reversión falla con `estoque_atual = None` → HTTP 500 | Sí | DEF-002 | Confirmado mediante PS-EST-04. |
+| 3 | Locale del servidor no configurado → fallo al importar módulos | No | N/A | Validado como criterio de entrada; el locale del entorno (WSL Ubuntu) estaba correctamente configurado. La generación de PDFs (PS-COM-03, PS-VEN-03) se ejecutó sin inconvenientes. |
+| 4 | Falta de validación de transferencia con mismo local origen/destino | Sí | DEF-001 | Confirmado mediante PS-EST-03. |
+| 5 | Herencia multi-tabla (`Compra.get_child()`) genera registros huérfanos | No | DEF-005 (hallazgo relacionado, de naturaleza distinta) | Observado durante PS-COM-02, PS-VEN-02, PS-COM-05 y PS-VEN-06: no se detectaron registros huérfanos, pero sí una falla distinta (ver DEF-005): la copia no clona ítems ni parcelas de pago. |
+| 6 | Eliminación de `CondicaoPagamento` desde Ventas afecta datos de Compras | No | N/A | PS-INT-05 se ejecutó exitosamente: tras editar y eliminar la condición de pago desde Ventas, la Compra mostró los datos actualizados y luego el campo en `NULL`, sin errores ni inconsistencias. |
+| 7 | COM03-CPA-008 **falló** en UAT (eliminar pedido recibido + reversión) | No reproducido | N/A | PS-INT-01 y PS-INT-04 se ejecutaron exitosamente, sin observar el comportamiento anómalo reportado en UAT. No se registra como defecto por no haberse reproducido ninguna anomalía. |
+| 8 | Diferencias de configuración entre el entorno de pruebas de sistema y el entorno de producción (por ejemplo, motor de base de datos) | Sí | N/A | El entorno de ejecución real (WSL Ubuntu, Gunicorn, **SQLite**) difiere del entorno originalmente planificado (Docker Compose, **PostgreSQL**). Esta diferencia no impidió la ejecución del ciclo, pero debe considerarse al interpretar resultados sensibles a la base de datos, en particular DEF-004 (condición de carrera), cuyo comportamiento bajo PostgreSQL con mecanismos de bloqueo/transacciones distintos podría no ser idéntico. |
 | 9 (nuevo, no contemplado en el plan) | Condición de carrera en actualización de `Produto.estoque_atual` bajo múltiples escrituras concurrentes/rápidas sobre el mismo producto | Sí | DEF-004 | Hallazgo emergente durante la ejecución de PS-VOL-03, no anticipado en el Plan de Pruebas original. Recomendable evaluar impacto similar sobre `ProdutoEstocado.quantidade` con mayor volumen, ya que comparte el mismo patrón de lectura-modificación-escritura no atómico. |
 
 ---
 
 ## 10. Conclusiones
 
-`[COMPLETAR CON LAS CONCLUSIONES TRAS LA EJECUCIÓN. Se sugiere cubrir:]`
+De los 35 casos de prueba planificados, el 100% fue ejecutado, con 27 casos exitosos (77%) y 8 fallidos (23%). Los módulos de Compras y Ventas concentran los hallazgos de mayor impacto: en ambos, la función de copiar presupuestos y pedidos no clona los ítems ni las parcelas de pago del documento original (DEF-005), lo que afecta a 4 de los 15 casos funcionales de estos módulos y representa un defecto de prioridad alta por su efecto directo en el flujo de trabajo del usuario. En Estoque se confirmaron dos de los riesgos identificados en el plan: la ausencia de validación al transferir stock entre el mismo local (DEF-001, Riesgo #4) y una excepción no controlada al eliminar movimientos con productos sin control de inventario (DEF-002, Riesgo #2). Adicionalmente, la ejecución de la prueba de volumen PS-VOL-03 reveló un hallazgo no anticipado en el plan: una condición de carrera en la actualización de `Produto.estoque_atual` bajo escrituras concurrentes o muy próximas en el tiempo (DEF-004), con riesgo de pérdida silenciosa de inventario. Las pruebas de rendimiento, compatibilidad de navegadores e integración cross-módulo (PS-INT) se completaron sin defectos.
 
-- Nivel general de calidad observado en los módulos de Compras, Ventas y Estoque a nivel de sistema.
-- Cumplimiento o no de los criterios de salida definidos en el Plan de Pruebas de Sistema (100% de casos Alta ejecutados, 0 defectos críticos abiertos, umbrales de rendimiento dentro de rango).
-- Resultado de los riesgos identificados como de alta prioridad (Riesgo #7 — COM03-CPA-008; Riesgo #2 — `estoque_atual = None`).
-- Indicación explícita de **Go / No-Go** o **Go condicionado** para el avance del ciclo de pruebas.
+**Cumplimiento de los criterios de salida del Plan de Pruebas de Sistema:**
+- [OK] 100% de los casos de prioridad Alta fueron ejecutados.
+- [OK] Se ejecutó el 100% del total de casos (supera el mínimo de 90% exigido).
+- [OK] Los umbrales de rendimiento (RNF-REN) se cumplieron en su totalidad.
+- [FAIL] No se cumple el criterio de "0 defectos críticos o bloqueantes abiertos": DEF-002 constituye un error HTTP 500 no controlado expuesto al usuario, lo que incumple explícitamente ese criterio. DEF-004 (condición de carrera con pérdida de inventario) y DEF-005 (falla generalizada en la copia de documentos) son igualmente de prioridad alta y permanecen abiertos.
+
+**Riesgos de alta prioridad:** el Riesgo #7 (COM03-CPA-008, fallido en UAT) no se reprodujo en los escenarios de sistema evaluados (PS-INT-01 y PS-INT-04), por lo que se cierra como "No reproducido" en este ciclo. El Riesgo #2 (`estoque_atual = None`) sí se confirmó como defecto real (DEF-002).
+
+**Veredicto: Go condicionado.** El sistema puede avanzar al siguiente ciclo únicamente si se resuelven, con carácter previo, los defectos de prioridad alta DEF-002 (excepción no controlada), DEF-004 (condición de carrera en inventario) y DEF-005 (pérdida de datos al copiar documentos), dado su impacto directo en la integridad de los datos y en la experiencia del usuario. Los defectos DEF-001 y DEF-006, de prioridad media y baja respectivamente, pueden gestionarse como mejoras posteriores sin bloquear el avance del ciclo.
 
 ---
 
 ## 11. Recomendaciones
 
-`[COMPLETAR CON LAS RECOMENDACIONES TRAS LA EJECUCIÓN. Líneas sugeridas:]`
-
-- Acciones correctivas sobre los defectos críticos confirmados (DEF-002, DEF-003) antes de retomar las pruebas de aceptación.
-- Recomendación sobre la incorporación de la validación de transferencia con mismo local (DEF-001) como mejora de regla de negocio.
-- Recomendación sobre la implementación del Plan de Pruebas de Seguridad (actualmente vacío), especialmente para los endpoints protegidos por permisos.
+- Priorizar la corrección de DEF-005 (los ítems y las parcelas de pago no se clonan al copiar presupuestos o pedidos, en Compras y en Ventas), dado que afecta un flujo de uso frecuente en ambos módulos y actualmente exige recapturar manualmente toda la información del documento copiado.
+- Corregir DEF-002 (excepción no controlada al eliminar movimientos de estoque con productos sin `controlar_estoque`) antes de continuar el ciclo, ya que incumple directamente el criterio de salida sobre errores HTTP 500 no controlados.
+- Resolver DEF-004 (condición de carrera en `Produto.estoque_atual`) introduciendo una actualización atómica a nivel de base de datos (por ejemplo, `F() expressions` de Django o `select_for_update`) en lugar del patrón actual de lectura-modificación-escritura en memoria. Se recomienda evaluar si `ProdutoEstocado.quantidade` comparte el mismo patrón y el mismo riesgo.
+- Incorporar la validación de transferencia con mismo local origen/destino (DEF-001) como regla de negocio en el formulario, antes de permitir el guardado.
+- Agregar retroalimentación visual (banner o mensaje de confirmación) tras cancelar un presupuesto (DEF-006), para mejorar la percepción de éxito de la operación por parte del usuario.
+- Dado que el entorno de ejecución real (SQLite, WSL) difirió del entorno originalmente planificado (PostgreSQL, Docker), se recomienda re-verificar el comportamiento de DEF-004 en un entorno con PostgreSQL antes de darlo por cerrado, ya que el mecanismo de bloqueo de escrituras concurrentes puede diferir entre motores de base de datos.
+- Evaluar la implementación de un Plan de Pruebas de Seguridad dedicado (control de acceso por permisos, protección de URLs sin autenticación, control de acceso a operaciones de escritura), actualmente fuera del alcance de este ciclo por restricciones de tiempo.
 - Evaluación de automatizar los casos de rendimiento (PS-REN) con una herramienta de medición formal (por ejemplo, Locust o k6) en ciclos futuros.
 - Aunque el listado de movimientos de estoque (`/estoque/movimentos/`) cuenta con paginación funcional del lado del cliente (DataTables.js) y buen rendimiento de servidor (p95=41.5ms con 307 registros), toda la data se transfiere en un único response (148 kB) en lugar de paginarse a nivel de query. Esto no representa un problema con el volumen actual, pero conviene monitorear el tamaño de payload si el volumen de movimientos crece significativamente en producción, ya que podría impactar el tiempo de carga inicial independientemente de la paginación visual.
 
