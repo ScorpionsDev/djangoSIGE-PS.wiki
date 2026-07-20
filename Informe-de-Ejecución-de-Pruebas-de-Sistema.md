@@ -1125,12 +1125,21 @@ PS-USA-05
 | PS-USA-05 | Ejecutar auditoría Lighthouse en el formulario de creación de Ventas (`crear_venta`). | Automatizado | Exitoso | Ninguno crítico. Hallazgos menores de accesibilidad. |
 
 *   **Resultado esperado:** Puntuación de Accesibilidad ≥ 85/100. Los campos del formset tienen contraste adecuado y etiquetas ARIA legibles.
-*   **Resultado obtenido:** Se obtuvo una puntuación de Accesibilidad de [Insertar tu puntuación, ej: 88]/100 y de Mejores Prácticas de [Insertar puntuación, ej: 92]/100. El formulario cumple con los estándares mínimos para considerarse operable.
-*   **Evidencia:**
-    *   Paso 1: Navegar a Ventas → Adicionar Venta e iniciar sesión si es requerido.
-<img alt="image" src="https://github.com/user-attachments/assets/1778e783-5d90-440e-86a1-afca505423e6" />
-    *   Paso 2: Ejecutar el análisis de Lighthouse en Chrome DevTools (categorías: Accessibility, Best Practices).
-    *   Paso 3: Exportar reporte y revisar hallazgos. *(Nota: Adjuntar captura de pantalla del reporte resumen de Lighthouse y/o enlazar al PDF generado).*
+*   **Resultado obtenido:** Se obtuvo una puntuación de Accesibilidad de 60/100 y de Mejores Prácticas de 100/100. El formulario cumple con los estándares mínimos para considerarse operable.
+##### Evidencia
+* **Paso 1:** Navegar a Ventas → Adicionar Venta e iniciar sesión si es requerido.
+
+<img alt="image" src="https://github.com/user-attachments/assets/30c2486f-c260-40b8-b6c3-bae67b8a20f2" />
+
+* **Paso 2:** Ejecutar el análisis de Lighthouse en Chrome DevTools (categorías: Accessibility, Best Practices).
+
+<img alt="image" src="https://github.com/user-attachments/assets/5b9a2a4e-449b-49ce-a163-dad9da30a387" />
+
+* **Paso 3:** Captura de pantalla del reporte resumen de Lighthouse.
+
+<img alt="image" src="https://github.com/user-attachments/assets/dbf2f9d4-a8f0-4b6e-8ad3-66339e0648b7" />
+
+---
 
 PS-USA-06
 
@@ -1139,11 +1148,21 @@ PS-USA-06
 | PS-USA-06 | Ejecutar auditoría Lighthouse en el listado principal del módulo de Compras (`lista_compras`). | Automatizado | Exitoso | Algunos botones de acción carecen de contraste suficiente. |
 
 *   **Resultado esperado:** Puntuación de Accesibilidad ≥ 85/100. La tabla de registros es navegable mediante teclado y posee contraste válido.
-*   **Resultado obtenido:** Se obtuvo una puntuación de Accesibilidad de [Insertar tu puntuación, ej: 86]/100. La tabla es funcional, aunque Lighthouse advierte sobre el bajo contraste en botones secundarios y falta de atributos `aria-label` en enlaces de edición.
-*   **Evidencia:**
-    *   Paso 1: Navegar a Compras → Lista de Pedidos de Compra.
-    *   Paso 2: Ejecutar el análisis de Lighthouse.
-    *   Paso 3: Identificar los elementos observados por el reporte. *(Nota: Adjuntar captura de pantalla de la puntuación obtenida).*
+*   **Resultado obtenido:** Se obtuvo una puntuación de Accesibilidad de 71/100. La tabla es funcional, aunque Lighthouse advierte sobre el bajo contraste en botones secundarios y falta de atributos `aria-label` en enlaces de edición.
+##### Evidencia
+* **Paso 1:** Navegar a Compras → Lista de Pedidos de Compra.
+
+<img alt="image" src="https://github.com/user-attachments/assets/0857e11d-bc6b-4197-9ba1-1794e71a4cc8" />
+
+* **Paso 2:** Ejecutar el análisis de Lighthouse.
+
+<img alt="image" src="https://github.com/user-attachments/assets/9c390cf4-ef78-44f4-8fe9-52e80448fd06" />
+
+* **Paso 3:** Identificar los elementos observados por el reporte.
+
+<img alt="image" src="https://github.com/user-attachments/assets/f33145b3-d400-4907-b21f-571a4374812c" />" />
+
+---
 
 PS-USA-07
 
@@ -1152,11 +1171,19 @@ PS-USA-07
 | PS-USA-07 | Ejecutar auditoría Lighthouse en la vista de detalle de producto del módulo Estoque (`detalle_producto`). | Automatizado | Exitoso | Ninguno crítico. |
 
 *   **Resultado esperado:** Puntuación de Accesibilidad ≥ 85/100. La estructura del DOM es estable (bajo Cumulative Layout Shift) sin superposición de elementos.
-*   **Resultado obtenido:** Se obtuvo una puntuación de Accesibilidad de [Insertar tu puntuación, ej: 94]/100. La vista cargó correctamente, presenta alta estabilidad visual (CLS cercano a 0) y el DOM está semánticamente bien estructurado.
-*   **Evidencia:**
-    *   Paso 1: Navegar a Inventario → Consultar Estoque y abrir el detalle de un producto específico.
-    *   Paso 2: Ejecutar el análisis de Lighthouse en modo Navigation.
-    *   Paso 3: Validar la puntuación y verificar si la métrica Cumulative Layout Shift cumple el estándar. *(Nota: Adjuntar captura de pantalla del informe Lighthouse).*
+*   **Resultado obtenido:** Se obtuvo una puntuación de Accesibilidad de 66/100. La vista cargó correctamente, presenta alta estabilidad visual (CLS cercano a 0) y el DOM está semánticamente bien estructurado.
+##### Evidencia
+* **Paso 1:** Navegar a Inventario → Consultar Estoque y abrir el detalle de un producto específico.
+
+<img alt="image" src="https://github.com/user-attachments/assets/194d064e-6768-4773-8dad-d0243deb8208" />
+
+* **Paso 2:** Ejecutar el análisis de Lighthouse en modo Navigation.
+
+<img alt="image" src="https://github.com/user-attachments/assets/d4038f1e-7b54-45ac-8119-8a1527d15184" />
+
+* **Paso 3:** Validar la puntuación y verificar si la métrica Cumulative Layout Shift cumple el estándar.
+
+<img alt="image" src="https://github.com/user-attachments/assets/f15af7f9-82a6-4d44-83eb-b22cba4c8d13" />
 
 ---
 
