@@ -34,7 +34,7 @@
 ## 3. Introducción
 
 ### 3.1 Propósito
-El propósito de este plan de pruebas de aceptación es establecer el marco metodológico y operativo para evaluar y validar que los módulos de **Compras**, **Ventas** e **Inventario (Estoque)** del sistema ERP djangoSIGE satisfacen los criterios de aceptación acordados con el negocio. Este documento sirve como una guía formal para asegurar que los procesos de adquisición, distribución y control físico de mercaderías se ejecutan bajo flujos íntegros, libres de defectos críticos que pongan en riesgo la continuidad operacional de la empresa.
+El propósito de este plan de pruebas de aceptación es establecer el marco metodológico y operativo para evaluar y validar que los módulos de **Compras**, **Ventas** e **Inventario (Estoque)** del sistema ERP djangoSIGE satisfacen los criterios de aceptación acordados con el negocio. Este documento sirve como una guía formal para asegurar que los procesos de adquisición, distribución y control físico de mercaderías se ejecutan bajo flujos íntegros, libres de defectos críticos que pongan en riesgo la continuidad operacional.
 
 ### 3.2 Alcance del documento
 El alcance de este documento abarca la planificación y el detalle metodológico de las pruebas dinámicas de caja negra del nivel de aceptación de usuario (UAT). Específicamente, define:
