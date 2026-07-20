@@ -69,18 +69,25 @@ Este informe detalla los resultados de **39 casos de prueba** organizados en cin
 
 | Componente | Configuración utilizada |
 | :--- | :--- |
-| **Orquestador** | Docker Engine + Docker Compose v2.0+ |
+| **Sistema operativo del servidor** | WSL Ubuntu (Windows Subsystem for Linux) |
+| **Servidor WSGI** | Gunicorn 26.0.0 con 3 workers sync |
 | **Backend** | Django 5.2, Python 3.12 |
-| **Base de datos** | PostgreSQL 18 (contenedor aislado, independiente de producción) |
-| **Generación de PDF** | WeasyPrint con paquete `shared-mime-info` instalado en la imagen del contenedor |
-| **Locale del servidor** | `[COMPLETAR: indicar configuración de locale aplicada]` |
+| **Base de datos** | SQLite (archivo de base de datos local) |
+| **Servidor web frontal** | `No aplica (Django sirve directamente en modo DEBUG=True)` |
+| **Archivos estáticos** | `No aplica (Django sirve directamente en modo DEBUG=True)` |
 | **Navegadores** | Google Chrome 120+, Mozilla Firefox 122+, Microsoft Edge 120+ |
-| **Sistema operativo del cliente** | `[COMPLETAR]` |
+| **Sistema operativo del cliente** | Windows 11 |
 | **Resolución de pantalla** | Mínimo 1366×768 px |
-| **URL del entorno de pruebas** | `[COMPLETAR]` |
-| **Herramientas de medición (rendimiento)** | DevTools del navegador — pestaña Network |
-| **Datos de prueba** | Maestros precargados: fornecedores, clientes, productos (con y sin `controlar_estoque`), ≥ 2 locales de estoque, condiciones de pago variadas; fixtures de volumen: 50 productos, 200 movimientos |
-| **Usuarios de prueba** | (1) Administrador con todos los permisos; (2) Sin `faturar_pedidocompra`; (3) Sin `consultar_estoque`; (4) Solo lectura |
+| **URL del entorno de pruebas** | http://127.0.0.1:8000/ |
+| **Herramientas de medición (rendimiento)** | k6 v2.0.0 con scripts HTTP automatizados (login/CSRF de Django), midiendo http_req_duration sobre cada endpoint objetivo con thresholds codificados igual a los umbrales de referencia del plan |
+| **Datos de prueba** | Maestros precargados: fornecedores, clientes, productos (con y sin controlar_estoque), ≥ 2 locales de estoque, condiciones de pago variadas;
+
+Datos de volumen generados mediante management command personalizado (generar_fixtures_volumen):
+• 100 pedidos de compra
+• 200 movimientos de estoque (69 entradas, 70 salidas, 61 transferencias)
+• 52 productos
+• 16 fornecedores existentes |
+| **Usuarios de prueba** | Administrador con todos los permisos |
 
 ### 4.2. Limitaciones
 
@@ -93,7 +100,7 @@ Este informe detalla los resultados de **39 casos de prueba** organizados en cin
 
 ## 5. Estrategia de Pruebas Aplicada
 
-Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusivamente a través de la interfaz web del sistema desplegado en Docker. Las técnicas aplicadas fueron:
+Las pruebas de sistema se ejecutaron de forma predominantemente manual, interactuando a través de la interfaz web del sistema en el entorno de pruebas, con excepción de las pruebas de rendimiento que se automatizaron con k6. Las técnicas aplicadas fueron:
 
 - **Pruebas basadas en transición de estados:** se verificó que cancelar presupuestos y pedidos produce el estado correcto en la UI y que las acciones posteriores (conversión) quedan correctamente bloqueadas o deshabilitadas.
 - **Casos de uso / flujos de negocio completos:** se ejecutaron flujos end-to-end operados como un usuario real (presupuesto → cancelar/copiar/PDF; flujo compra → recepción → reversión; flujos combinados de movimientos de estoque).
@@ -101,6 +108,8 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 - **Análisis de valores límite:** para los casos de volumen (30 ítems exactos, 50 movimientos, 200 registros) y los umbrales de rendimiento (tiempos en segundos).
 - **Partición de equivalencia:** para los casos de seguridad (usuario con permiso vs. sin permiso; autenticado vs. no autenticado).
 - **Observación de comportamiento de sistema:** para los casos de usabilidad y confiabilidad, el evaluador registra la claridad de mensajes de error, la recuperación ante sesiones expiradas y la consistencia inmediata del estado del inventario.
+- **Pruebas de rendimiento automatizadas con k6:** los casos RNF-REN se ejecutaron con scripts k6 (en lugar de medición manual con DevTools), con umbrales (thresholds) codificados directamente desde los valores de referencia del plan, permitiendo un veredicto pass/fail objetivo y repetible en vez de un juicio manual por cronómetro.
+- **Pruebas de carga con usuarios concurrentes (k6 ramping-vus):** como complemento a las mediciones de rendimiento de un solo usuario, se ejecutó una prueba de carga en rampa (1 a 10 VUs) sobre `consultaestoque` para validar el comportamiento y la tasa de error del sistema bajo concurrencia.
 
 ---
 
@@ -770,34 +779,16 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Tiempo medido | Umbral |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **PS-REN-01** | Generar el PDF de un pedido de compra con 10 ítems; medir desde el clic en "Gerar PDF" hasta que el archivo está disponible para descarga. | Manual | Exitoso | `229` ms | ≤ 5 000 ms |
+| **PS-REN-01** | Generar el PDF de un pedido de compra con 10 ítems; medir desde el clic en "Gerar PDF" hasta que el archivo está disponible para descarga. | Automatizado (k6) | Exitoso | No se encontraron defectos |
 
-* **Resultado esperado:** El PDF se genera y descarga dentro de los 5 segundos. Si supera 5s, documentar el tiempo real.
-* **Resultado obtenido:** El PDF se genera y descarga en 229 ms, dentro de los 5 segundos.
-* **Herramienta:** DevTools del navegador → pestaña Network → columna "Time" de la respuesta al endpoint de generación de PDF.
+* **Resultado esperado:** El PDF se genera y descarga dentro del umbral. Si supera 5s, documentar el tiempo real.
+* **Resultado obtenido:** p(95) = 145ms (umbral ≤5000ms). 15/15 checks exitosos (200 OK, Content-Type application/pdf). Medido con k6, 5 iteraciones, sobre pedido de compra id=24.
+* **Herramienta:** scripts k6
 
 ##### Evidencia
 
-* **Paso 1:** Abrir DevTools (F12) → pestaña Network, activar captura.
-
-<img alt="image" src="https://github.com/user-attachments/assets/4863a76f-9b8c-4c1b-9263-b3b213128cd6" />
-
-* **Paso 2:** Abrir un pedido de compra con exactamente 10 ítems cargados.
-
-<img alt="image" src="https://github.com/user-attachments/assets/cf10cb83-2f0a-4b4b-999c-0e4ba451b4de" />
-
-* **Paso 3:** Hacer clic en "Gerar PDF".
-
-<img alt="image" src="https://github.com/user-attachments/assets/a66f1e1b-ac46-4584-aa29-37a26a26f0ac" />
-
-* **Paso 4:** Registrar el tiempo de respuesta de la solicitud en DevTools.
-
-<img alt="image" src="https://github.com/user-attachments/assets/e03b2471-996a-47a9-b0cd-e08cdd6df7ec" />
-<img alt="image" src="https://github.com/user-attachments/assets/c631eabb-c818-453f-9e5a-de8a5e8564a6" />
-
-* **Paso 5:** Verificar que el PDF está disponible y contiene los 10 ítems.
-
-<img alt="image" src="https://github.com/user-attachments/assets/e8d13250-d66e-4e99-a7c5-3504191c74c6" />
+<img alt="image" src="https://github.com/user-attachments/assets/c5281d47-8d8c-4bea-8e84-801a97eceaef" />
+<img alt="image" src="https://github.com/user-attachments/assets/c6fcf09e-ab41-488a-8f86-1d903e651d48" />
 
 ---
 
@@ -805,19 +796,36 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Tiempo medido | Umbral |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **PS-REN-02** | Cargar la pantalla `consultaestoque` con 50 productos en base de datos; medir el tiempo de renderizado completo. | Manual | PENDIENTE | `[COMPLETAR]` ms | ≤ 3 000 ms |
+| **PS-REN-02** | Cargar la pantalla `consultaestoque` con 50 productos en base de datos; medir el tiempo de renderizado completo. | Automatizado (k6) | Exitoso | No se encontraron defectos |
 
-* **Resultado esperado:** La pantalla carga completamente dentro de los 3 segundos.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado esperado:** La pantalla carga completamente dentro del umbral.
+* **Resultado obtenido:** p(95) = 8.96ms (umbral ≤3000ms). 10/10 checks exitosos. Medido con k6 sobre base con 52 productos y 200 movimientos de estoque (fixture de volumen).
 
 ##### Evidencia
 
-* **Paso 1:** Verificar con fixtures que hay al menos 50 productos con `controlar_estoque = True` en la base de datos.
-* **Paso 2:** Abrir DevTools → Network y limpiar registros.
-* **Paso 3:** Navegar a Estoque → Consulta de Estoque y hacer clic en BUSCAR (sin filtros).
-* **Paso 4:** Registrar el tiempo de la respuesta del servidor.
+<img alt="image" src="https://github.com/user-attachments/assets/e08bad68-dfd5-452e-b8de-1d28c4c70516" />
+<img alt="image" src="https://github.com/user-attachments/assets/7823d9a2-5b04-4c81-b25f-3f96f7519129" />
 
-<!-- INSERTAR CAPTURA DE DEVTOOLS AQUÍ -->
+##### Evidencia adicional — Prueba de carga con usuarios concurrentes (complemento a PS-REN-02)
+
+Como complemento a la medición de un solo usuario, se ejecutó una prueba de carga con usuarios virtuales (VUs) en rampa sobre `consultaestoque`, con la base de datos ya poblada por el fixture de volumen (100 pedidos de compra, 200 movimientos de estoque, 52 productos).
+
+| Parámetro | Valor |
+| :--- | :--- |
+| Perfil de carga | Rampa: 1→5 VUs (10s), 5→10 VUs (20s), sostenido en 10 VUs (20s), 10→0 VUs (10s) |
+| Duración total | 1m01.9s |
+| Peticiones totales | 700 (350 iteraciones completas) |
+| Umbral de rendimiento | p(95) < 3000ms |
+| Umbral de errores | tasa de fallos < 1% |
+
+* **Resultado esperado:** El sistema responde dentro del umbral incluso bajo 10 usuarios concurrentes, sin incrementar la tasa de errores.
+* **Resultado obtenido:** p(95) = 151.86ms (muy por debajo del umbral de 3000ms). Tasa de fallos = 0.00% (0 de 700 peticiones). 350/350 checks exitosos. Comportamiento estable durante toda la rampa, sin errores HTTP 5xx.
+* **Herramienta:** script k6 (`carga-consulta-estoque.js`), executor `ramping-vus`.
+
+##### Evidencia
+
+<img alt="image" src="https://github.com/user-attachments/assets/053d1e1b-77bb-46b3-969e-694e90c232b5" />
+<img alt="image" src="https://github.com/user-attachments/assets/d56b57f1-010a-4c27-890a-85653ec69c0b" />
 
 ---
 
@@ -825,19 +833,15 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Tiempo medido | Umbral |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **PS-REN-03** | Cargar el listado de pedidos de compra con 100 registros en base de datos; medir el tiempo de carga de la página. | Manual | PENDIENTE | `[COMPLETAR]` ms | ≤ 3 000 ms |
+| **PS-REN-03** | Cargar el listado de pedidos de compra con 100 registros en base de datos; medir el tiempo de carga de la página. | Automatizado (k6) | Exitoso | No se encontraron defectos |
 
-* **Resultado esperado:** El listado se renderiza dentro de los 3 segundos.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado esperado:** El listado se renderiza dentro del umbral. Si supera, documentar.
+* **Resultado obtenido:** p(95) = 49.07ms (umbral ≤3000ms). 10/10 checks exitosos. Medido con k6 sobre base con 100 pedidos de compra (fixture de volumen).
 
 ##### Evidencia
 
-* **Paso 1:** Verificar con fixtures que hay al menos 100 pedidos de compra en la base de datos.
-* **Paso 2:** Abrir DevTools → Network y limpiar registros.
-* **Paso 3:** Navegar a Compras → Pedidos de Compra → Lista.
-* **Paso 4:** Registrar el tiempo de carga de la página.
-
-<!-- INSERTAR CAPTURA DE DEVTOOLS AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/1c769b7f-c7e6-4bbb-ae02-32e4648da58a" />
+<img alt="image" src="https://github.com/user-attachments/assets/69304c6a-aef3-4ea9-8d25-c60340d4c4f3" />
 
 ---
 
@@ -845,19 +849,15 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Tiempo medido | Umbral |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **PS-REN-04** | Guardar un pedido de venta con 20 ítems (con campos de impuestos completos); medir el tiempo de respuesta del servidor hasta la redirección. | Manual | PENDIENTE | `[COMPLETAR]` ms | ≤ 4 000 ms |
+| **PS-REN-04** | Guardar un pedido de venta con 20 ítems (con campos de impuestos completos); medir el tiempo de respuesta del servidor hasta la redirección. | Automatizado (k6) | Exitoso | No se encontraron defectos |
 
-* **Resultado esperado:** La redirección ocurre dentro de los 4 segundos.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado esperado:** La redirección ocurre dentro del umbral.
+* **Resultado obtenido:** p(95) = 226.18ms (umbral ≤4000ms). 10/10 checks exitosos (302 redirect confirmado con `redirects:0`). Medido con k6, pedido de venta con 20 ítems, cliente id=3.
 
 ##### Evidencia
 
-* **Paso 1:** Crear un pedido de venta y agregar exactamente 20 ítems con campos de impuestos completos.
-* **Paso 2:** Abrir DevTools → Network y limpiar registros.
-* **Paso 3:** Hacer clic en SALVAR.
-* **Paso 4:** Registrar el tiempo de la solicitud POST hasta la redirección.
-
-<!-- INSERTAR CAPTURA DE DEVTOOLS AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/c2f2bee8-1bb9-449f-92aa-94083dc80073" />
+<img alt="image" src="https://github.com/user-attachments/assets/5e518145-4bca-4ff5-adb9-099575ccee21" />
 
 ---
 
@@ -869,20 +869,31 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-VOL-01** | Crear un pedido de compra con exactamente **30 ítems** de productos distintos y guardarlo. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-VOL-01** | Crear un pedido de compra con exactamente **30 ítems** de productos distintos y guardarlo. | Automatizado (k6) + verificación manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** El sistema guarda el pedido sin errores. Todos los ítems aparecen en el detalle y en el PDF generado.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** El pedido se guardó correctamente (HTTP 302, redirect de éxito). Se enviaron 30 ítems distintos (productos id 1 a 30, ciclando sobre los 52 productos existentes), cada uno con cantidad = 2, valor unitario = S/10.00 y `auto_calcular_impostos=on`. Subtotal por ítem = S/20.00 → total esperado = S/600.00. Fornecedor id=18, local de destino id=1. 2/2 checks exitosos. Medido con k6, iteración única.
+* **Herramienta:** script k6 (`ps-vol-01-pedido-compra-30-items.js`)
 
 ##### Evidencia
 
-* **Paso 1:** Abrir Compras → Adicionar Pedido de Compra.
-* **Paso 2:** Agregar exactamente 30 ítems con productos distintos, cantidades y precios.
-* **Paso 3:** Hacer clic en SALVAR y verificar que no hay errores.
-* **Paso 4:** Contar los ítems en el detalle del pedido guardado.
-* **Paso 5:** Generar el PDF y verificar que aparecen los 30 ítems.
+* **Paso 1:** Ejecutar el script k6 que arma dinámicamente el formset con 30 ítems y envía el POST a `/compras/pedidocompra/adicionar/`.
 
-<!-- INSERTAR CAPTURAS AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/240297d3-76e2-4436-b1cc-81ad5fc1205d" />
+<img alt="image" src="https://github.com/user-attachments/assets/afd96f5f-38ce-4f8c-aaec-17e84b8be91d" />
+
+* **Paso 2:** Abrir el pedido de compra recién creado en el navegador y verificar que aparecen los 30 ítems.
+
+<img alt="image" src="https://github.com/user-attachments/assets/3a7d2ed8-3efc-4e87-b042-f2ab82378782" />
+
+* **Paso 3:** Verificar que el total mostrado en el detalle es S/600.00.
+
+<img alt="image" src="https://github.com/user-attachments/assets/54d119f5-e9cf-45ac-b841-6a3c0033da9b" />
+
+* **Paso 4:** Generar el PDF del pedido y verificar que aparecen los 30 ítems sin truncamiento.
+
+<img alt="image" src="https://github.com/user-attachments/assets/f554d83f-4523-4bdd-a047-5b41ae690e60" />
+<img alt="image" src="https://github.com/user-attachments/assets/f0ea2957-ff31-4e14-b456-97d3f5211694" />
 
 ---
 
@@ -890,19 +901,26 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-VOL-02** | Crear un pedido de venta con exactamente **30 ítems** (con campos de impuestos completos en cada uno) y guardarlo. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-VOL-02** | Crear un pedido de venta con exactamente **30 ítems** (con campos de impuestos completos en cada uno) y guardarlo. | Automatizado (k6) + verificación manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** El sistema guarda el pedido sin errores ni truncamiento de datos. El total calculado es la suma correcta de todos los ítems.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** El pedido se guardó correctamente (HTTP 302, redirect de éxito). Se enviaron 30 ítems distintos (productos id 1 a 30, ciclando sobre los 52 productos existentes), cada uno con cantidad = 2, valor unitario = S/10.00 y campos de impuestos completos (ICMS/IPI en 0,00, `auto_calcular_impostos=on`). Subtotal por ítem = S/20.00 → total esperado = S/600.00. 0 checks fallidos. Medido con k6, cliente id=3, iteración única.
+* **Herramienta:** script k6 (`ps-vol-02-pedido-venta-30-items.js`)
+
 
 ##### Evidencia
 
-* **Paso 1:** Abrir Ventas → Adicionar Pedido de Venda.
-* **Paso 2:** Agregar exactamente 30 ítems con productos distintos y campos de impuestos (ICMS/IPI si aplican).
-* **Paso 3:** Hacer clic en SALVAR y verificar que no hay errores.
-* **Paso 4:** Verificar que el total mostrado en el detalle es la suma correcta de todos los subtotales.
+* **Paso 1:** Ejecutar el script k6 que arma dinámicamente el formset con 30 ítems y envía el POST a `/vendas/pedidovenda/adicionar/`.
 
-<!-- INSERTAR CAPTURAS AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/a087f638-fc3c-4cf4-9be8-1eacb13748a7" />
+
+* **Paso 2:** Abrir el pedido de venta recién creado en el navegador y verificar que aparecen los 30 ítems.
+
+<img alt="image" src="https://github.com/user-attachments/assets/f32476fd-10e6-48de-80c3-7f4da5f1dd65" />
+
+* **Paso 3:** Verificar que el total mostrado en el detalle es S/600.00.
+
+<img alt="image" src="https://github.com/user-attachments/assets/70e0875b-ccc8-4572-8be3-c66c20c5d750" />
 
 ---
 
@@ -910,19 +928,44 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-VOL-03** | Sobre un mismo producto, registrar **50 movimientos de entrada** (vía fixtures) y consultar su saldo en `consultaestoque`. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-VOL-03** | Sobre un mismo producto, registrar **50 movimientos de entrada** (vía fixtures) y consultar su saldo en `consultaestoque`. | Automatizado (k6) + verificación en BD | Fallido | Pérdida de actualizaciones de `estoque_atual` bajo ráfagas de escrituras concurrentes/rápidas sobre el mismo producto |
 
 * **Resultado esperado:** El saldo mostrado es la sumatoria exacta de todos los movimientos. La pantalla carga sin error ni timeout.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** Al registrar 50 entradas de 5.00 unidades cada una (incremento esperado = +250.00) mediante 50 peticiones POST consecutivas sin pausa entre ellas (mismo flujo que usa la UI, vía `/estoque/movimento/adicionarentrada/`), el campo `Produto.estoque_atual` no reflejó el incremento esperado (quedó en 0.00 en vez de 250.00), mientras que `ProdutoEstocado.quantidade` (stock por local) sí se actualizó correctamente (250.00). Se confirmó mediante pruebas de aislamiento que el problema es una condición de carrera dependiente del volumen/velocidad de peticiones: 
+  - 1 entrada aislada → incremento correcto.
+  - 5 entradas sin pausa → incremento correcto (+25.00 exacto).
+  - 50 entradas sin pausa → incremento incorrecto (pérdida total, +0.00 en vez de +250.00).
+  - 50 entradas con pausa de 300ms entre cada una → incremento correcto (+250.00 exacto).
+  
+  Esto confirma un patrón de "lost update": la actualización de `estoque_atual` se realiza leyendo el valor en Python, sumando en memoria y guardando (`prod.estoque_atual = prod.estoque_atual + quantidade; prod.save()`), sin operación atómica a nivel de base de datos. Bajo múltiples peticiones cercanas en el tiempo (procesadas por los 3 workers de Gunicorn del entorno), varias peticiones leen el mismo valor antes de que la anterior termine de persistir su escritura, y las actualizaciones se sobrescriben entre sí.
+* **Riesgo relacionado:** No corresponde directamente a ninguno de los 8 riesgos pre-identificados en el Plan de Pruebas; es un **hallazgo nuevo**, reportado como **DEF-004**.
 
 ##### Evidencia
 
-* **Paso 1:** Cargar los 50 movimientos de entrada mediante fixture o script de seed.
-* **Paso 2:** Navegar a Estoque → Consulta de Estoque y filtrar por el producto usado.
-* **Paso 3:** Verificar que el saldo mostrado es la suma correcta de todas las entradas.
-* **Paso 4:** Capturar el tiempo de carga de la pantalla.
+* **Paso 1:** Registrar el saldo inicial de `estoque_atual` para el producto de prueba (id=1) antes de la ráfaga de escrituras.
 
-<!-- INSERTAR CAPTURAS AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/d3d86c17-a581-492b-8f23-f3e322cf69f8" />
+
+* **Paso 2:** Ejecutar el script k6 que envía 50 peticiones POST consecutivas sin pausa, cada una creando una `EntradaEstoque` de 5.00 unidades para el mismo producto.
+
+<img alt="image" src="https://github.com/user-attachments/assets/d930f451-3bd6-49d6-b9d7-b39b0aae9dc0" />
+<img alt="image" src="https://github.com/user-attachments/assets/002e1326-f5b5-42c1-8c63-92c5e4d21484" />
+
+* **Paso 3:** Verificar el saldo final de `estoque_atual` y compararlo contra `ProdutoEstocado.quantidade` para el mismo producto y local.
+
+<img alt="image" src="https://github.com/user-attachments/assets/a3bbb802-8e70-43f6-b237-1377b10bcdec" />
+<img alt="image" src="https://github.com/user-attachments/assets/2fda1e9f-6046-4941-a933-9585abaf90e3" />
+
+* **Paso 4:** Prueba de aislamiento — repetir el mismo flujo con pausa de 300ms entre cada petición, confirmando que el incremento se calcula correctamente cuando no hay ráfaga.
+
+<img alt="image" src="https://github.com/user-attachments/assets/0bb184fa-87d0-4442-9cbd-c8027e1f5eeb" />
+<img alt="image" src="https://github.com/user-attachments/assets/c0be5fa2-23de-4e8c-801c-ff2da6457258" />
+<img alt="image" src="https://github.com/user-attachments/assets/c8221646-ed6a-46b8-8fc8-9429b00fff62" />
+<img alt="image" src="https://github.com/user-attachments/assets/da203c01-5ac7-4c33-bdc3-9d223cca8271" />
+
+* **Paso 5:** Navegar a Estoque → Consulta de Estoque y confirmar visualmente que el saldo mostrado en pantalla coincide con el valor observado en base de datos.
+
+<img alt="image" src="https://github.com/user-attachments/assets/5417faa9-cf21-49cd-9ba0-bda6c1bdf66a" />
 
 ---
 
@@ -930,19 +973,30 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 
 | ID | Descripción | Tipo | Estado | Defectos |
 | :--- | :--- | :--- | :--- | :--- |
-| **PS-VOL-04** | Cargar el listado de movimientos de estoque con **200 registros** en base de datos. | Manual | PENDIENTE | No se encontraron defectos |
+| **PS-VOL-04** | Cargar el listado de movimientos de estoque con **200 registros** en base de datos. | Automatizado (k6) + verificación manual | Exitoso | No se encontraron defectos |
 
 * **Resultado esperado:** El listado se renderiza correctamente. La paginación funciona si está implementada; de lo contrario, documentar el tiempo de carga.
-* **Resultado obtenido:** `[COMPLETAR CON EL RESULTADO OBTENIDO]`
+* **Resultado obtenido:** El listado carga correctamente (HTTP 200) con un total real de 307 movimientos en base de datos (176 entradas, 70 salidas, 61 transferencias — superando el mínimo de 200 requerido por el caso). p(95) = 41.5ms (umbral ≤3000ms) para la respuesta del servidor. 15/15 checks exitosos en 5 iteraciones, con tamaño de respuesta consistente (147,646 bytes / 148 kB) en cada corrida. La revisión de código confirmó que `MovimentoEstoqueListView` no implementa paginación a nivel de query de Django (construye la lista completa con `list(chain(...))` y la envía en un único response). Sin embargo, verificación manual en navegador confirmó que la vista **sí implementa paginación funcional del lado del cliente** vía DataTables.js (`jquery.dataTables.min.js`): la tabla muestra "Mostrando de 1 até 10 de 307 registros" con selector de resultados por página (10 por defecto) y navegación entre páginas (1, 2, 3... 31, Próximo), sin necesidad de nuevas peticiones al servidor. Inspección del panel Network confirmó que el documento principal cargó en 43ms, y todos los recursos asociados (scripts, estilos, fuentes) en su mayoría por debajo de 10ms, sin lentitud perceptible reportada por el evaluador.
+* **Herramienta:** script k6 (`ps-vol-04-listado-movimientos.js`) + Chrome DevTools (panel Network)
 
 ##### Evidencia
 
-* **Paso 1:** Verificar con fixtures que hay al menos 200 movimientos de estoque registrados.
-* **Paso 2:** Navegar a Estoque → Movimentos (listado general).
-* **Paso 3:** Verificar que la página carga correctamente y todos los movimientos son accesibles.
-* **Paso 4:** Si hay paginación, verificar que funciona correctamente entre páginas.
+* **Paso 1:** Confirmar en base de datos el total real de movimientos disponibles para la prueba.
 
-<!-- INSERTAR CAPTURAS AQUÍ -->
+<img alt="image" src="https://github.com/user-attachments/assets/7071823a-70ee-4ce9-ba6e-735b6311a6f4" />
+
+* **Paso 2:** Ejecutar el script k6 contra `/estoque/movimentos/` con 5 iteraciones.
+
+<img alt="image" src="https://github.com/user-attachments/assets/a4361dcc-edc2-45f1-ad70-571f42565602" />
+<img alt="image" src="https://github.com/user-attachments/assets/e9700e1a-65fe-426e-b8f9-39a7f9f72a02" />
+
+* **Paso 3:** Navegar a Estoque → Movimentos (listado general) y verificar que la paginación funciona correctamente entre páginas.
+
+<img alt="image" src="https://github.com/user-attachments/assets/4f22b624-af4e-4ed9-81e2-b791df94a463" />
+
+* **Paso 4:** Verificar mediante el panel Network de DevTools que la carga inicial es rápida y no hay lentitud perceptible al navegar entre páginas.
+
+<img alt="image" src="https://github.com/user-attachments/assets/c46ff13d-a0a9-476a-9799-b437f1ef96fd" />
 
 ---
 
@@ -1277,7 +1331,7 @@ Las pruebas de sistema se ejecutaron de forma **manual**, interactuando exclusiv
 | Ventas (PS-VEN) | 6 | 0 | 0 | 0 | 0% |
 | Estoque (PS-EST) | 4 | 0 | 0 | 0 | 0% |
 | Integración (PS-INT) | 4 | 0 | 0 | 0 | 0% |
-| Rendimiento (PS-REN) | 4 | 0 | 0 | 0 | 0% |
+| Rendimiento (PS-REN) | 4 | 4 | 4 | 0 | 100% |
 | Volumen (PS-VOL) | 4 | 0 | 0 | 0 | 0% |
 | Seguridad (PS-SEG) | 5 | 0 | 0 | 0 | 0% |
 | Usabilidad (PS-USA) | 4 | 0 | 0 | 0 | 0% |
