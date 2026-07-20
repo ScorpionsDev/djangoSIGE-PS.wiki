@@ -66,7 +66,7 @@ Verificar que el sistema djangosige, desplegado en un entorno réplica de produc
 | :--- | :--- | :--- | :--- |
 | RNF-REN | Rendimiento | Tiempos de respuesta de operaciones críticas: generación de PDF, consulta de estoque, carga de listados de pedidos | Alta |
 | RNF-VOL | Volumen | Comportamiento con grandes volúmenes: pedido con 30+ ítems, producto con 50+ movimientos acumulados, listado con 200 registros | Alta |
-| RNF-USA | Usabilidad | Claridad de mensajes de error; feedback visual de operaciones; navegación entre pantallas | Media |
+| RNF-USA | Usabilidad | Claridad de mensajes de error; feedback visual de operaciones; navegación entre pantallas; accesibilidad (contraste, atributos ARIA, estabilidad visual) mediante auditoría Lighthouse | Media |
 | RNF-CFG | Configuración | Funcionamiento correcto en Chrome 120+, Firefox 122+, Edge 120+; resolución mínima 1366×768 | Media |
 
 **Categorías no incluidas y justificación:**
@@ -146,12 +146,13 @@ Tipos de prueba aplicados en este nivel:
 | **Análisis de valores límite** | Pruebas de volumen (30 ítems exactos, 50 movimientos, 200 registros) y umbrales de rendimiento (tiempos en segundos). |
 | **Pruebas exploratorias dirigidas por riesgo** | Sobre los riesgos activos de la sección 10 (edge case `controlar_estoque=False`, mismo local en transferencia, herencia multi-tabla). |
 | **Observación de comportamiento de sistema** | Para usabilidad: el evaluador registra si los mensajes de error son claros, si existe feedback visual ante las operaciones y si la navegación entre pantallas mantiene consistencia de estado. |
+| **Auditoría automatizada de accesibilidad (Lighthouse)** | Para los casos PS-USA-05 a 07: evaluación automatizada de accesibilidad (contraste, atributos ARIA), buenas prácticas y estabilidad visual (Cumulative Layout Shift) sobre pantallas clave de Ventas, Compras y Estoque. Las puntuaciones obtenidas son de referencia orientativa y no constituyen criterio de aprobación/rechazo del caso. |
 
 ---
 
 ## 7. Casos de prueba
 
-El catálogo consta de **35 casos** (19 funcionales + 16 no funcionales), diseñados para verificar exclusivamente comportamientos observables a nivel de sistema completo que no son responsabilidad de los planes de Pruebas Unitarias/Funcionales, de Integración ni de Aceptación. Cada caso incluye una columna que explica por qué es exclusivo de este nivel de prueba.
+El catálogo consta de **38 casos** (19 funcionales + 19 no funcionales), diseñados para verificar exclusivamente comportamientos observables a nivel de sistema completo que no son responsabilidad de los planes de Pruebas Unitarias/Funcionales, de Integración ni de Aceptación. Cada caso incluye una columna que explica por qué es exclusivo de este nivel de prueba.
 
 ### 7.1 Módulo Compras — Flujos de sistema
 
@@ -260,6 +261,9 @@ Los umbrales son de referencia. Si el sistema supera un umbral, el evaluador doc
 | PS-USA-02 | Cancelar un presupuesto exitosamente; verificar que el sistema muestra feedback positivo antes de redirigir | Media | El usuario recibe un mensaje o banner de confirmación de la operación. No hay redirección silenciosa. |
 | PS-USA-03 | Navegar desde el listado de pedidos de compra al detalle de uno de ellos y volver al listado; verificar consistencia | Media | El listado no pierde el estado de navegación. Los estados de los pedidos son consistentes entre vistas. |
 | PS-USA-04 | Intentar eliminar un local de estoque en uso y verificar el mensaje de error mostrado al usuario | Media | El mensaje es claro y en lenguaje de negocio (no un error HTTP técnico o traceback de Django). El local no es eliminado. |
+| PS-USA-05 | Ejecutar auditoría Lighthouse en el formulario de creación de Ventas (`crear_venta`) | Media | Puntuación de Accesibilidad orientativa ≥ 85/100 (referencial, no bloqueante). Los campos del formset tienen contraste adecuado y etiquetas ARIA legibles. |
+| PS-USA-06 | Ejecutar auditoría Lighthouse en el listado principal del módulo de Compras (`lista_compras`) | Media | Puntuación de Accesibilidad orientativa ≥ 85/100 (referencial, no bloqueante). La tabla de registros es navegable mediante teclado y posee contraste válido. |
+| PS-USA-07 | Ejecutar auditoría Lighthouse en la vista de detalle de producto del módulo Estoque (`detalle_producto`) | Media | Puntuación de Accesibilidad orientativa ≥ 85/100 (referencial, no bloqueante). La estructura del DOM es estable (bajo Cumulative Layout Shift) sin superposición de elementos. |
 
 #### RNF-CFG — Compatibilidad de navegadores
 
@@ -290,6 +294,7 @@ Los umbrales son de referencia. Si el sistema supera un umbral, el evaluador doc
 | **Datos de prueba** | Maestros precargados: fornecedores, clientes, productos (con y sin `controlar_estoque`), ≥ 2 locales de estoque, condiciones de pago variadas; fixtures de volumen generados mediante management command dedicado (pedidos de compra, movimientos de estoque y productos adicionales) |
 | **Usuarios de prueba** | Administrador con todos los permisos |
 | **Herramientas de medición (rendimiento)** | k6 v2.0.0 con scripts HTTP automatizados (login/CSRF de Django), midiendo `http_req_duration` sobre cada endpoint objetivo, con thresholds codificados igual a los umbrales de referencia de este plan; complementado con Chrome DevTools (panel Network) para verificación manual |
+| **Herramientas de medición (usabilidad/accesibilidad)** | Lighthouse (Chrome DevTools), categorías Accessibility y Best Practices, en modo Navigation; puntuaciones utilizadas como referencia orientativa, sin carácter de criterio de aprobación/rechazo |
 | **Aislamiento entre ciclos** | Restauración desde fixtures entre ciclos de prueba |
 
 ---
@@ -345,11 +350,11 @@ Esta tabla muestra exactamente qué aspecto de cada requisito es verificado en c
 | RF-COM-01 | Fórmulas, validaciones de campo, CRUD básico, filtros de listado | — | COM01-CPA-001 al 010 (cancelar, copiar, vencimientos, descuento negativo) | Verificar que la opción de conversión desaparece en UI post-cancelación; herencia exhaustiva de campos al copiar; PDF de presupuesto (no pedido); persistencia del formset de pagamento |
 | RF-COM-02 | — | Interfaces ORM/signals de conversión | COM02-CPA-001 al 008 (conversión, herencia, estados) **completamente cubierto** | — *(sin casos en este plan)* |
 | RF-COM-03 | CRUD pedido, campos disabled, filtros | Flujo Compra→Inventario (ORM) | COM03-CPA-001 al 010 (recibir con/sin stock, PDF, cancelar, parcelas, atrasados) | Copiar pedido; flujo completo UI con reversión (PS-INT-01); cancelar pedido recibido (PS-INT-04); **+ volumen, rendimiento** |
-| RF-VEN-01 | Fórmulas ICMS/IPI/rateo, validaciones | — | VEN01-CPA-001 al 008 (cancelar, copiar, vencimientos, descuento) | Verificar bloqueo conversión en UI; herencia exhaustiva; PDF de presupuesto venta; generación de cuotas automáticas; ind_final; **+ volumen, usabilidad** |
+| RF-VEN-01 | Fórmulas ICMS/IPI/rateo, validaciones | — | VEN01-CPA-001 al 008 (cancelar, copiar, vencimientos, descuento) | Verificar bloqueo conversión en UI; herencia exhaustiva; PDF de presupuesto venta; generación de cuotas automáticas; ind_final; **+ volumen, usabilidad (Lighthouse en `crear_venta`)** |
 | RF-VEN-02 | — | — | VEN02-CPA-001 al 008 (conversión, herencia, estados, cliente inactivo) **completamente cubierto** | — *(sin casos en este plan)* |
 | RF-VEN-03 | CRUD pedido, campos disabled, filtros | Flujo Ventas→Inventario (ORM), AJAX | VEN03-CPA-001 al 010 (con/sin stock, PDF, cancelar, flete, parcelas) | Copiar pedido venta; flujo PS-INT-05 (CondicaoPagamento cruzado); **+ rendimiento** |
 | RF-EST-01 | Señal `pre_delete` (lógica de código) | Interfaces concurrentes, rollback, trazabilidad (PI-05, PI-06, PI-07) | EST01-CPA-001 al 010 (entradas/salidas/transferencias, reversiones, cantidad cero) | Asociación entrada→pedido compra visible en UI; asociación salida→pedido venta en UI; transferencia mismo local (riesgo); eliminar movimiento con producto sin control (riesgo); flujos combinados; **+ volumen** |
-| RF-EST-02 | — | Integridad referencial a nivel BD | EST02-CPA-001 al 008 (CRUD locales, consultas filtradas, eliminar local en uso) **completamente cubierto** | Mensaje de error claro al usuario al eliminar local en uso (ángulo de usabilidad); **+ usabilidad** |
+| RF-EST-02 | — | Integridad referencial a nivel BD | EST02-CPA-001 al 008 (CRUD locales, consultas filtradas, eliminar local en uso) **completamente cubierto** | Mensaje de error claro al usuario al eliminar local en uso (ángulo de usabilidad); **+ usabilidad (Lighthouse en `detalle_producto`)** |
 
 ### Anexo B — Evaluación de Usabilidad Técnica (Google Lighthouse)
 
