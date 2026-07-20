@@ -23,8 +23,8 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Requisito Asociado** | `RF-COM-01` |
 | **Prioridad** | Alta |
 | **Precondiciones** | Usuario autenticado. Proveedor y producto registrados. |
-| **Datos de Prueba** | `Fornecedor`: "Proveedor Test 1", `Produto`: "Produto A", `Quantidade`: 10.00, `Vl. Unit.`: 5.00 |
-| **Procedimiento** | 1. Navegar al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.<br>2. En la pestaña INFORMACIÓN, rellenar los campos de Fecha de emisión y Fecha de vencimiento, y verificar que el campo Estado se encuentre en "Aberto".<br>3. En la pestaña PROVEEDOR, seleccionar el campo Fornecedor ("Proveedor Test 1").<br>4. En la pestaña PRODUCTOS, ir a la sección de Itens, seleccionar el Producto ("Produto A"), rellenar Cantidad (10.00) y Vl. Unit. (5.00).<br>5. Presionar el botón SALVAR. |
+| **Datos de Prueba** | `Proveedor`: "Proveedor Test 1", `Producto`: "Producto A", `Cantidad`: 10.00, `Valor Unit.`: 5.00 |
+| **Procedimiento** | 1. Navegar al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.<br>2. En la pestaña INFORMACIÓN, rellenar los campos de Fecha de emisión y Fecha de vencimiento, y verificar que el campo Estado se encuentre en "Abierto".<br>3. En la pestaña PROVEEDOR, seleccionar el campo Proveedor ("Proveedor Test 1").<br>4. En la pestaña PRODUCTOS, ir a la sección de Ítems, seleccionar el Producto ("Producto A"), rellenar Cantidad (10.00) y Valor Unit. (5.00).<br>5. Presionar el botón SALVAR. |
 | **Resultado Esperado** | Presupuesto guardado con éxito. Redirección al listado con un banner verde de confirmación. |
 
 ---
@@ -38,8 +38,8 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Requisito Asociado** | `RF-COM-01` |
 | **Prioridad** | Alta |
 | **Precondiciones** | Usuario autenticado. |
-| **Datos de Prueba** | `Fornecedor`: [Vacío]. |
-| **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.<br>2. Completar la pestaña INFORMACIÓN y la pestaña PRODUCTOS agregando un ítem válido.<br>3. En la pestaña PROVEEDOR, dejar el combo de selección de Fornecedor en blanco.<br>4. Presionar el botón SALVAR. |
+| **Datos de Prueba** | `Proveedor`: [Vacío]. |
+| **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.<br>2. Completar la pestaña INFORMACIÓN y la pestaña PRODUCTOS agregando un ítem válido.<br>3. En la pestaña PROVEEDOR, dejar el combo de selección de Proveedor en blanco.<br>4. Presionar el botón SALVAR. |
 | **Resultado Esperado** | El sistema bloquea el envío y emite un mensaje en el campo de proveedor con un error indicando que es obligatorio. |
 
 ---
@@ -53,8 +53,8 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Requisito Asociado** | `RF-COM-01` |
 | **Prioridad** | Alta |
 | **Precondiciones** | Usuario autenticado. |
-| **Datos de Prueba** | `Fornecedor`: "Proveedor Test 1", sin productos agregados. |
-| **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.<br>2. Completar las pestañas INFORMACIÓN y PROVEEDOR seleccionando "Proveedor Test 1".<br>3. En la pestaña PRODUCTOS, no añadir ningún registro en la tabla de Itens.<br>4. Presionar el botón SALVAR. |
+| **Datos de Prueba** | `Proveedor`: "Proveedor Test 1", sin productos agregados. |
+| **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.<br>2. Completar las pestañas INFORMACIÓN y PROVEEDOR seleccionando "Proveedor Test 1".<br>3. En la pestaña PRODUCTOS, no añadir ningún registro en la tabla de Ítems.<br>4. Presionar el botón SALVAR. |
 | **Resultado Esperado** | El sistema retiene el formulario y muestra una alerta de error indicando que se requiere al menos un ítem. |
 
 ---
@@ -67,9 +67,9 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Confirmar la edición y persistencia de observaciones generales en un presupuesto creado. |
 | **Requisito Asociado** | `RF-COM-01` |
 | **Prioridad** | Media |
-| **Precondiciones** | Presupuesto creado previamente en estado "Aberto". |
-| **Datos de Prueba** | `Observações`: "Presupuesto editado para revisión de flete". |
-| **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y abrir el presupuesto creado.<br>2. En la pestaña INFORMACIÓN, rellenar el campo de texto libre Observações con los datos de prueba.<br>3. Presionar el botón SALVAR. |
+| **Precondiciones** | Presupuesto creado previamente en estado "Abierto". |
+| **Datos de Prueba** | `Observaciones`: "Presupuesto editado para revisión de flete". |
+| **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y abrir el presupuesto creado.<br>2. En la pestaña INFORMACIÓN, rellenar el campo de texto libre Observaciones con los datos de prueba.<br>3. Presionar el botón SALVAR. |
 | **Resultado Esperado** | Presupuesto guardado correctamente y observaciones actualizadas al reabrir el formulario. |
 
 ---
@@ -83,9 +83,9 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Requisito Asociado** | `RF-COM-01` |
 | **Prioridad** | Media |
 | **Precondiciones** | Existe un presupuesto registrado previamente. |
-| **Datos de Prueba** | Presupuesto en estado "Cancelado" o "Baixado". |
-| **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y abrir el presupuesto de prueba.<br>2. Hacer clic en el botón GENERAR COPIA DEL PRESUPUESTO situado en la cabecera.<br>3. Verificar el nuevo formulario autocompletado en estado "Aberto" y presionar el botón SALVAR. |
-| **Resultado Esperado** | Creación de un presupuesto duplicado idéntico en estado "Aberto" con un ID único correlativo. |
+| **Datos de Prueba** | Presupuesto en estado "Cancelado" o "Dado de Baja". |
+| **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y abrir el presupuesto de prueba.<br>2. Hacer clic en el botón GENERAR COPIA DEL PRESUPUESTO situado en la cabecera.<br>3. Verificar el nuevo formulario autocompletado en estado "Abierto" y presionar el botón SALVAR. |
+| **Resultado Esperado** | Creación de un presupuesto duplicado idéntico en estado "Abierto" con un ID único correlativo. |
 
 ---
 
@@ -97,7 +97,7 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Validar la transición del estado de un presupuesto a "Cancelado" mediante la acción de la cabecera. |
 | **Requisito Asociado** | `RF-COM-01` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Presupuesto de compra en estado "Aberto". |
+| **Precondiciones** | Presupuesto de compra en estado "Abierto". |
 | **Datos de Prueba** | Presupuesto de compra seleccionado de la lista. |
 | **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y abrir el presupuesto de prueba.<br>2. Hacer clic en el botón CANCELAR situado en el encabezado. |
 | **Resultado Esperado** | El estado del documento cambia a "Cancelado" y se bloquea su edición posterior. |
@@ -113,7 +113,7 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Requisito Asociado** | `RF-COM-01` |
 | **Prioridad** | Media |
 | **Precondiciones** | Fecha de ejecución actual es 29/06/2026. |
-| **Datos de Prueba** | `Fecha de vencimiento` (Data de vencimento): "25/06/2026". |
+| **Datos de Prueba** | `Fecha de vencimiento`: "25/06/2026". |
 | **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.<br>2. En la pestaña INFORMACIÓN, ingresar una fecha de vencimiento pasada ("25/06/2026").<br>3. Completar los campos de proveedor y artículos, y presionar el botón SALVAR.<br>4. Consultar el listado general de presupuestos de compra. |
 | **Resultado Esperado** | El presupuesto recién creado figura en la pestaña o listado de "Vencidos" con su correspondiente indicador. |
 
@@ -128,9 +128,9 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Requisito Asociado** | `RF-COM-01` |
 | **Prioridad** | Media |
 | **Precondiciones** | Formulario de presupuesto de compra abierto. |
-| **Datos de Prueba** | `Desconto`: `-10.00`. |
-| **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.<br>2. Completar los datos generales de la pestaña de información y la pestaña de proveedor.<br>3. En la pestaña PRODUCTOS, en el campo Desconto ingresar el valor negativo `-10.00`.<br>4. Presionar el botón SALVAR. |
-| **Resultado Esperado** | El sistema no permite el ingreso de cantidad negativas en el campo desconto ya que no acepta el negativo poniendo solo el valor positivamente. |
+| **Datos de Prueba** | `Descuento`: `-10.00`. |
+| **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.<br>2. Completar los datos generales de la pestaña de información y la pestaña de proveedor.<br>3. En la pestaña PRODUCTOS, en el campo Descuento ingresar el valor negativo `-10.00`.<br>4. Presionar el botón SALVAR. |
+| **Resultado Esperado** | El sistema no permite el ingreso de cantidad negativas en el campo descuento ya que no acepta el negativo poniendo solo el valor positivamente. |
 
 ---
 
@@ -143,8 +143,8 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Requisito Asociado** | `RF-COM-01` |
 | **Prioridad** | Alta |
 | **Precondiciones** | Usuario autenticado. Proveedor y múltiples productos registrados. |
-| **Datos de Prueba** | `Fornecedor`: "Proveedor Test 1", Producto A (10.00 unidades a 5.00), Producto B (5.00 unidades a 10.00). |
-| **Procedimiento** | 1. Navegar al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.<br>2. En la pestaña INFORMACIÓN, rellenar Fecha de emisión y Fecha de vencimiento.<br>3. En la pestaña PROVEEDOR, seleccionar Fornecedor ("Proveedor Test 1").<br>4. En la pestaña PRODUCTOS, ir a la sección de Itens, añadir el Producto A con cantidad 10.00 y valor unitario 5.00.<br>5. Presionar el botón AÑADIR en la sección de ítems, añadir el Producto B con cantidad 5.00 y valor unitario 10.00.<br>6. Presionar el botón SALVAR. |
+| **Datos de Prueba** | `Proveedor`: "Proveedor Test 1", Producto A (10.00 unidades a 5.00), Producto B (5.00 unidades a 10.00). |
+| **Procedimiento** | 1. Navegar al módulo de Compras, luego ingresar a Presupuestos de compra y presionar el botón AÑADIR.<br>2. En la pestaña INFORMACIÓN, rellenar Fecha de emisión y Fecha de vencimiento.<br>3. En la pestaña PROVEEDOR, seleccionar Proveedor ("Proveedor Test 1").<br>4. En la pestaña PRODUCTOS, ir a la sección de Ítems, añadir el Producto A con cantidad 10.00 y valor unitario 5.00.<br>5. Presionar el botón AÑADIR en la sección de ítems, añadir el Producto B con cantidad 5.00 y valor unitario 10.00.<br>6. Presionar el botón SALVAR. |
 | **Resultado Esperado** | Presupuesto guardado con éxito. Redirección al listado con un banner verde de confirmación y total general calculado en 100.00 (50.00 + 50.00). |
 
 ---
@@ -154,29 +154,29 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | Campo | Especificación |
 | :--- | :--- |
 | **ID** | `COM01-CPA-010` |
-| **Descripción** | Verificar que al modificar un presupuesto en estado Aberto agregando nuevos artículos en la grilla, el sistema recalcule el total del documento correctamente. |
+| **Descripción** | Verificar que al modificar un presupuesto en estado Abierto agregando nuevos artículos en la grilla, el sistema recalcule el total del documento correctamente. |
 | **Requisito Asociado** | `RF-COM-01` |
 | **Prioridad** | Media |
-| **Precondiciones** | Presupuesto en estado Aberto creado previamente con un producto (total 50.00). |
+| **Precondiciones** | Presupuesto en estado Abierto creado previamente con un producto (total 50.00). |
 | **Datos de Prueba** | Agregar Producto B (2.00 unidades a 10.00). |
-| **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y abrir el presupuesto guardado en la prueba anterior.<br>2. En la pestaña PRODUCTOS, ir a la sección de Itens y hacer clic en el botón AÑADIR.<br>3. Seleccionar el Producto B, rellenar la cantidad (2.00) y el valor unitario (10.00).<br>4. Presionar el botón SALVAR. |
+| **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y abrir el presupuesto guardado en la prueba anterior.<br>2. En la pestaña PRODUCTOS, ir a la sección de Ítems y hacer clic en el botón AÑADIR.<br>3. Seleccionar el Producto B, rellenar la cantidad (2.00) y el valor unitario (10.00).<br>4. Presionar el botón SALVAR. |
 | **Resultado Esperado** | Presupuesto editado guardado con éxito y total general actualizado a 70.00 (50.00 + 20.00). |
 
 ---
 
 ### 2.2. Requisito RF-COM-02: Conversión de Presupuesto a Pedido de Compra
 
-#### COM02-CPA-001: Conversión Exitosa de Presupuesto Aberto
+#### COM02-CPA-001: Conversión Exitosa de Presupuesto Abierto
 
 | Campo | Especificación |
 | :--- | :--- |
 | **ID** | `COM02-CPA-001` |
-| **Descripción** | Validar la generación de un pedido de compra a partir de un presupuesto en estado "Aberto". |
+| **Descripción** | Validar la generación de un pedido de compra a partir de un presupuesto en estado "Abierto". |
 | **Requisito Asociado** | `RF-COM-02` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Existe un presupuesto en estado "Aberto". |
+| **Precondiciones** | Existe un presupuesto en estado "Abierto". |
 | **Datos de Prueba** | ID del presupuesto origen. |
-| **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y abrir el presupuesto Aberto.<br>2. Hacer clic en el botón GENERAR PEDIDO situado en la cabecera.<br>3. Verificar que el formulario de pedido contenga todos los datos y pulsar el botón SALVAR. |
+| **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y abrir el presupuesto Abierto.<br>2. Hacer clic en el botón GENERAR PEDIDO situado en la cabecera.<br>3. Verificar que el formulario de pedido contenga todos los datos y pulsar el botón SALVAR. |
 | **Resultado Esperado** | El pedido de compra se crea con éxito heredando la referencia y los ítems del presupuesto origen. |
 
 ---
@@ -237,7 +237,7 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Precondiciones** | ID `99999` no está registrado en la base de datos. |
 | **Datos de Prueba** | `pk`: `99999`. |
 | **Procedimiento** | 1. Ingresar en la barra de direcciones del navegador web la URL directa: `http://localhost:8000/compras/orcamento/gerar-pedido/99999/`. |
-| **Resultado Esperado** | El servidor intercepta la petición y responde con un error 404 de recurso no encontrado en la pagina web adeucado con un boton para volver. |
+| **Resultado Esperado** | El servidor intercepta la petición y responde con un error 404 de recurso no encontrado en la pagina web adecuado con un botón para volver. |
 
 ---
 
@@ -249,10 +249,10 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Verificar que el presupuesto origen cambie su estado interno para denotar su conversión a pedido. |
 | **Requisito Asociado** | `RF-COM-02` |
 | **Prioridad** | Alta |
-| **Precondiciones** | Presupuesto en estado "Aberto". |
+| **Precondiciones** | Presupuesto en estado "Abierto". |
 | **Datos de Prueba** | ID del presupuesto origen. |
-| **Procedimiento** | 1. Abrir el presupuesto Aberto y presionar el botón GENERAR PEDIDO.<br>2. Presionar el botón SALVAR en el formulario del pedido.<br>3. Regresar al módulo de Compras, luego ingresar a Presupuestos de compra y buscar el presupuesto original. |
-| **Resultado Esperado** | El estado del presupuesto origen cambia a "Baixado" y ya no es editable. |
+| **Procedimiento** | 1. Abrir el presupuesto Abierto y presionar el botón GENERAR PEDIDO.<br>2. Presionar el botón SALVAR en el formulario del pedido.<br>3. Regresar al módulo de Compras, luego ingresar a Presupuestos de compra y buscar el presupuesto original. |
+| **Resultado Esperado** | El estado del presupuesto origen cambia a "Dado de Baja" y ya no es editable. |
 
 ---
 
@@ -279,7 +279,7 @@ Este conjunto de pruebas simula escenarios reales de negocio para asegurar que l
 | **Descripción** | Validar que la anulación del pedido generado no impacte destructivamente sobre el presupuesto origen. |
 | **Requisito Asociado** | `RF-COM-02` |
 | **Prioridad** | Media |
-| **Precondiciones** | Pedido creado a partir de un presupuesto y en estado Aberto. |
+| **Precondiciones** | Pedido creado a partir de un presupuesto y en estado Abierto. |
 | **Datos de Prueba** | ID del pedido de compra. |
 | **Procedimiento** | 1. Ir al módulo de Compras, luego ingresar a Pedidos de Compra y abrir el pedido de prueba.<br>2. Hacer clic en el botón CANCELAR situado en el encabezado del pedido.<br>3. Ir al módulo de Compras, luego ingresar a Presupuestos de compra y revisar el presupuesto de origen. |
 | **Resultado Esperado** | El pedido pasa al estado "Cancelado" y el presupuesto origen permanece inalterado. |
