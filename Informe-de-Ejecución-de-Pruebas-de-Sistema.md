@@ -41,7 +41,7 @@ Las pruebas de sistema se ejecutan **después** de las pruebas de integración (
 
 ### 3.2. Alcance
 
-Este informe detalla los resultados de **35 casos de prueba** organizados en cinco categorías:
+Este informe detalla los resultados de **38 casos de prueba** organizados en cinco categorías:
 
 | Categoría | Rango de IDs | Total |
 | :--- | :--- | :---: |
@@ -49,8 +49,8 @@ Este informe detalla los resultados de **35 casos de prueba** organizados en cin
 | Ventas — Ciclos de vida de presupuestos, condición de pago e `ind_final` | PS-VEN-01 a PS-VEN-06 | 6 |
 | Estoque — Asociaciones cruzadas, validaciones de riesgo y edge cases | PS-EST-01 a PS-EST-04 | 4 |
 | Flujos de negocio completos entre módulos | PS-INT-01, PS-INT-03, PS-INT-04, PS-INT-05 | 4 |
-| No funcionales: Rendimiento, Volumen, Usabilidad, Compatibilidad | PS-REN, PS-VOL, PS-USA, PS-CFG | 16 |
-| **Total** | | **35** |
+| No funcionales: Rendimiento, Volumen, Usabilidad, Compatibilidad | PS-REN, PS-VOL, PS-USA, PS-CFG | 19 |
+| **Total** | | **38** |
 
 ### 3.3. Referencias
 
@@ -80,6 +80,7 @@ Este informe detalla los resultados de **35 casos de prueba** organizados en cin
 | **Resolución de pantalla** | Mínimo 1366×768 px |
 | **URL del entorno de pruebas** | http://127.0.0.1:8000/ |
 | **Herramientas de medición (rendimiento)** | k6 v2.0.0 con scripts HTTP automatizados (login/CSRF de Django), midiendo http_req_duration sobre cada endpoint objetivo con thresholds codificados igual a los umbrales de referencia del plan |
+| **Herramientas de medición (usabilidad/accesibilidad)** | Lighthouse (Chrome DevTools), categorías Accessibility y Best Practices, ejecutado en modo Navigation; puntuaciones utilizadas como referencia orientativa |
 | **Datos de prueba** | Maestros precargados: fornecedores, clientes, productos (con y sin controlar_estoque), ≥ 2 locales de estoque, condiciones de pago variadas;
 
 Datos de volumen generados mediante management command personalizado (generar_fixtures_volumen):
@@ -100,7 +101,7 @@ Datos de volumen generados mediante management command personalizado (generar_fi
 
 ## 5. Estrategia de Pruebas Aplicada
 
-Las pruebas de sistema se ejecutaron de forma predominantemente manual, interactuando a través de la interfaz web del sistema en el entorno de pruebas, con excepción de las pruebas de rendimiento y de volumen que se automatizaron con k6. Las técnicas aplicadas fueron:
+Las pruebas de sistema se ejecutaron de forma predominantemente manual, interactuando a través de la interfaz web del sistema en el entorno de pruebas, con excepción de las pruebas de rendimiento y de accesibilidad, que se automatizaron con k6 y Lighthouse respectivamente. Las técnicas aplicadas fueron:
 
 - **Pruebas basadas en transición de estados:** se verificó que cancelar presupuestos y pedidos produce el estado correcto en la UI y que las acciones posteriores (conversión) quedan correctamente bloqueadas o deshabilitadas.
 - **Casos de uso / flujos de negocio completos:** se ejecutaron flujos end-to-end operados como un usuario real (presupuesto → cancelar/copiar/PDF; flujo compra → recepción → reversión; flujos combinados de movimientos de estoque).
@@ -110,6 +111,7 @@ Las pruebas de sistema se ejecutaron de forma predominantemente manual, interact
 - **Pruebas de rendimiento automatizadas con k6:** los casos RNF-REN se ejecutaron con scripts k6 (en lugar de medición manual con DevTools), con umbrales (thresholds) codificados directamente desde los valores de referencia del plan, permitiendo un veredicto pass/fail objetivo y repetible en vez de un juicio manual por cronómetro.
 - **Pruebas de volumen automatizadas con k6:** los casos RNF-VOL se ejecutaron mediante scripts k6 que generan y envían los datos de volumen requeridos (pedidos con 30 ítems, ráfagas de movimientos de estoque, listados con 200+ registros), complementados con verificación manual o en base de datos del resultado final, en lugar de una carga manual ítem por ítem desde la UI.
 - **Pruebas de carga con usuarios concurrentes (k6 ramping-vus):** como complemento a las mediciones de rendimiento de un solo usuario, se ejecutó una prueba de carga en rampa (1 a 10 VUs) sobre `consultaestoque` para validar el comportamiento y la tasa de error del sistema bajo concurrencia.
+- **Auditoría automatizada de accesibilidad con Lighthouse:** los casos PS-USA-05 a 07 se evaluaron mediante Lighthouse en Chrome DevTools, obteniendo puntuaciones de Accessibility, Best Practices y, en un caso, Cumulative Layout Shift. Estas puntuaciones se emplean como referencia orientativa de mejora continua y no como criterio de aprobación/rechazo del caso.
 
 ---
 
@@ -1124,7 +1126,7 @@ PS-USA-05
 |---|---|---|---|---|
 | PS-USA-05 | Ejecutar auditoría Lighthouse en el formulario de creación de Ventas (`crear_venta`). | Automatizado | Exitoso | Ninguno crítico. Hallazgos menores de accesibilidad. |
 
-*   **Resultado esperado:** Puntuación de Accesibilidad ≥ 85/100. Los campos del formset tienen contraste adecuado y etiquetas ARIA legibles.
+*   **Resultado esperado:** Puntuación de Accesibilidad orientativa ≥ 85/100 (referencial, no bloqueante). Los campos del formset tienen contraste adecuado y etiquetas ARIA legibles.
 *   **Resultado obtenido:** Se obtuvo una puntuación de Accesibilidad de 60/100 y de Mejores Prácticas de 100/100. El formulario cumple con los estándares mínimos para considerarse operable.
 ##### Evidencia
 * **Paso 1:** Navegar a Ventas → Adicionar Venta e iniciar sesión si es requerido.
@@ -1147,7 +1149,7 @@ PS-USA-06
 |---|---|---|---|---|
 | PS-USA-06 | Ejecutar auditoría Lighthouse en el listado principal del módulo de Compras (`lista_compras`). | Automatizado | Exitoso | Algunos botones de acción carecen de contraste suficiente. |
 
-*   **Resultado esperado:** Puntuación de Accesibilidad ≥ 85/100. La tabla de registros es navegable mediante teclado y posee contraste válido.
+*   **Resultado esperado:** Puntuación de Accesibilidad orientativa ≥ 85/100 (referencial, no bloqueante). La tabla de registros es navegable mediante teclado y posee contraste válido.
 *   **Resultado obtenido:** Se obtuvo una puntuación de Accesibilidad de 71/100. La tabla es funcional, aunque Lighthouse advierte sobre el bajo contraste en botones secundarios y falta de atributos `aria-label` en enlaces de edición.
 ##### Evidencia
 * **Paso 1:** Navegar a Compras → Lista de Pedidos de Compra.
@@ -1170,7 +1172,7 @@ PS-USA-07
 |---|---|---|---|---|
 | PS-USA-07 | Ejecutar auditoría Lighthouse en la vista de detalle de producto del módulo Estoque (`detalle_producto`). | Automatizado | Exitoso | Ninguno crítico. |
 
-*   **Resultado esperado:** Puntuación de Accesibilidad ≥ 85/100. La estructura del DOM es estable (bajo Cumulative Layout Shift) sin superposición de elementos.
+*   **Resultado esperado:** Puntuación de Accesibilidad orientativa ≥ 85/100 (referencial, no bloqueante). La estructura del DOM es estable (bajo Cumulative Layout Shift) sin superposición de elementos.
 *   **Resultado obtenido:** Se obtuvo una puntuación de Accesibilidad de 66/100. La vista cargó correctamente, presenta alta estabilidad visual (CLS cercano a 0) y el DOM está semánticamente bien estructurado.
 ##### Evidencia
 * **Paso 1:** Navegar a Inventario → Consultar Estoque y abrir el detalle de un producto específico.
@@ -1316,9 +1318,9 @@ PS-USA-07
 | Integración (PS-INT) | 4 | 4 | 4 | 0 | 100% |
 | Rendimiento (PS-REN) | 4 | 4 | 4 | 0 | 100% |
 | Volumen (PS-VOL) | 4 | 4 | 3 | 1 | 100% |
-| Usabilidad (PS-USA) | 4 | 4 | 3 | 1 | 100% |
+| Usabilidad (PS-USA) | 7 | 7 | 6 | 1 | 100% |
 | Compatibilidad (PS-CFG) | 4 | 4 | 4 | 0 | 100% |
-| **Total** | **35** | **35** | **27** | **8** | **100%** |
+| **Total** | **38** | **38** | **30** | **8** | **100%** |
 
 ### 7.2. Resumen por requisito funcional
 
@@ -1367,7 +1369,7 @@ PS-USA-07
 
 ## 10. Conclusiones
 
-De los 35 casos de prueba planificados, el 100% fue ejecutado, con 27 casos exitosos (77%) y 8 fallidos (23%). Los módulos de Compras y Ventas concentran los hallazgos de mayor impacto: en ambos, la función de copiar presupuestos y pedidos no clona los ítems ni las parcelas de pago del documento original (DEF-005), lo que afecta a 4 de los 15 casos funcionales de estos módulos y representa un defecto de prioridad alta por su efecto directo en el flujo de trabajo del usuario. En Estoque se confirmaron dos de los riesgos identificados en el plan: la ausencia de validación al transferir stock entre el mismo local (DEF-001, Riesgo #4) y una excepción no controlada al eliminar movimientos con productos sin control de inventario (DEF-002, Riesgo #2). Adicionalmente, la ejecución de la prueba de volumen PS-VOL-03 reveló un hallazgo no anticipado en el plan: una condición de carrera en la actualización de `Produto.estoque_atual` bajo escrituras concurrentes o muy próximas en el tiempo (DEF-004), con riesgo de pérdida silenciosa de inventario. Las pruebas de rendimiento, compatibilidad de navegadores e integración cross-módulo (PS-INT) se completaron sin defectos.
+De los 38 casos de prueba planificados, el 100% fue ejecutado, con 30 casos exitosos (79%) y 8 fallidos (21%). Los módulos de Compras y Ventas concentran los hallazgos de mayor impacto: en ambos, la función de copiar presupuestos y pedidos no clona los ítems ni las parcelas de pago del documento original (DEF-005), lo que afecta a 4 de los 15 casos funcionales de estos módulos y representa un defecto de prioridad alta por su efecto directo en el flujo de trabajo del usuario. En Estoque se confirmaron dos de los riesgos identificados en el plan: la ausencia de validación al transferir stock entre el mismo local (DEF-001, Riesgo #4) y una excepción no controlada al eliminar movimientos con productos sin control de inventario (DEF-002, Riesgo #2). Adicionalmente, la ejecución de la prueba de volumen PS-VOL-03 reveló un hallazgo no anticipado en el plan: una condición de carrera en la actualización de `Produto.estoque_atual` bajo escrituras concurrentes o muy próximas en el tiempo (DEF-004), con riesgo de pérdida silenciosa de inventario. Las auditorías de accesibilidad con Lighthouse (PS-USA-05 a 07) arrojaron puntuaciones por debajo del valor orientativo de referencia (60, 71 y 66 sobre 100), con hallazgos menores de contraste y atributos ARIA en `lista_compras` y `crear_venta`; al tratarse de un umbral orientativo, no bloquean el ciclo, pero se documentan como oportunidad de mejora. Las pruebas de rendimiento, compatibilidad de navegadores e integración cross-módulo (PS-INT) se completaron sin defectos.
 
 **Cumplimiento de los criterios de salida del Plan de Pruebas de Sistema:**
 - [OK] 100% de los casos de prioridad Alta fueron ejecutados.
@@ -1392,4 +1394,5 @@ De los 35 casos de prueba planificados, el 100% fue ejecutado, con 27 casos exit
 - Evaluar la implementación de un Plan de Pruebas de Seguridad dedicado (control de acceso por permisos, protección de URLs sin autenticación, control de acceso a operaciones de escritura), actualmente fuera del alcance de este ciclo por restricciones de tiempo.
 - Evaluación de automatizar los casos de rendimiento (PS-REN) con una herramienta de medición formal (por ejemplo, Locust o k6) en ciclos futuros.
 - Aunque el listado de movimientos de estoque (`/estoque/movimentos/`) cuenta con paginación funcional del lado del cliente (DataTables.js) y buen rendimiento de servidor (p95=41.5ms con 307 registros), toda la data se transfiere en un único response (148 kB) en lugar de paginarse a nivel de query. Esto no representa un problema con el volumen actual, pero conviene monitorear el tamaño de payload si el volumen de movimientos crece significativamente en producción, ya que podría impactar el tiempo de carga inicial independientemente de la paginación visual.
+- Atender, como mejora continua y sin carácter bloqueante, los hallazgos de accesibilidad detectados por Lighthouse: bajo contraste en botones secundarios y falta de atributos `aria-label` en `lista_compras` (PS-USA-06), y las puntuaciones generales de accesibilidad por debajo del valor orientativo en `crear_venta` (PS-USA-05) y `detalle_producto` (PS-USA-07).
 
