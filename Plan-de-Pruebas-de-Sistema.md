@@ -350,3 +350,31 @@ Esta tabla muestra exactamente qué aspecto de cada requisito es verificado en c
 | RF-VEN-03 | CRUD pedido, campos disabled, filtros | Flujo Ventas→Inventario (ORM), AJAX | VEN03-CPA-001 al 010 (con/sin stock, PDF, cancelar, flete, parcelas) | Copiar pedido venta; flujo PS-INT-05 (CondicaoPagamento cruzado); **+ rendimiento** |
 | RF-EST-01 | Señal `pre_delete` (lógica de código) | Interfaces concurrentes, rollback, trazabilidad (PI-05, PI-06, PI-07) | EST01-CPA-001 al 010 (entradas/salidas/transferencias, reversiones, cantidad cero) | Asociación entrada→pedido compra visible en UI; asociación salida→pedido venta en UI; transferencia mismo local (riesgo); eliminar movimiento con producto sin control (riesgo); flujos combinados; **+ volumen** |
 | RF-EST-02 | — | Integridad referencial a nivel BD | EST02-CPA-001 al 008 (CRUD locales, consultas filtradas, eliminar local en uso) **completamente cubierto** | Mensaje de error claro al usuario al eliminar local en uso (ángulo de usabilidad); **+ usabilidad** |
+
+### Anexo B — Evaluación de Usabilidad Técnica (Google Lighthouse)
+
+Se definira el marco de trabajo y los casos de prueba para evaluar la usabilidad técnica y accesibilidad (cumplimiento de estándares WCAG) del frontend de djangosige. Esta evaluación complementa las pruebas del requisito no funcional de usabilidad (RNF-USA) mediante una auditoría automatizada sobre el DOM renderizado en el navegador.
+
+**B.1 Herramienta y Entorno de Auditoría**
+*   **Herramienta:** Google Lighthouse (integrado en Chrome DevTools / Edge DevTools).
+*   **Modalidad de escaneo:** Navigation (Navegación estándar).
+*   **Dispositivo simulado:** Desktop (Escritorio).
+*   **Categorías evaluadas:** Accesibilidad (Accessibility) y Mejores Prácticas (Best Practices).
+
+**B.2 Procedimiento de Ejecución**
+Ya que la herramienta audita el sistema desde el navegador, la ejecución requiere autenticación previa:
+1. Desplegar el sistema en el entorno local ('127.0.0.1:8000').
+2. Iniciar sesión con un usuario administrador.
+3. Navegar hacia la vista objetivo del módulo a evaluar.
+4. Abrir las Herramientas de Desarrollador (F12) > Pestaña *Lighthouse*.
+5. Ejecutar el análisis y guardar el reporte generado (Exportar como HTML o Imprimir a PDF) como evidencia de la prueba.
+
+**B.3 Casos de Prueba de Usabilidad Técnica**
+Estos casos se suman al catálogo de la sección 7.5 (Pruebas no funcionales - Usabilidad):
+
+| ID | Caso de prueba | Prioridad | Criterio de Éxito (Resultado Esperado) |
+|---|---|---|---|
+| PS-USA-05 | Ejecutar auditoría Lighthouse en el formulario de creación de Ventas (`crear_venta`). | Alta | Puntuación de Accesibilidad ≥ 85/100. Los campos del formset tienen contraste adecuado y etiquetas ARIA legibles. |
+| PS-USA-06 | Ejecutar auditoría Lighthouse en el listado principal del módulo de Compras (`lista_compras`). | Alta | Puntuación de Accesibilidad ≥ 85/100. La tabla de registros es navegable mediante teclado y posee contraste válido. |
+| PS-USA-07 | Ejecutar auditoría Lighthouse en la vista de detalle de producto del módulo Estoque (`detalle_producto`). | Alta | Puntuación de Accesibilidad ≥ 85/100. La estructura del DOM es estable (bajo Cumulative Layout Shift) sin superposición de elementos. |
+
